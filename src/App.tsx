@@ -3,7 +3,6 @@ import { Trophy, User, Share2, Search, X, Volume2, VolumeX } from 'lucide-react'
 import { supabase } from './supabase'
 import { MENU, ALL_DISHES, slug } from './dishes'
 import Character from './Character'
-import Rig from './Rig'
 
 const guestArt = (i: number) => `/art/guests/g${String(((i % 12) + 12) % 12).padStart(2, '0')}`
 import './cloth.css'
@@ -307,9 +306,9 @@ export default function App() {
             <div className="rays" />
             <h2>The bowl is lifted</h2>
             <div className="reveal-duel">
-              <div className="who"><Rig base={guestArt(byId.get(who)?.character ?? 0)} size={84} pose={m.myAns as 'offer' | 'grab'} reach="r" />you</div>
+              <div className="who"><img className={`duel-pic pose-${m.myAns} toward-r`} src={`${guestArt(byId.get(who)?.character ?? 0)}.webp`} alt="" width={88} height={99} />you</div>
               <div className="reveal-plate"><KababPlate kind={m.kind} anim /></div>
-              <div className="who"><Rig base={guestArt(byId.get(m.opp)?.character ?? 1)} size={84} pose={m.theirAns as 'offer' | 'grab'} reach="l" />{name(m.opp)}</div>
+              <div className="who"><img className={`duel-pic pose-${m.theirAns} toward-l`} src={`${guestArt(byId.get(m.opp)?.character ?? 1)}.webp`} alt="" width={88} height={99} />{name(m.opp)}</div>
             </div>
             <p className="reveal-pts">{m.myPts > 0 ? '+' : ''}{m.myPts}</p>
             <p className="reveal-story">{storyOf(reveal, who, name)}</p>

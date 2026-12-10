@@ -679,3 +679,17 @@ img.character.art, .mine img.character.art { opacity: 1; filter: drop-shadow(0 0
 .seat.played { cursor: default; }
 @keyframes play-pulse { 50% { transform: scale(1.08); } }
 @media (prefers-reduced-motion: reduce) { .play-chip { animation: none; } }
+
+/* reveal duel with the full painted characters: offer = lean in and hold out, grab = lunge and snatch back */
+.duel-pic { width: 88px; height: 99px; object-fit: contain; object-position: bottom; filter: drop-shadow(0 0 1.5px #fff8e6) drop-shadow(0 4px 6px rgba(0,0,0,.5)); transform-origin: 50% 100%; }
+.duel-pic.pose-offer.toward-r { animation: offer-in-r 1.2s .7s ease-out both, offer-sway 1.8s 1.9s ease-in-out infinite; rotate: 6deg; translate: 8px 0; }
+.duel-pic.pose-offer.toward-l { animation: offer-in-l 1.2s .7s ease-out both, offer-sway 1.8s 1.9s ease-in-out infinite; rotate: -6deg; translate: -8px 0; }
+.duel-pic.pose-grab.toward-r { animation: grab-lunge-r 1s .7s cubic-bezier(.2,.9,.3,1) both; }
+.duel-pic.pose-grab.toward-l { animation: grab-lunge-l 1s .7s cubic-bezier(.2,.9,.3,1) both; }
+@keyframes offer-in-r { from { rotate: 0deg; translate: 0 0; } }
+@keyframes offer-in-l { from { rotate: 0deg; translate: 0 0; } }
+@keyframes offer-sway { 50% { scale: 1.03; } }
+@keyframes grab-lunge-r { 0% { translate: 0 0; rotate: 0deg; } 35% { translate: 34px -4px; rotate: 14deg; } 55% { translate: 34px -4px; rotate: 14deg; } 100% { translate: -6px 0; rotate: -4deg; } }
+@keyframes grab-lunge-l { 0% { translate: 0 0; rotate: 0deg; } 35% { translate: -34px -4px; rotate: -14deg; } 55% { translate: -34px -4px; rotate: -14deg; } 100% { translate: 6px 0; rotate: 4deg; } }
+.duel-pic.pose-grab.toward-r { translate: -6px 0; rotate: -4deg; }
+.duel-pic.pose-grab.toward-l { translate: 6px 0; rotate: 4deg; }
