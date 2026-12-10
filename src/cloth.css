@@ -485,3 +485,5 @@ h1, h2 { font-family: var(--display); margin: 0; }
 .sheet-dish .dish-option { width: 100%; min-height: 42px; font-size: 14px; padding: 8px 10px; }
 .napkin .btn.ghost { display: inline-flex; align-items: center; gap: 6px; }
 .sheet-profile .chips .chip { padding: 2px; }
+img.character.art { object-fit: contain; object-position: bottom; filter: drop-shadow(0 4px 4px rgba(0,0,0,.35)); }
+.kabab-plate { background: url(/art/table/kabab-plate.webp) center/108% no-repeat, var(--plate-fallback, none); }

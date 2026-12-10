@@ -1,3 +1,4 @@
+import { useState } from 'react'
 type Head = 'none' | 'pakol' | 'turban' | 'topi' | 'dupatta' | 'sunhat'
 type Variant = {
   skin: string
@@ -33,7 +34,7 @@ const variants: Variant[] = [
 
 const SHADE = 'rgba(0,0,0,.16)'
 
-export default function Character({ idx, size = 64 }: { idx: number; size?: number }) {
+function CharacterSvg({ idx, size = 64 }: { idx: number; size?: number }) {
   const v = variants[((idx % 12) + 12) % 12]
   const hc = v.headColor
   return (
@@ -119,4 +120,14 @@ export default function Character({ idx, size = 64 }: { idx: number; size?: numb
       </g>
     </svg>
   )
+}
+
+// real art from public/art/guests/gNN.webp when it exists, the drawn one until then
+const missing = new Set<number>()
+export default function Character({ idx, size = 64 }: { idx: number; size?: number }) {
+  const i = ((idx % 12) + 12) % 12
+  const [ok, setOk] = useState(!missing.has(i))
+  if (!ok) return <CharacterSvg idx={i} size={size} />
+  return <img className="character art" src={`/art/guests/g${String(i).padStart(2, '0')}.webp`} width={size} height={size * 1.125} alt=""
+    onError={() => { missing.add(i); setOk(false) }} />
 }
