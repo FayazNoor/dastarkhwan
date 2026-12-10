@@ -3,6 +3,7 @@ import { Trophy, User, Share2, Search, X, Volume2, VolumeX } from 'lucide-react'
 import { supabase } from './supabase'
 import { MENU, ALL_DISHES, slug } from './dishes'
 import Character from './Character'
+import Rig from './Rig'
 
 const guestArt = (i: number) => `/art/guests/g${String(((i % 12) + 12) % 12).padStart(2, '0')}`
 import './cloth.css'
@@ -521,6 +522,7 @@ function ElderPic({ who, situation, talking }: { who: string; situation: string;
   const srcs = [`/art/elders/${who}-${situation}.webp`, `/art/elders/${who}-idle.webp`]
   const [i, setI] = useState(0)
   useEffect(() => setI(0), [who, situation])
+  if (new URLSearchParams(location.search).has('rig')) return <div className="ammi-pic"><Rig base={`/art/elders/${who}`} size={104} talking={talking} /></div>
   if (i >= srcs.length) return <div className={`ammi-pic ${talking ? 'talking' : ''}`}><Character idx={who === 'chacha' ? 2 : who === 'dadi' ? 6 : 1} size={96} /></div>
   return <img className={`ammi-pic ${talking ? 'talking' : ''}`} src={srcs[i]} alt={who} width={112} height={112} onError={() => setI(i + 1)} />
 }
