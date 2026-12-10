@@ -619,3 +619,26 @@ img.character.art, .mine img.character.art { opacity: 1; filter: drop-shadow(0 0
   .poster .teaser { display: none; }
   .poster h1 { text-shadow: 0 3px 0 rgba(0,0,0,.35), 0 6px 18px rgba(0,0,0,.6); }
 }
+
+/* rig: 256x384 canvas, root (128,280); every part placed so its pivot sits on its anchor */
+.rig { position: relative; flex: none; overflow: visible; }
+.rig-canvas { position: absolute; left: 0; top: 0; width: 256px; height: 384px; transform-origin: 0 0; }
+.rig img { position: absolute; display: block; max-width: none; }
+.rig-legs { left: 0; top: 265px; }
+.rig-torso { position: absolute; left: 48px; top: 138px; width: 160px; height: 150px; transform-origin: 80px 142px; animation: rig-breathe 3.6s ease-in-out infinite; }
+.rig-torso > img:first-child { left: 0; top: 0; }
+.rig-arm { position: absolute; top: 20px; width: 48px; height: 88px; transform-origin: 24px 12px; }
+.rig-arm.l { left: 2px; rotate: 12deg; } .rig-arm.r { left: 110px; rotate: -12deg; }
+.rig-arm > img:first-child { left: 0; top: 0; }
+.rig-fore { left: -4px; top: 68px; transform-origin: 28px 10px; }
+.rig-arm.l .rig-fore { rotate: -30deg; } .rig-arm.r .rig-fore { rotate: 30deg; }
+.rig-head { position: absolute; left: 16px; top: -122px; width: 128px; height: 144px; transform-origin: 64px 134px; animation: rig-nod 5s ease-in-out infinite; }
+.rig-head > img:first-child { left: 0; top: 0; }
+.rig-eyes { left: 32px; top: 65px; } .rig-eyes.blink { opacity: 0; animation: rig-blink 4.2s steps(1) infinite; }
+.rig-brows { left: 28px; top: 52px; } .rig-mouth { left: 46px; top: 91px; }
+.rig.talking .rig-head { animation: rig-talk .5s ease-in-out infinite; }
+@keyframes rig-breathe { 50% { transform: scaleY(1.025); } }
+@keyframes rig-nod { 50% { rotate: 2deg; } }
+@keyframes rig-talk { 50% { rotate: -3deg; } }
+@keyframes rig-blink { 0%, 94% { opacity: 0; } 95%, 99% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .rig * { animation: none !important; } }

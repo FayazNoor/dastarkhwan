@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import Rig from './Rig'
 type Head = 'none' | 'pakol' | 'turban' | 'topi' | 'dupatta' | 'sunhat'
 type Variant = {
   skin: string
@@ -128,6 +129,7 @@ export default function Character({ idx, size = 64 }: { idx: number; size?: numb
   const i = ((idx % 12) + 12) % 12
   const [ok, setOk] = useState(!missing.has(i))
   if (!ok) return <CharacterSvg idx={i} size={size} />
+  if (new URLSearchParams(location.search).has('rig')) return <Rig base={`/art/guests/g${String(i).padStart(2, '0')}`} size={size} />
   return <img className="character art" src={`/art/guests/g${String(i).padStart(2, '0')}.webp`} width={size} height={size * 1.125} alt=""
     onError={() => { missing.add(i); setOk(false) }} />
 }
