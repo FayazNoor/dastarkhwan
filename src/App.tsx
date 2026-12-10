@@ -114,12 +114,13 @@ export default function App() {
   // public table: guests, stains, numbers
   useEffect(() => {
     // design preview only: ?demo fills the cloth with made-up guests, locally, nothing is written
+    if (DEBUG.has('me')) setUid('demo0')
     if (DEBUG.has('demo')) setGuests(['Gul Khan|Peshawar|Chapli Kabab', 'Ayesha|Lahore|Kabuli Pulao', 'Baba Jan|Mardan|', 'Sana|Karachi|Biryani', 'Tom|London|Shami Kabab', 'Zarmina|Swat|Kheer', 'Bilal|Quetta|Sajji'].map((t, i) => { const [name, city, dish] = t.split('|'); return { id: `demo${i}`, name, city, country: i === 4 ? 'United Kingdom' : 'Pakistan', character: [0, 1, 2, 9, 7, 4, 3][i], dish: dish || null, dish_category: 'Meat', dish_emoji: null, col: i >> 1, side: i & 1, points: 10 * i, created_at: '' } }))
     else supabase.from('guests').select('*').order('col').then(({ data }) => data && setGuests(data))
     supabase.from('stains').select('id,x,y').then(({ data }) => data && setStains(data))
     loadStats(); loadRoti()
     fetch('/api/geo').then((r) => r.json()).then((d) => { geo.current = { city: d.city, country: d.country ? regionName(d.country) : '' } }).catch(() => {})
-    supabase.auth.getSession().then(({ data }) => setUid(data.session?.user.id ?? null))
+    if (!DEBUG.has('me')) supabase.auth.getSession().then(({ data }) => setUid(data.session?.user.id ?? null))
     let t: number | undefined
     const ch = supabase.channel('cloth')
       .on('postgres_changes', { event: '*', schema: 'public', table: 'guests' }, (p) => {
@@ -312,7 +313,7 @@ export default function App() {
       })()}
 
       {sheet && (
-        <div className={`napkin ${sheet}`} role="dialog">
+        <div className={`napkin sheet-${sheet}`} role="dialog">
           <button className="icon-btn close" onClick={() => setSheet(null)} aria-label="Close"><X size={18} /></button>
           {sheet === 'name' && <NameSheet busy={busy} onSit={sitDown} />}
           {sheet === 'dish' && me && <DishSheet me={me} guests={guests} onDone={() => setSheet(answer ? null : 'answer')} toast={toast} />}
@@ -405,7 +406,7 @@ function DishSheet({ me, guests, onDone, toast }: { me: Guest; guests: Guest[]; 
       <p><small>Not on the list? Type it. The elders will judge.</small></p>
       <form onSubmit={(e) => { e.preventDefault(); if (custom.trim()) bringCustom() }}>
         <input maxLength={30} placeholder="e.g. Nani's secret raita" value={custom} onChange={(e) => setCustom(e.target.value)} />
-        <button className="btn ghost" disabled={busy || !custom.trim()}>{busy ? 'Ammi is checking if that is a real dish…' : `Bring "${custom || 'my own dish'}" anyway`}</button>
+        <button className="btn ghost" disabled={busy || !custom.trim()}>{busy ? 'Ammi is checking if that is a real dish…' : custom.trim() ? `Bring "${custom.trim()}"` : 'Type a dish first'}</button>
       </form>
     </>
   )

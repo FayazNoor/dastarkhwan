@@ -427,10 +427,10 @@ h1, h2 { font-family: var(--display); margin: 0; }
 .chip .character { width: 40px; height: 45px; animation: none; }
 
 /* Gol Roti takes the whole screen */
-.napkin.roti { top: 0; max-height: none; width: 100%; border-radius: 0; outline: 0; color: var(--cream); background: radial-gradient(circle at 50% 55%, #5a2a12, #24120a 75%); box-shadow: none; }
-.napkin.roti::before { display: none; }
-.napkin.roti h2 { color: var(--mustard); padding: 0; font-size: 34px; font-style: italic; }
-.napkin.roti .btn.ghost { color: var(--cream); margin: 14px auto 0; display: flex; }
+.napkin.sheet-roti { top: 0; max-height: none; width: 100%; border-radius: 0; outline: 0; color: var(--cream); background: radial-gradient(circle at 50% 55%, #5a2a12, #24120a 75%); box-shadow: none; }
+.napkin.sheet-roti::before { display: none; }
+.napkin.sheet-roti h2 { color: var(--mustard); padding: 0; font-size: 34px; font-style: italic; }
+.napkin.sheet-roti .btn.ghost { color: var(--cream); margin: 14px auto 0; display: flex; }
 .roti-stage { position: static; background: none; padding: 16px 0 0; gap: 10px; min-height: 70dvh; }
 .roti-stage p { margin: 0; }
 .tawa > canvas.dough { position: absolute; inset: 20px; width: calc(100% - 40px); height: calc(100% - 40px); margin: 0; border-radius: 50%; cursor: crosshair; }
@@ -467,3 +467,21 @@ h1, h2 { font-family: var(--display); margin: 0; }
 .reveal .kabab.half-left { clip-path: inset(-6px 51% -6px -6px); } .reveal .kabab.half-right { clip-path: inset(-6px -6px -6px 51%); }
 .seat.empty.bottom { justify-content: flex-start; }
 .guest-city { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* clean sheets: no fold line, nothing wider than the sheet, every category visible */
+.napkin {
+  overflow-x: hidden;
+  background:
+    repeating-linear-gradient(0deg, rgba(120,90,40,.04) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(120,90,40,.03) 0 1px, transparent 1px 3px), var(--cream);
+}
+.napkin > *, .napkin form { max-width: 100%; }
+.napkin h2 { font-size: 22px; }
+.search { display: flex; width: 100%; margin: 4px 0 8px; }
+.search input { flex: 1; min-width: 0; margin: 0; }
+.chips { flex-wrap: wrap; overflow: visible; gap: 6px; padding: 2px 0 12px; }
+.chip { padding: 6px 12px; font-size: 13px; }
+.sheet-dish .dish-options { display: grid; width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; max-height: 36dvh; overflow-y: auto; padding: 2px 2px 10px; margin-bottom: 6px; border-bottom: 1px dashed rgba(58,36,24,.25); }
+.sheet-dish .dish-option { width: 100%; min-height: 42px; font-size: 14px; padding: 8px 10px; }
+.napkin .btn.ghost { display: inline-flex; align-items: center; gap: 6px; }
+.sheet-profile .chips .chip { padding: 2px; }
