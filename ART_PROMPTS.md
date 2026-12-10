@@ -2,7 +2,7 @@
 
 Every picture the app needs, with its file name, sizes, where it is used and a complete prompt you can copy-paste on its own. Animation frame tables are at the end.
 
-Stage status: stages 1-2 written (style guide, checklist, elders, guests, table, Gol Roti, poster, icons, extras). Coming: the 100 dishes, then animation.
+Stage status: complete (all four stages written).
 
 ## Contents
 
@@ -344,7 +344,7 @@ The whole app is sarcastic Peshawari family teasing: elders who are dramatic, gu
 
 Each elder has (a) a **rig** for the live talking animation and (b) **13 full situation pictures**, shown beside their line when that situation happens (pick one elder per event). Situation pictures: gen 1024x1024, final 512x512 WebP-a, about 30-50 KB each. Shown at about 160-200 px.
 
-### Rig standard (shared by guests and elders)
+### 2.1 Rig standard (shared by guests and elders)
 
 All coordinates are **pixels on the exported part** (export = 50% of the 2x master you cut from). Rotation: positive = clockwise (CSS `rotate()`), around the part's pivot. "L" = the arm on the **screen-left**, "R" = screen-right.
 
@@ -407,6 +407,8 @@ Elders use the same rig (front view only; no back view).
 | Proud (top of board, good roti) | closed | raised | smile | both rest | head +4°, torso y −2 |
 
 ### 2.4 Elder rig prompts
+
+(Dadi first; the Ammi and Chacha rig prompts sit just before their situation pictures.)
 
 #### Dadi: A, reference
 - File: `public/art/elders/dadi/_reference.png (working file, not shipped)`
@@ -586,6 +588,8 @@ Illustrated-realistic character art: realistic proportions, painted skin and fab
 
 Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light, religious symbols, weapons, throwing`
 
+### 2.6a Ammi: rig prompts
+
 #### Ammi: A, reference
 - File: `public/art/elders/ammi/_reference.png (working file, not shipped)`
 - Generate: 1024x1536 | Final: working file, PNG-a
@@ -619,7 +623,7 @@ Illustrated-realistic character art: realistic proportions, painted skin and fab
 
 Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light`
 
-### 2.6 Ammi: situation pictures
+### 2.6b Ammi: situation pictures
 
 #### Ammi: Both offered, kabab split
 - File: `public/art/elders/ammi-split.webp`
@@ -764,6 +768,8 @@ Illustrated-realistic character art: realistic proportions, painted skin and fab
 
 Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light, religious symbols, weapons, throwing`
 
+### 2.7a Chacha: rig prompts
+
 #### Chacha: A, reference
 - File: `public/art/elders/chacha/_reference.png (working file, not shipped)`
 - Generate: 1024x1536 | Final: working file, PNG-a
@@ -797,7 +803,7 @@ Illustrated-realistic character art: realistic proportions, painted skin and fab
 
 Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light`
 
-### 2.7 Chacha: situation pictures
+### 2.7b Chacha: situation pictures
 
 #### Chacha: Both offered, kabab split
 - File: `public/art/elders/chacha-split.webp`
@@ -2032,3 +2038,1287 @@ Realistic high-detail photograph look, camera exactly overhead (perfect top-down
 Negative: `text, letters, watermark, logo, hands, cutlery, tablecloth, perspective tilt, angled view, cast shadow, busy background, cup, cloth pattern`
 
 Skipped on purpose (cheaper in code): speech bubbles, buttons, score chips, the country label, name slips, the face-down answer marker, loading shimmer.
+
+---
+
+## 8. The 100 dishes
+
+All: generate 1024x1024, final **256x256 WebP with transparency** (`cwebp -q 82 -alpha_q 90 -resize 256 256`), shown on the guest's plate on the cloth (about 70 px) and in the dish picker (about 96 px). Generate `chapli-kabab` first and use it as the style reference for the rest. Background fallback for models without transparency: magenta `#FF00FF`, or cyan `#00B3FF` for the pink/red items marked below.
+
+### Meat
+
+#### Chapli kabab
+
+- File: `public/art/dish/chapli-kabab.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Meat)
+
+```text
+Two large, thin, round Peshawari chapli kababs: flat minced-beef patties fried in fat until deep brown with crisp, lacy, frilly edges, each with a round slice of tomato pressed into the centre, flecked with green chilli, coriander and crushed dried pomegranate seeds, glistening with a little fat; a few raw onion rings, a lemon wedge and a small dab of green chutney at the side. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Mutton karahi
+
+- File: `public/art/dish/mutton-karahi.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Meat)
+
+```text
+Peshawari mutton karahi in a small black iron karahi (round wok with two loop handles): bone-in lamb pieces in a thick, glossy red-orange gravy of tomato and lamb fat, oil pooling at the edges, a few whole green chillies and a little julienned ginger on top; simple and rustic. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Mutton tikka
+
+- File: `public/art/dish/mutton-tikka.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Meat)
+
+```text
+Peshawari mutton tikka: chunks of lamb and small cubes of white lamb fat threaded alternately on one long flat steel skewer lying across the plate, seasoned only with salt, charcoal-grilled with charred golden-brown edges and glistening fat; raw onion slices and a lemon wedge beside it. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Patta tikka
+
+- File: `public/art/dish/patta-tikka.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Meat)
+
+```text
+Peshawari patta tikka: about ten small pieces of lamb liver, each wrapped in a lacy layer of white lamb fat, threaded on one long flat steel skewer lying across the plate, charcoal-grilled until the fat is golden and crisp and the liver dark brown, seasoned only with salt; a lemon wedge and onion slices beside it. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Dum pukht
+
+- File: `public/art/dish/dum-pukht.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Meat)
+
+```text
+Peshawari dum pukht: large pieces of bone-in lamb slow-cooked in their own fat and juices with only salt, pale golden-brown and falling-off-the-bone tender, sitting in a shallow pool of clear golden broth in a wide shallow bowl, a few whole black peppercorns, no red spices. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Rosh
+
+- File: `public/art/dish/rosh.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Meat)
+
+```text
+Rosh, a Pashtun lamb stew in a deep bowl: large bone-in lamb pieces with a few chunks of potato and onion in a thin, clear, pale golden broth with droplets of fat on the surface, almost no spice colour; very plain and hearty. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### White gosht
+
+- File: `public/art/dish/white-gosht.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Meat)
+
+```text
+White gosht: bone-in lamb pieces in a creamy, pale ivory gravy of yoghurt and cream speckled with black pepper, a swirl of cream, julienned ginger and a few slit green chillies, served in a small steel karahi with two handles. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Painda
+
+- File: `public/art/dish/painda.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Meat)
+
+```text
+Painda, a Waziri dish: a wide shallow steel platter of torn pieces of flatbread soaked in a rich red-brown lamb and tomato shorba, topped with a few large chunks of bone-in lamb and glistening pools of fat; rustic and generous. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Siri paye
+
+- File: `public/art/dish/siri-paye.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Meat)
+
+```text
+Siri paye: lamb trotters and head meat in a thick, glossy, gelatinous golden-brown curry with a layer of red oil on top, in a deep bowl, garnished with julienned ginger, sliced green chillies, chopped coriander and a lemon wedge. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Tawa fish
+
+- File: `public/art/dish/tawa-fish.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Meat)
+
+```text
+Tawa fish: four boneless fish pieces coated in a red chilli, ajwain and gram-flour spice crust, shallow-fried on a tawa until crisp and reddish-orange, with lemon wedges and onion rings. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Chicken karahi
+
+- File: `public/art/dish/chicken-karahi.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Meat)
+
+```text
+Chicken karahi in a small black iron karahi with two loop handles: bone-in chicken pieces in a thick, glossy red tomato gravy with oil at the edges, topped with julienned ginger, slit green chillies and fresh coriander. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Chicken tikka
+
+- File: `public/art/dish/chicken-tikka.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Meat)
+
+```text
+Pakistani chicken tikka: one whole chicken leg quarter marinated in red-orange spices and charcoal-grilled with blackened char spots, with raw onion rings, a lemon wedge and a small bowl of mint raita. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Shami kabab
+
+- File: `public/art/dish/shami-kabab.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Meat)
+
+```text
+Shami kababs: five small, smooth, round flat patties of minced meat and chana daal, shallow-fried until evenly golden-brown, with raw onion rings and a small dab of green chutney. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Seekh kabab
+
+- File: `public/art/dish/seekh-kabab.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Meat)
+
+```text
+Seekh kababs: four long cylindrical minced-meat kababs off the skewer, reddish-brown with charred grill marks and a hollow at each end, flecked with green chilli and coriander; onion rings, a lemon wedge and green chutney beside them. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Qeema
+
+- File: `public/art/dish/qeema.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Meat)
+
+```text
+Qeema: minced meat cooked dry with tomato and spices, reddish-brown and crumbly with a sheen of oil, mixed with green peas, topped with julienned ginger, green chillies and coriander, in a small shallow bowl. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Nihari
+
+- File: `public/art/dish/nihari.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Meat)
+
+```text
+Nihari: a deep bowl of slow-cooked beef shank stew in a thick, glossy, dark reddish-brown gravy with a layer of red oil on top and a large piece of shank meat, garnished with julienned ginger, sliced green chillies, fried onions, coriander and a lemon wedge. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Haleem
+
+- File: `public/art/dish/haleem.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Meat)
+
+```text
+Haleem: a deep bowl of thick, smooth, porridge-like stew of wheat, lentils and shredded meat, brownish-beige, topped with a swirl of oil, crispy fried onions, julienned ginger, chopped green chillies, coriander and a lemon wedge. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Chicken korma
+
+- File: `public/art/dish/chicken-korma.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Meat)
+
+```text
+Chicken korma: bone-in chicken pieces in a smooth, light orange-brown gravy of yoghurt and fried onion with a layer of oil on top, a few whole green cardamoms, cloves and a bay leaf, thin ginger strips, in a shallow bowl. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Mutton korma
+
+- File: `public/art/dish/mutton-korma.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Meat)
+
+```text
+Mutton korma: bone-in lamb pieces in a deep brown, glossy yoghurt and fried-onion gravy with red oil floating on top, a few whole cardamoms, cloves and a bay leaf, crispy fried onions on top, in a shallow bowl. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Aloo gosht
+
+- File: `public/art/dish/aloo-gosht.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Meat)
+
+```text
+Aloo gosht: lamb pieces and halved potatoes in a thin, red-orange, oily curry with a few whole green chillies and chopped coriander, in a shallow bowl. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Palak gosht
+
+- File: `public/art/dish/palak-gosht.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Meat)
+
+```text
+Palak gosht: tender lamb pieces in a thick, dark green spinach gravy with a little oil at the edges, topped with julienned ginger and a slit green chilli, in a shallow bowl. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Chicken jalfrezi
+
+- File: `public/art/dish/chicken-jalfrezi.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Meat)
+
+```text
+Chicken jalfrezi: boneless chicken strips stir-fried with chunky pieces of green capsicum, onion and tomato in a thick, glossy red-orange sauce; colourful. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Chicken malai boti
+
+- File: `public/art/dish/chicken-malai-boti.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Meat)
+
+```text
+Chicken malai boti: creamy pale ivory boneless chicken cubes marinated in cream and grilled with light golden char spots, off the skewer, with onion rings, a lemon wedge and mint chutney. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Reshmi kabab
+
+- File: `public/art/dish/reshmi-kabab.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Meat)
+
+```text
+Reshmi kababs: three soft, smooth, pale creamy-white minced chicken kababs, long and cylindrical, with light golden grill marks and a butter glaze, with onion rings and a lemon wedge. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Bihari kabab
+
+- File: `public/art/dish/bihari-kabab.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Meat)
+
+```text
+Bihari kabab: thin, tender, dark brown strips of marinated beef with smoky charred edges, piled loosely, with raw onion rings, green chillies and a lemon wedge. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Sajji
+
+- File: `public/art/dish/sajji.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Meat)
+
+```text
+Chicken sajji: a whole chicken slow-roasted by an open fire, skin golden-brown, glistening and lightly charred, salt-crusted, split open to show a stuffing of pale rice, with a lemon wedge. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Maghaz
+
+- File: `public/art/dish/maghaz.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Meat)
+
+```text
+Maghaz masala: soft, pale creamy-grey pieces of lamb brain cooked in a thick reddish-brown tomato and onion masala, with green chillies, coriander and julienned ginger, in a shallow bowl. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Kaleji
+
+- File: `public/art/dish/kaleji.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Meat)
+
+```text
+Kaleji: small cubes of lamb liver stir-fried in a dry tawa masala, dark brown and glossy, with sliced onions, tomato, green chillies and coriander. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Kofta curry
+
+- File: `public/art/dish/kofta-curry.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Meat)
+
+```text
+Kofta curry: five round minced-meat balls in a thick, glossy, red-orange gravy with oil on top, garnished with coriander, in a shallow bowl. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+### Rice
+
+#### Kabuli pulao
+
+- File: `public/art/dish/kabuli-pulao.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Rice)
+
+```text
+Kabuli pulao: a generous mound of long-grain rice tinted light brown, topped with thin strips of caramelised orange carrot, dark raisins and slivered almonds, with a large tender piece of bone-in lamb partly buried in the rice. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Bannu pulao
+
+- File: `public/art/dish/bannu-pulao.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Rice)
+
+```text
+Bannu pulao: a generous mound of glossy long-grain rice cooked in rich meat stock, pale golden with a sheen of fat, topped with very large pieces of slow-cooked bone-in meat; simple, no vegetables. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Chana mewa pulao
+
+- File: `public/art/dish/chana-mewa-pulao.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Rice)
+
+```text
+Chana mewa pulao: light brown long-grain rice mixed with whole chickpeas and dried fruit and nuts (raisins, almonds, pistachio slivers, dried apricots), with a few pieces of lamb. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Mota chawal
+
+- File: `public/art/dish/mota-chawal.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Rice)
+
+```text
+Mota chawal: a mound of plump, short, thick-grained local rice (much fatter than basmati), glossy and slightly sticky, cooked plainly with a drizzle of melted desi ghee on top. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Chicken pulao
+
+- File: `public/art/dish/chicken-pulao.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Rice)
+
+```text
+Chicken pulao: golden-tan long-grain rice cooked in chicken stock with whole spices visible (cardamom, cloves, cinnamon stick, black peppercorns), with bone-in chicken pieces and crispy fried onions on top, a little raita at the side. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Mutton pulao
+
+- File: `public/art/dish/mutton-pulao.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Rice)
+
+```text
+Mutton yakhni pulao: light brown, fragrant long-grain rice with tender bone-in lamb pieces, a few whole spices, and crispy fried onions on top. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Biryani
+
+- File: `public/art/dish/biryani.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Rice)
+
+```text
+Pakistani biryani: long-grain rice in streaks of white, yellow and orange, with bone-in chicken pieces in red masala, half a potato, a dried plum (aloo bukhara), fried onions, mint leaves and coriander. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Daal chawal
+
+- File: `public/art/dish/daal-chawal.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Rice)
+
+```text
+Daal chawal: a mound of plain white basmati rice beside yellow daal with a tarka of fried garlic, cumin and dried red chillies, a little kachumber salad (onion, tomato, cucumber) and a spoon of mango achar. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+### Bread
+
+#### Naan
+
+- File: `public/art/dish/naan.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Bread)
+
+```text
+Naan: two tandoor-baked naans, teardrop-oval, soft and puffy, with golden-brown blisters and charred bubbles, slightly overlapping, lightly brushed with butter. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Roghni naan
+
+- File: `public/art/dish/roghni-naan.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Bread)
+
+```text
+Roghni naan: one round, thick, soft tandoor naan with a shiny egg-and-milk glaze, deep golden-brown, sprinkled with white sesame seeds, with a pattern of finger-pressed dimples. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Pateeri roti
+
+- File: `public/art/dish/pateeri-roti.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Bread)
+
+```text
+Pateeri roti: one large, round, thin, flaky layered flatbread cooked with ghee, golden with crisp brown spots, thin spiral layers visible at the torn edge, folded once. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Paratha
+
+- File: `public/art/dish/paratha.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Bread)
+
+```text
+Paratha: two flaky layered whole-wheat parathas, golden-brown with crisp brown spots, glistening with ghee, layers visible at the edges, one folded into quarters. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Aloo paratha
+
+- File: `public/art/dish/aloo-paratha.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Bread)
+
+```text
+Aloo paratha: one round stuffed paratha, golden-brown and crisp with ghee, cut into four wedges showing spiced mashed-potato filling with green chilli and coriander, a pat of melting butter on top, a small bowl of yoghurt and a little achar. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Makki roti
+
+- File: `public/art/dish/makki-roti.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Bread)
+
+```text
+Makki ki roti: two thick round yellow cornmeal flatbreads with brown toasted spots and cracked edges, a big pat of white butter melting on top, a small piece of jaggery at the side. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Halwa puri
+
+- File: `public/art/dish/halwa-puri.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Bread)
+
+```text
+Halwa puri: two puffed, golden deep-fried puris, a small bowl of bright orange-yellow suji halwa with almond slivers, a small bowl of spiced chickpea curry, and a little achar. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+### Snack
+
+#### Mantu
+
+- File: `public/art/dish/mantu.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Snack)
+
+```text
+Afghan mantu: six steamed dumplings with pleated tops, filled with spiced minced meat, topped with white garlic yoghurt and a red-brown split-lentil and tomato sauce, sprinkled with dried mint and red chilli. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Kachalu chaat
+
+- File: `public/art/dish/kachalu-chaat.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Snack)
+
+```text
+Peshawari kachalu chaat: cubes of boiled potato in a little tangy brown tamarind water, dusted with chaat masala and red chilli, with sliced onion, green chilli and coriander, in a small steel bowl with a few toothpicks. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Lobia
+
+- File: `public/art/dish/lobia.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Snack)
+
+```text
+Peshawari lobia: a bowl of black-eyed beans and chickpeas in a light, tangy, spiced tomato-tamarind sauce, topped with chopped onion, tomato, green chilli, coriander and chaat masala. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Chana chaat
+
+- File: `public/art/dish/chana-chaat.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Snack)
+
+```text
+Chana chaat: chickpeas mixed with diced boiled potato, onion, tomato, cucumber, green chilli and coriander, drizzled with brown tamarind chutney and green chutney, dusted with chaat masala, a few crisp papri on top, in a bowl. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Fruit chaat
+
+- File: `public/art/dish/fruit-chaat.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Snack)
+
+```text
+Fruit chaat: diced apple, banana, guava, orange segments, pomegranate seeds and grapes, glistening and dusted with red-brown chaat masala, in a bowl. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Samosa
+
+- File: `public/art/dish/samosa.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Snack)
+
+```text
+Samosas: three crisp, golden-brown triangular samosas with bubbly pastry, one broken open to show spiced potato and pea filling, with small dabs of green chutney and red tamarind chutney. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Pakora
+
+- File: `public/art/dish/pakora.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Snack)
+
+```text
+Pakoras: a pile of crisp, golden-orange gram-flour fritters (onion, potato slices and spinach), irregular crunchy shapes, with a small bowl of green chutney. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Gol gappay
+
+- File: `public/art/dish/gol-gappay.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Snack)
+
+```text
+Gol gappay: six small round hollow crisp puris, golden, tops cracked open and filled with chickpeas and potato, next to a small steel bowl of dark green tangy tamarind-mint water with boondi. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Dahi bhalla
+
+- File: `public/art/dish/dahi-bhalla.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Snack)
+
+```text
+Dahi bhallay: soft lentil dumplings under thick white yoghurt, drizzled with brown tamarind chutney and green chutney, sprinkled with red chilli, chaat masala and coriander, with a few chickpeas and papri, in a bowl. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+### Fast food
+
+#### Afghani burger
+
+- File: `public/art/dish/afghani-burger.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Fast food)
+
+```text
+Peshawari Afghani burger: a long flat naan rolled into a fat wrap and cut in half, stuffed with French fries, shredded cabbage and carrot, white mayo sauce and red ketchup sauce, a strip of plain paper around one end. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Anday wala burger
+
+- File: `public/art/dish/anday-wala-burger.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Fast food)
+
+```text
+Pakistani street anday wala burger: a soft round bun with a thin patty fried inside an egg omelette (the egg frilly at the edges), raw onion slices, shredded cabbage, ketchup and green chutney, the top bun tilted open beside it. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Bun kabab
+
+- File: `public/art/dish/bun-kabab.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Fast food)
+
+```text
+Bun kabab: a small soft round bun toasted with butter, a fried lentil-and-meat patty dipped in egg, raw onion rings, green chutney and red tamarind chutney, the top bun tilted open beside it. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Zinger burger
+
+- File: `public/art/dish/zinger-burger.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Fast food)
+
+```text
+Zinger burger: a thick, crunchy deep-fried spicy chicken fillet with a jagged golden crust, iceberg lettuce and white mayo in a soft sesame bun, the top bun tilted open beside it. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Pizza
+
+- File: `public/art/dish/pizza.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Fast food)
+
+```text
+Desi pizza: a whole round pizza cut into eight slices, bubbling melted mozzarella, chunks of red tikka chicken, green capsicum, onion and black olives, golden crust. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Pasta
+
+- File: `public/art/dish/pasta.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Fast food)
+
+```text
+Pakistani-style pasta: penne in a creamy, slightly orange spicy sauce with chicken pieces and capsicum, a sprinkle of chilli flakes and herbs, in a shallow bowl. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Broast
+
+- File: `public/art/dish/broast.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Fast food)
+
+```text
+Chicken broast: three pressure-fried chicken pieces with a very craggy, crunchy golden-brown crust, a small bun, a few fries and a small cup of garlic mayo sauce. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Fried chicken wings
+
+- File: `public/art/dish/fried-chicken-wings.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Fast food)
+
+```text
+Fried chicken wings: a pile of crispy wings tossed in a glossy red-orange spicy sauce, sprinkled with sesame seeds, with a small cup of white dip. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Nuggets
+
+- File: `public/art/dish/nuggets.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Fast food)
+
+```text
+Chicken nuggets: eight golden crumbed nuggets with a small cup of ketchup. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Shawarma
+
+- File: `public/art/dish/shawarma.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Fast food)
+
+```text
+Chicken shawarma: a pita rolled tightly around shredded spiced chicken, cabbage, cucumber and garlic mayo, plain paper around the bottom, cut diagonally to show the inside. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Roll paratha
+
+- File: `public/art/dish/roll-paratha.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Fast food)
+
+```text
+Chicken roll paratha: a flaky paratha rolled around chicken tikka chunks, onion, green chutney and mayo, plain paper around one end, cut to show the filling. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Chicken sandwich
+
+- File: `public/art/dish/chicken-sandwich.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Fast food)
+
+```text
+Club chicken sandwich: toasted white-bread triangles layered with chicken mayo, fried egg, lettuce, tomato and cheese, held with toothpicks, a few fries beside them. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Fries
+
+- File: `public/art/dish/fries.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Fast food)
+
+```text
+Fries: a heap of golden crispy French fries sprinkled with red masala salt, with a small cup of ketchup. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+### Sweet
+
+#### Kulfi falooda
+
+- File: `public/art/dish/kulfi-falooda.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Sweet) | Fallback background: cyan #00B3FF
+
+```text
+Kulfi falooda in a wide glass bowl: slices of creamy kulfi on thin white falooda noodles, pink rose syrup, black basil seeds, chopped pistachios and almonds. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Peshawari ice cream
+
+- File: `public/art/dish/peshawari-ice-cream.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Sweet)
+
+```text
+Peshawari hand-churned ice cream: two rough scoops of pale ivory milk ice cream, dense and slightly icy, topped with chopped pistachios and a little falooda vermicelli, in a small steel bowl. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Thuthi kheer
+
+- File: `public/art/dish/thuthi-kheer.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Sweet)
+
+```text
+Peshawari kheer: a small round clay bowl of thick, creamy, velvety rice kheer, ivory with a light skin, topped with crushed pistachios, slivered almonds and a few cardamom seeds. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Doodh jalebi
+
+- File: `public/art/dish/doodh-jalebi.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Sweet)
+
+```text
+Peshawari doodh jalebi: a bowl of hot creamy milk with several bright orange crisp jalebi spirals soaking in it, a few floating on the surface. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Rajjar methai
+
+- File: `public/art/dish/rajjar-methai.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Sweet)
+
+```text
+Rajjar methai from Charsadda: a pile of crisp, golden-brown, jaggery-sweetened fried pieces glistening with sugar syrup, rustic and crunchy-looking. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Mardani pera
+
+- File: `public/art/dish/mardani-pera.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Sweet)
+
+```text
+Mardani pera: eight small round flattened milk-fudge sweets (khoya pera), caramel-brown with a slightly grainy texture, each pressed with a thumb dimple. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Ghunzakhe
+
+- File: `public/art/dish/ghunzakhe.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Sweet)
+
+```text
+Ghunzakhe: a pile of traditional Pashtun fried cookies, golden-brown oval pieces with ridged patterned tops, crisp, lightly glazed with jaggery, a few fennel seeds visible. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Gajar halwa
+
+- File: `public/art/dish/gajar-halwa.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Sweet) | Fallback background: cyan #00B3FF
+
+```text
+Gajar halwa: a mound of grated carrots slow-cooked in milk and ghee, deep orange-red and glossy, topped with crumbled khoya, slivered almonds and pistachios, in a small bowl. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Sheer khurma
+
+- File: `public/art/dish/sheer-khurma.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Sweet)
+
+```text
+Sheer khurma: a bowl of thin roasted vermicelli in sweet creamy milk with sliced dates, pistachios, almonds and raisins. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Zarda
+
+- File: `public/art/dish/zarda.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Sweet)
+
+```text
+Zarda: a mound of sweet long-grain rice coloured bright yellow and orange, glossy with ghee, mixed with raisins, almonds, pistachios and small coloured candied fruit pieces. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Barfi
+
+- File: `public/art/dish/barfi.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Sweet) | Fallback background: cyan #00B3FF
+
+```text
+Barfi: eight square pieces of milk barfi in plain cream, pistachio green and pale pink, topped with chopped pistachio. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Jalebi
+
+- File: `public/art/dish/jalebi.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Sweet)
+
+```text
+Jalebi: a pile of crisp bright orange spirals glistening with sugar syrup. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Sohan halwa
+
+- File: `public/art/dish/sohan-halwa.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Sweet)
+
+```text
+Sohan halwa: a round, dark brown, dense and glossy ghee-rich slab studded with whole almonds and pistachios, broken into a few wedges. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Gulab jamun
+
+- File: `public/art/dish/gulab-jamun.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Sweet) | Fallback background: cyan #00B3FF
+
+```text
+Gulab jamun: five dark brown glossy round sweets in sugar syrup in a small bowl, one cut open to show the soft pale inside. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Ras malai
+
+- File: `public/art/dish/ras-malai.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Sweet)
+
+```text
+Ras malai: four flat white soft cheese patties soaked in thick saffron-yellow sweet milk, topped with chopped pistachios and almonds, in a shallow bowl. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Rabri
+
+- File: `public/art/dish/rabri.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Sweet)
+
+```text
+Rabri: thick reduced sweet milk with flaky layers of cream, pale ivory with golden flecks, topped with pistachio and a few saffron strands, in a small clay bowl. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Suji halwa
+
+- File: `public/art/dish/suji-halwa.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Sweet)
+
+```text
+Suji halwa: a mound of glossy golden semolina halwa with a sheen of ghee, topped with slivered almonds, raisins and cardamom. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Custard
+
+- File: `public/art/dish/custard.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Sweet)
+
+```text
+Fruit custard: thick bright yellow vanilla custard with chopped banana, apple, grapes and pomegranate seeds, in a glass bowl. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+### Drink
+
+#### Qehwa
+
+- File: `public/art/dish/qehwa.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Drink)
+
+```text
+Peshawari qehwa: a small handle-less glass cup of pale golden-green tea with one green cardamom pod floating, beside a tiny dish of two small pieces of jaggery (gur). Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Sheer chai
+
+- File: `public/art/dish/sheer-chai.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Drink) | Fallback background: cyan #00B3FF
+
+```text
+Sheer chai (pink tea): a cup of creamy pale pink milky tea with a thick velvety surface, topped with crushed pistachios and almonds. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Chai
+
+- File: `public/art/dish/chai.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Drink)
+
+```text
+Chai: a white cup of milky doodh patti tea, caramel-tan with a thin skin of cream, with two rusks beside it. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Lassi
+
+- File: `public/art/dish/lassi.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Drink)
+
+```text
+Lassi: a tall steel tumbler of thick, frothy white sweet lassi with a layer of malai cream on top. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Cold drink
+
+- File: `public/art/dish/cold-drink.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Drink)
+
+```text
+Cold drink: a tall glass of dark brown fizzy cola with ice cubes and a straw, bubbles on the surface, no bottle, no brand. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Rooh Afza
+
+- File: `public/art/dish/rooh-afza.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Drink) | Fallback background: cyan #00B3FF
+
+```text
+Rose sharbat: a tall glass of bright red-pink rose syrup drink with ice cubes and a few black basil seeds, no bottle, no brand. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Mint margarita
+
+- File: `public/art/dish/mint-margarita.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Drink)
+
+```text
+Mint margarita: a tall glass of slushy bright green frozen mint and lemon drink with crushed ice, fresh mint leaves and a lemon slice on top, a straw. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+### Vegetable and daal
+
+#### Daal mash
+
+- File: `public/art/dish/daal-mash.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Vegetable and daal)
+
+```text
+Daal mash: dry, separate, creamy-white urad lentils cooked with ghee, topped with julienned ginger, sliced green chillies, fried garlic and coriander, in a shallow bowl. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Daal chana
+
+- File: `public/art/dish/daal-chana.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Vegetable and daal)
+
+```text
+Daal chana: split chickpea lentils in a thick yellow gravy with whole grains visible, topped with a tarka of fried onions, cumin and dried red chillies, in a bowl. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Mix sabzi
+
+- File: `public/art/dish/mix-sabzi.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Vegetable and daal)
+
+```text
+Mix sabzi: potatoes, carrots, peas, cauliflower, green beans and capsicum cooked dry in a light tomato masala, colourful, in a shallow bowl. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Aloo palak
+
+- File: `public/art/dish/aloo-palak.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Vegetable and daal)
+
+```text
+Aloo palak: potato cubes in a dark green spinach gravy with a little oil and fried garlic, in a shallow bowl. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Bhindi
+
+- File: `public/art/dish/bhindi.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Vegetable and daal)
+
+```text
+Bhindi masala: okra cut into rounds and fried with sliced onions and tomato, green with brown crispy edges, in a shallow bowl. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Saag
+
+- File: `public/art/dish/saag.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Vegetable and daal)
+
+```text
+Saag: thick, dark green mashed mustard greens in a clay bowl, a big pat of white butter melting on top. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Karela
+
+- File: `public/art/dish/karela.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Vegetable and daal)
+
+```text
+Karela: bitter-gourd rounds stir-fried with onions until dark green and browned, the crinkled ridged skin visible, in a shallow bowl. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Aloo gobi
+
+- File: `public/art/dish/aloo-gobi.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Vegetable and daal)
+
+```text
+Aloo gobi: cauliflower florets and potato cubes cooked dry in a turmeric-yellow masala with cumin seeds, ginger and coriander. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+#### Kari pakora
+
+- File: `public/art/dish/kari-pakora.webp` | Generate 1024x1024 | Final 256x256 WebP-a | Used: plate on the cloth, dish picker (Vegetable and daal)
+
+```text
+Kari pakora: a bowl of thick yellow yoghurt and gram-flour kadhi with soft round pakoras floating in it, topped with a tarka of dried red chillies, cumin and curry leaves. Realistic high-detail food photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm appetising palette. Served on a round cream-white ceramic plate with a thin deep red rim line; any bowl, karahi, glass or cup sits centred on that plate as an underplate. The plate is centred and fills 90% of a square frame. Fully transparent background, no cast shadow, no tablecloth, no hands, no cutlery unless named, no text.
+```
+
+Negative: `text, letters, logo, brand names, watermark, hands, tablecloth, angled view, perspective, cast shadow, food spilling off the plate, extra plates`
+
+---
+
+## 9. Animation
+
+### 9.1 Conventions
+
+- Units: pixels on the **figure canvas** (256 x 384, section 2 rig) for characters; pixels at 1x CSS size for table items. Rotation in degrees, positive = clockwise, always around the part's **pivot** (set `transform-origin` to the pivot).
+- Nest the DOM so children follow parents: `figure > legs`, `figure > torso-group > [torso img, upper-arm-l > forearm-l, upper-arm-r > forearm-r, head > (eyes, brows, mouth)]`. Front view: torso img z 0, arms z 1, head z 2. Back view: arms z 0, torso-back img z 1, head-back z 2.
+- `d` = direction toward the middle of the cloth: `+1` (down the screen) for the top row, `−1` for the bottom row. Every y offset marked "·d" is multiplied by it. The bottom row uses back-view parts; face changes are skipped for them.
+- "Rest pose": upper-arm-l +12°, forearm-l −30°, upper-arm-r −12°, forearm-r +30°. Which arm gestures: the one nearer the kabab plate (default R for top row, L for bottom row; mirror signs for L).
+- Easing: "out" = `cubic-bezier(.2,.8,.3,1)`, "in" = `cubic-bezier(.6,0,.9,.4)`, "io" = `ease-in-out`, "spring" = out with 8% overshoot. Times are starting points; keep them in one `TIMING` object so they can be tuned on a real phone.
+- Swap = change the `src` of a part (or toggle one of several pre-loaded images) at that moment, no fade.
+- `D` = distance from the kabab plate centre to each guest's dish plate (about 150 px on a phone); `L` = landing point of a fallen kabab.
+
+### 9.2 Reduced motion
+
+With `@media (prefers-reduced-motion: reduce)` (and `matchMedia` in JS): no loops, no movement, no scale or rotation. Every animation jumps straight to its **Static** frame (listed in each table). Opacity crossfades up to 150 ms are allowed so changes are still noticed. Elders show their situation picture (`art/elders/<elder>-<situation>.webp`) instead of the talking rig.
+
+### A1. Idle breathing + blinking (loops, every seated guest and idle elders)
+
+Parts: torso-group, upper arms, eyes. Random start offset per guest (0-3600 ms) so the table does not breathe in sync.
+
+| Frame | Time (ms) | What happens |
+|---|---|---|
+| F1 | 0-1800 (io) | torso-group scaleY 1 → 1.012 around torso pivot (80, 142); upper-arm-l +12° → +12.5°, upper-arm-r −12° → −12.5° |
+| F2 | 1800-3600 (io) | back to scaleY 1, arms back to rest. Loop. |
+| Blink B1 | every 2800-5200 ms (random) | eyes-open → eyes-half (60 ms) → eyes-closed (80 ms) → eyes-half (60 ms) → eyes-open. 15% chance of a double blink |
+| Glance G1 | every 6-9 s (random) | head rotate 0 → ±3° (300 ms, io), hold 900 ms, back 300 ms |
+
+Loops: yes. Static: F1 start, eyes-open, no blink.
+
+### A2. Sitting down (once, 900 ms)
+
+Parts: whole figure, torso-group, upper arms, mouth, brows, `art/extra/dust-puff.webp`.
+
+| Frame | Time (ms) | What happens |
+|---|---|---|
+| F1 | 0-200 (out) | figure translateY −48 → −40, opacity 0 → 1; upper-arm-l +35°, upper-arm-r −35° (arms out for balance); forearms 0° |
+| F2 | 200-380 (in) | figure translateY −40 → +4 (drops onto the seat); mouth-open, brows-raised |
+| F3 | 380-460 | squash: torso-group scaleY 0.94, scaleX 1.03; dust-puff appears centred at figure (128, 330), scale 0.4 → 1, opacity 0 → 0.9 |
+| F4 | 460-620 (out) | rebound: torso-group scaleY 1.03 → 1, figure y +4 → 0; dust scale 1 → 1.4, opacity 0.9 → 0.4; arms ease toward rest |
+| F5 | 620-900 (io) | rest pose; mouth-smile, brows-neutral; dust opacity → 0 and removed |
+
+Loops: no. Static: F5 (rest pose, smile), no dust.
+
+### A3. Putting the dish down (once, 1100 ms, after choosing a dish)
+
+Parts: torso-group, head, upper arms, forearm-*-hold, dish sprite. The dish (256 sprite shown at about 70 px) is a child of the figure while held.
+
+| Frame | Time (ms) | What happens |
+|---|---|---|
+| F1 | 0-250 (out) | swap forearms to `hold`; upper-arm-l −20°, upper-arm-r +20°, forearm-l −60°, forearm-r +60° (hands meet in front of the chest); dish fades in at figure (128, 245), scale 0.8 |
+| F2 | 250-650 (io) | lean in: torso-group scaleY 0.96, translateY +4·d; head translateY +6·d; upper-arm-l −35°, upper-arm-r +35°, forearm-l −20°, forearm-r +20°; dish moves to its plate spot (figure (128, 372)·d side), scale 0.8 → 1.0 |
+| F3 | 650-750 (spring) | dish lands: scale 1.04 → 1; reparent dish to the cloth; at 700 swap forearms to `rest`; 2 steam wisps start (A14) on hot dishes |
+| F4 | 750-1100 (io) | back to rest pose; mouth-smile; head nod +2° → 0 |
+
+Loops: no. Static: dish on its plate, rest pose, smile.
+
+### A4. Offer gesture (in 450 ms, hold loop, out 400 ms)
+
+Parts: gesturing upper arm + `forearm-*-offer`, torso-group, head, eyes, brows, mouth. Values for the R arm; mirror signs for L.
+
+| Frame | Time (ms) | What happens |
+|---|---|---|
+| F1 | 0-150 (out) | anticipation: upper-arm-r −12° → −18°; head −2° |
+| F2 | 150-450 (spring) | at 150 swap `forearm-r-offer`; upper-arm-r → +30°, forearm-r → −10° (palm up toward the kabab plate); torso-group rotate +2°; head +6° (generous tilt); eyes-half, brows-raised, mouth-smile |
+| F3 (hold) | loop 1200 | hand bob: forearm-r −10° → −12° → −10° (io) while waiting |
+| F4 (out) | 400 (io) | back to rest, swap `forearm-r-rest` at the end, mouth-neutral |
+
+Loops: only F3. Static: F2 end pose.
+
+### A5. Grab gesture (550 ms)
+
+Parts: gesturing upper arm + `forearm-*-grab`, torso-group, head, eyes, brows, mouth.
+
+| Frame | Time (ms) | What happens |
+|---|---|---|
+| F1 | 0-120 (out) | anticipation: torso-group rotate −3°; upper-arm-r −22°; eyes-half, brows-angry |
+| F2 | 120-260 (in, fast) | swap `forearm-r-grab`; upper-arm-r → +45°, forearm-r → −25°; torso-group rotate +4°, translateY +4·d; mouth-open |
+| F3 | 260-360 | hold on the kabab: forearm-r shake ±1° every 50 ms |
+| F4 | 360-550 (out) | pull back: upper-arm-r → +10°, forearm-r → +60° (hand to chest); torso back to 0; mouth-smile (smug), brows-raised |
+
+Loops: no. Static: F2 end pose.
+
+### A6. Bowl lifting + plate turning (the reveal, 1000 ms, then A7, A8 or A9)
+
+Parts: `steel-bowl`, `kabab-plate`, `kabab-whole`, the two guests, each guest's answer chip (drawn in code).
+
+| Frame | Time (ms) | What happens |
+|---|---|---|
+| F1 | 0-200 | suspense: bowl rotate +2° → −2° → 0 (two 100 ms wiggles) |
+| F2 | 200-550 (out) | lift: bowl scale 1 → 1.18, translate (−8, −24); its drop-shadow offset 6 → 18 px, blur 6 → 14 px, opacity .35 → .2 (it is rising toward the camera) |
+| F3 | 550-800 (io) | bowl moves aside to (−90, −30) from the plate centre, rotate −20°, scale 1.18 → 1.05 |
+| F4 | 650-950 | plate turning: each guest's answer chip flips: rotateY 0 → 90° (150 ms, in), swap face (offer / grab), 90° → 0 (150 ms, out). The kabab plate turns a quarter wobble: rotate 0 → −8° → 0 |
+| F5 | 800-1000 | bowl opacity 1 → 0, removed. At 800 both guests start their gesture: A4 (offer) or A5 (grab) |
+| → | 1000 | result: A7 (both offered), A8 (one grabbed), A9 + A10 (both grabbed) |
+
+Loops: no. Static: bowl hidden, chips face up, final result state of A7/A8/A10.
+
+### A7. Kabab splitting (both offered, 1300 ms)
+
+Parts: `kabab-whole`, `kabab-half-a`, `kabab-half-b`, `crumbs-sheet`, `sparkle`, both guests' faces. The halves are drawn with a base rotation of +90° so the left half becomes the top half and the right half the bottom half.
+
+| Frame | Time (ms) | What happens |
+|---|---|---|
+| F1 | 0-200 (io) | both offer hands hover (A4 F3); kabab-whole scale 1 → 1.06 |
+| F2 | 200-300 | crack: swap kabab-whole → half-a + half-b at the same spot; 6 crumbs burst from the centre to radius 30 px, random rotation, opacity 1 → 0 over 500 ms |
+| F3 | 300-700 (out) | half-a translate (0, −28), rotate +90° − 8°; half-b translate (0, +28), rotate +90° + 8° |
+| F4 | 700-1200 (io) | half-a slides to the top guest's plate (0, −D), half-b to the bottom guest's plate (0, +D), both scale → 0.8; both guests: eyes-closed, mouth-smile, head nod +3° (900-1200); offer hands return (A4 F4) |
+| F5 | 1200-1300 | halves settle (scale 0.82 → 0.8); sparkle at the plate centre scale 0 → 1 → 0, rotate 0 → 45° |
+
+Loops: no. Static: halves on both plates, both guests smiling.
+
+### A8. Kabab sliding to the grabber (one grabbed, 1100 ms)
+
+Parts: `kabab-whole`, `crumbs`, both guests. `G` = +1 if the grabber is the bottom guest, −1 if the top guest.
+
+| Frame | Time (ms) | What happens |
+|---|---|---|
+| F1 | 0-150 | grabber's hand arrives over the kabab (A5 F2); the offerer's hand is still out (A4 F3) |
+| F2 | 150-600 (io) | kabab translate (0, 0) → (0, G·D) with 6% overshoot, rotate 0 → +25°; drop 3 crumbs along the path at 250, 380 and 500 ms (they stay and fade over 2 s) |
+| F3 | 600-750 (spring) | kabab lands on the grabber's plate: scale 1 → 0.9 → 0.85 |
+| F4 | 300-1100 | offerer: mouth-shocked (300-700), at 450 swap forearm to `rest` and let the arm drop slowly (300 ms), at 800 brows-angry + eyes-half + mouth-neutral, head rotate 5° toward the grabber |
+| F5 | 600-1100 | grabber: A5 F4 (smug), eyes-half, brows-raised, mouth-smile |
+
+Loops: no. Static: kabab on the grabber's plate; offerer annoyed face, grabber smug face.
+
+### A9. Both grabbing, kabab flies (900 ms, then A10)
+
+Parts: both guests (grab arms), `kabab-whole`, its drop-shadow. `Δx` = random ±(60-120) px; `L` = (Δx, random ±20).
+
+| Frame | Time (ms) | What happens |
+|---|---|---|
+| F1 | 0-150 | both guests' hands arrive (A5 F2) |
+| F2 | 150-300 | tug of war: kabab scaleX 1.1, scaleY 0.92; kabab x shake ±3 px every 50 ms; both mouth-open, brows-angry |
+| F3 | 300-420 (out) | slip: both upper arms jerk back 15° outward; kabab launches: scale 1 → 1.35, rotate 0 → 200°, translate to (Δx/2, −40); shadow offset 6 → 30 px, blur 6 → 20 px, opacity .35 → .12 |
+| F4 | 420-650 (out) | apex: scale 1.35 → 1.5, rotate → 420° |
+| F5 | 650-900 (in) | falls: scale 1.5 → 1.0, rotate → 560°, translate to L; shadow back to normal. Both guests: mouth-shocked, brows-raised, head rotate ±6° following the kabab; arms back to rest |
+
+Loops: no. Static: skip to the A10 static frame.
+
+### A10. Falling + stain spreading (1500 ms, right after A9)
+
+Parts: `kabab-whole` → `kabab-fallen`, `stain-1/2/3`, `crumbs-sheet`, both guests. The stain is saved (position, variant, rotation, scale) and drawn forever.
+
+| Frame | Time (ms) | What happens |
+|---|---|---|
+| F1 | 0-80 | impact: swap to `kabab-fallen`; squash scaleX 1.18, scaleY 0.82; 8 crumbs burst to radius 40 px |
+| F2 | 0-700 (out) | stain (random variant 1-3, random rotation 0-360°, random scale 0.9-1.15) at L under the kabab, `mix-blend-mode: multiply`: scale 0.2 → 1.0, opacity 0 → 0.85 |
+| F3 | 80-300 (spring) | kabab un-squash to scale 1, small hop translateY −6 → 0 |
+| F4 | 600-1300 (in) | kabab slides off the nearest long edge onto the "floor": translate past the border + 60 px, rotate +40°, opacity 1 → 0 in the last 200 ms; then removed |
+| F5 | 100-1500 | both guests: mouth-shocked until 900, then mouth-neutral + brows-angry + eyes-half, heads rotate 4° toward each other (glare). At 400 the elder appears (A11) |
+
+Loops: no. Static: stain at full size, no kabab, both guests with angry brows.
+
+### A11. Elders talking (loops while the line is shown)
+
+Parts: elder rig (section 2), mouth-small / open / neutral / smile, gesture forearms, props.
+
+Entry: the elder's panel slides up 16 px and fades in (200 ms, out). Exit: fades out 200 ms.
+
+Mouth cycle (all elders, loops while the text is typing): small 100 → open 120 → small 90 → neutral 80 → open 140 → small 100 → neutral 160 (= 790 ms). Shuffle two neighbours each loop so it does not look mechanical. When the text finishes, hold the expression's mouth from 2.3.
+
+| Elder / gesture | Frames |
+|---|---|
+| Dadi, dramatic despair | F1 0-250 (out): swap `forearm-l-forehead`, upper-arm-l −95°, head −10°, torso-group rotate −4°, eyes-closed, brows-sad, mouth-wail. F2 loop 1400 ms (io): torso −4° ↔ −6°, head −10° ↔ −13°. Every second loop swap forearm-r to `chador` for 600 ms (dabs her eyes) |
+| Dadi, disappointed | F1 0-300: eyes-half, brows-sad, head +8°. F2 loop 1600 ms: head shake +5° ↔ +11° (io), mouth-frown between phrases |
+| Ammi, sharp with chappal | F1 0-200 (spring): swap `forearm-r-chappal`, upper-arm-r −70°, forearm-r +40°, eyes-narrow, brows-angry, torso-group rotate +3°. F2 loop: forearm-r +40° → +52° → +40° (260 ms each, io) x3, then hold 600 ms; `chappal` prop rotates ±10° around its grip pivot (20, 60), 80 ms behind the forearm (follow-through). The chappal is never thrown |
+| Ammi, smug comparison | eyes-side, brows-raised, mouth-smirk, `forearm-l-hip` with upper-arm-l +25°; loop 2000 ms: head +5° ↔ +2° |
+| Chacha, lecturing finger | F1 0-250 (out): swap `forearm-r-finger`, upper-arm-r −60°, forearm-r +70°, brows-raised. F2 loop: forearm-r +62° ↔ +78° every 180 ms, 4 wags, then pause 500 ms; head nods ±2° on every second wag; eyes-closed on every fourth wag (self-important) |
+| Chacha, smug | eyes-side, mouth-smirk, `glasses` translateY 0 → +3 (slides down the nose, 300 ms), `forearm-l-watch` taps: forearm-l −5° ↔ 0° every 250 ms |
+
+Which gesture per situation (default; the situation pictures in section 2 match):
+
+| Situation | Dadi | Ammi | Chacha |
+|---|---|---|---|
+| split | proud | smug | lecturing |
+| grab, grabber's side | disappointed | sharp with chappal | lecturing |
+| grab, victim's side | disappointed (kind) | sharp (at the grabber) | lecturing |
+| fell | dramatic despair | sharp with chappal | lecturing |
+| welcome / empty seat / offline | disappointed | smug | smug (watch) |
+| roti puffed | proud | smug | proud |
+| roti cloud | disappointed | smug | lecturing |
+| roti burnt | dramatic despair | sharp with chappal | lecturing |
+| board top / bottom | proud / disappointed | smug / smug | proud / lecturing |
+
+Loops: yes while talking. Static: the matching situation picture, no rig.
+
+### A12. Roti puffing (good roti, 1600 ms)
+
+Parts: `dough-flat`, `roti-cooked`, `roti-puffed` (all clipped to the drawn path with `clip-path: path()` or canvas), `flour-dust`, `sparkle`, `steam-wisp`, Ammi.
+
+| Frame | Time (ms) | What happens |
+|---|---|---|
+| F1 | 0-300 (io) | crossfade dough → `roti-cooked` (opacity 0 → 1); flour-dust opacity 1 → 0.4 |
+| F2 | 300-700 | 3-5 small bubbles (code: radial gradients) appear at random points, scale 0 → 1, staggered 80 ms |
+| F3 | 700-1100 (out) | crossfade → `roti-puffed`; whole roti scale 1 → 1.08; drop-shadow offset 4 → 10 px (it lifts) |
+| F4 | 1100-1250 | balloon jiggle: scale 1.08 → 1.05 → 1.07 |
+| F5 | 1250-1600 | sparkle at the edge scale 0 → 1 → 0, rotate 45°; 1-2 steam wisps (A14). From 1200 Ammi reacts (`ammi-roti-puffed`, rig: smug) |
+
+Loops: no. Static: `roti-puffed` at scale 1.06, no sparkle.
+
+### A13. Roti burning (2000 ms)
+
+Parts: `roti-cooked`, `roti-burnt`, `smoke-wisp` x3, Ammi.
+
+| Frame | Time (ms) | What happens |
+|---|---|---|
+| F1 | 0-300 (io) | as A12 F1 |
+| F2 | 300-1200 (linear) | crossfade `roti-cooked` → `roti-burnt` (opacity 0 → 1) |
+| F3 | 600-2000 | smoke wisps spawn at 600, 900, 1200 ms at random points on the roti: translateY 0 → −80, scale 0.6 → 1.3, opacity 0 → 0.7 → 0 over 1400 ms, x drift ±10 px (sine) |
+| F4 | 1200-1400 (io) | roti curls: scale 1 → 0.97, rotate 0 → −2° |
+| F5 | 1000-2000 | Ammi: `ammi-roti-burnt` + rig "sharp with chappal" (fanning) |
+
+Loops: no. Static: `roti-burnt`, one smoke wisp at 50% opacity.
+
+### A13b. Roti cloud (1200 ms)
+
+| Frame | Time (ms) | What happens |
+|---|---|---|
+| F1 | 0-300 | as A12 F1 |
+| F2 | 300-800 (spring) | crossfade → `roti-cloud` clipped to the drawn path; scale 1 → 1.05 → 1 with skewX ±2° wobble |
+| F3 | 800-1200 | flour-dust puff: opacity 0 → 0.6 → 0, scale 1 → 1.15. Ammi: `ammi-roti-cloud` |
+
+Loops: no. Static: `roti-cloud` at scale 1.
+
+### A14. Steam over hot dishes and chai (loops)
+
+Parts: `steam-wisp` x2 per dish. Period 2400 ms, second wisp offset 1200 ms: translateY 0 → −40, scaleX 1 → 1.3, opacity 0 → 0.6 → 0, x sine ±4 px. Hot dishes: karahis, nihari, haleem, paye, chai, qehwa, sheer chai, doodh jalebi, daals and curries.
+
+Loops: yes. Static: no steam.
+
+### A15. Changing seats (walking along the table)
+
+Parts: whole figure, torso-group, upper arms, `dust-puff`.
+
+| Frame | Time (ms) | What happens |
+|---|---|---|
+| F1 | 0-150 | crouch: torso-group scaleY 0.95 |
+| F2 | 150 + 300 per hop | hops along x toward the new seat (one hop per 60 px): each hop translateY 0 → −18 → 0 (sine), rotate +3° / −3° alternating; arms out ±15° |
+| F3 | last 150 | land: A2 F3-F5 shortened to 300 ms (squash, dust, settle) |
+
+If the new seat is more than 3 places away: fade out 200 ms, the table scrolls smoothly to the new seat, then play A2 there. Loops: no. Static: figure appears at the new seat.
+
+### A16. Guest reactions (reusable, 400 ms each)
+
+| Reaction | Parts |
+|---|---|
+| Happy | eyes-closed, mouth-smile, head nod +3° twice (200 ms each) |
+| Shocked | mouth-shocked, brows-raised, eyes-open, head −3°, torso-group translateY −2 |
+| Annoyed | brows-angry, eyes-half, mouth-neutral, head rotate 4° toward the other guest |
+
+Static: the end expression.
+
+### A17. Empty seat invite (loops)
+
+`cushion-share` scale 1 → 1.03 → 1 every 2000 ms (io), its chai steams (A14). Static: no pulse.
+
+### A18. Fly visits an old stain (optional, loops rarely)
+
+Every 20-40 s one stain older than a day gets a visit: `fly` follows a random curvy path (3 s), lands on the stain (2 s, tiny ±2° jitter), leaves off-screen (1 s). Static: never shown.
