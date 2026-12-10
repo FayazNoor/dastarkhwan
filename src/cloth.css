@@ -579,3 +579,13 @@ img.character.art, .mine img.character.art { opacity: 1; filter: drop-shadow(0 0
 .guest-name { font-size: 14px; font-weight: 700; line-height: 1.25; padding: 1px 9px; overflow: hidden; text-overflow: ellipsis; }
 .guest-city { font-size: 11px; font-weight: 700; line-height: 1.3; padding: 1px 8px; letter-spacing: .03em; color: #f6e3b4; }
 .mine .guest-name { background: #ffd66e; color: #2a120c; }
+
+/* real table art */
+.stain { width: 54px; height: 54px; border-radius: 0; background: url(/art/table/stain-1.webp) center / contain no-repeat; }
+.stain.v2 { background-image: url(/art/table/stain-2.webp); }
+.stain.v3 { background-image: url(/art/table/stain-3.webp); }
+.table > .stain { width: 64px; height: 64px; translate: -50% -50%; opacity: .9; }
+.kabab.half-left, .kabab.half-right { clip-path: none; box-shadow: none; border-radius: 0; background: url(/art/table/kabab-half-a.webp) center / contain no-repeat; }
+.kabab.half-right { background-image: url(/art/table/kabab-half-b.webp); }
+.dish-plate { background: url(/art/table/plate.webp) center / 108% no-repeat, radial-gradient(circle, #fffdf8 0 54%, #e4dbc6 56% 58%, #fffdf8 60% 100%); }
+.dish-plate.bare::before { background: url(/art/table/crumbs.webp) center / contain no-repeat; }

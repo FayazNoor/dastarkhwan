@@ -248,7 +248,7 @@ export default function App() {
     <div className="cloth">
       <div className="table" onPointerMove={(e) => { if (e.pointerType === 'mouse' && e.buttons === 1) e.currentTarget.scrollLeft -= e.movementX }} style={{ gridTemplateColumns: `repeat(${cols}, ${COL_W}px)` }}>
         <div className="border-top" /><div className="border-bottom" />
-        {stains.map((s) => <div key={s.id} className="stain" style={{ position: 'absolute', left: s.x * cols * COL_W, top: `${s.y * 100}%` }} />)}
+        {stains.map((s) => <div key={s.id} className={`stain v${(s.id % 3) + 1}`} style={{ position: 'absolute', left: s.x * cols * COL_W, top: `${s.y * 100}%` }} />)}
         {Array.from({ length: cols }, (_, col) => {
           const top = seat(col, 1 - bottomSide), bot = seat(col, bottomSide)
           const r = me && (top?.id === me.id || bot?.id === me.id) ? myRoundWith(top?.id === me.id ? bot?.id : top?.id) : undefined
