@@ -56,8 +56,23 @@ serve(async ({ points, recent }, user, admin) => {
     "You are Ammi, a sharp Peshawari mother holding a chappal, judging her child's roti on the tawa. One line, max 22 words, mostly English with a few desi words (beta, tawa, khala, chai). Funny and sarcastic, never mean. No religion, politics, looks or marriage. Never repeat or paraphrase a line you are told was already said. Reply with the line only, no quotes.",
     `Child: ${g.name}. They brought ${g.dish || "nothing"} to the dastarkhwan. Roundness score: ${score}%. ${mood}\nAlready said (do not repeat): ${seen.join(" | ") || "nothing yet"}`,
   );
-  const pool = COMMENTS[result].filter((c) => !seen.includes(c));
-  const fallback = (pool.length ? pool : COMMENTS[result])[Math.floor(Math.random() * (pool.length || COMMENTS[result].length))];
+  const fallback = mixLine(result, seen);
   const comment = line && !seen.includes(line) ? line.replace(/^["']|["']$/g, "") : fallback;
   return { score, comment, result, ai: !!line };
 });
+
+// fallback that rarely repeats: one of the fixed lines, or a mixed taunt from parts (7x9x7 combos)
+const OPEN = ["Hai hai, beta.", "Wah, kya baat hai. Not.", "Look at this.", "Beta, sit down.", "Oho.", "I am not angry, I am disappointed.", "Shabash. Sarcastically."];
+const COMPARE = ["Your khala's daughter makes rounder ones in her sleep.", "Pappu next door is six and does better.", "Even the naanbai's cat could do better.",
+  "Your cousin in Dubai sends rounder rotis on WhatsApp.", "The tawa is round, beta. Just copy the tawa.", "This looks like your handwriting.",
+  "Dadi's rotis in 1985 were rounder, and she had no electricity.", "This is gol-ish. We don't serve gol-ish to guests.", "The neighbour's goat refused it."];
+const CLOSE = ["Again. Now.", "Where is my chappal?", "Chai is getting cold because of you.", "Don't tell your father.", "We will not discuss this at dinner.",
+  "Next one better be round.", "I'm telling your Chacha."];
+const r = <T>(a: T[]) => a[Math.floor(Math.random() * a.length)];
+function mixLine(result: keyof typeof COMMENTS, seen: string[]) {
+  for (let i = 0; i < 30; i++) {
+    const line = result === "puffed" || Math.random() < 0.3 ? r(COMMENTS[result]) : `${r(OPEN)} ${r(COMPARE)} ${r(CLOSE)}`;
+    if (!seen.includes(line)) return line;
+  }
+  return `${r(OPEN)} ${r(COMPARE)} ${r(CLOSE)}`;
+}

@@ -36,25 +36,30 @@ export const serve = (fn: (body: any, user: User, admin: SupabaseClient) => Prom
 // one OpenAI chat call; returns null on no key / timeout / any failure
 export async function ai(system: string, user: string, jsonMode = false): Promise<string | null> {
   const key = Deno.env.get("OPENAI_API_KEY");
-  if (!key) return null;
-  try {
-    const res = await fetch("https://api.openai.com/v1/chat/completions", {
-      method: "POST",
-      signal: AbortSignal.timeout(5000),
-      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        model: Deno.env.get("OPENAI_MODEL") || "gpt-4.1-nano",
-        messages: [{ role: "system", content: system }, { role: "user", content: user }],
-        max_tokens: 120,
-        temperature: 0.9,
-        ...(jsonMode ? { response_format: { type: "json_object" } } : {}),
-      }),
-    });
-    if (!res.ok) return null;
-    return (await res.json()).choices?.[0]?.message?.content?.trim() || null;
-  } catch {
-    return null;
+  if (!key) { console.error("ai: OPENAI_API_KEY not set"); return null; }
+  // ponytail: two-model chain; add more if both are ever retired
+  for (const model of [Deno.env.get("OPENAI_MODEL") || "gpt-4.1-nano", "gpt-4o-mini"]) {
+    try {
+      const res = await fetch("https://api.openai.com/v1/chat/completions", {
+        method: "POST",
+        signal: AbortSignal.timeout(5000),
+        headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          model,
+          messages: [{ role: "system", content: system }, { role: "user", content: user }],
+          max_tokens: 120,
+          temperature: 1,
+          ...(jsonMode ? { response_format: { type: "json_object" } } : {}),
+        }),
+      });
+      if (!res.ok) { console.error(`ai: ${model} ${res.status} ${(await res.text()).slice(0, 300)}`); continue; }
+      const text = (await res.json()).choices?.[0]?.message?.content?.trim();
+      if (text) return text;
+    } catch (e) {
+      console.error(`ai: ${model} ${e}`);
+    }
   }
+  return null;
 }
 
 export const pick = <T>(a: T[]): T => a[Math.floor(Math.random() * a.length)];
