@@ -475,10 +475,10 @@ function GolRoti({ onScore }: { onScore: () => void }) {
   async function done() {
     if (pts.current.length < 20) { pts.current = []; canvas.current!.getContext('2d')!.clearRect(0, 0, size, size); return }
     setBusy(true)
-    const { data, error } = await supabase.functions.invoke('roti', { body: { points: pts.current } })
+    const { data, error } = await supabase.functions.invoke('roti', { body: { points: pts.current, recent: JSON.parse(localStorage.getItem('roti-said') || '[]') } })
     setBusy(false)
     if (error || data?.error) setRes({ score: 0, comment: data?.error || 'The tawa is too hot. Try again.', result: 'burnt' })
-    else { setRes(data); onScore() }
+    else { setRes(data); onScore(); localStorage.setItem('roti-said', JSON.stringify([...JSON.parse(localStorage.getItem('roti-said') || '[]'), data.comment].slice(-15))) }
   }
   function again() { pts.current = []; setRes(null); canvas.current?.getContext('2d')!.clearRect(0, 0, size, size) }
   return (
