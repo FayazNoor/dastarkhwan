@@ -87,7 +87,7 @@ export default function App() {
   const [stats, setStats] = useState<Stats | null>(null)
   const [roti, setRoti] = useState<{ guest_id: string; score: number }[]>([])
   const [sheet, setSheet] = useState<Sheet>(null)
-  const [poster, setPoster] = useState(true)
+  const [poster, setPoster] = useState(!location.search.includes('table'))
   const [note, setNote] = useState('')
   const [reveal, setReveal] = useState<Round | null>(null)
   const [target, setTarget] = useState<Guest | null>(null)
@@ -235,7 +235,7 @@ export default function App() {
 
   return (
     <div className="cloth">
-      <div className="table" onPointerMove={(e) => { if (e.pointerType === 'mouse' && e.buttons === 1) e.currentTarget.scrollLeft -= e.movementX }} style={{ gridTemplateColumns: `repeat(${cols}, ${COL_W}px)`, width: cols * COL_W }}>
+      <div className="table" onPointerMove={(e) => { if (e.pointerType === 'mouse' && e.buttons === 1) e.currentTarget.scrollLeft -= e.movementX }} style={{ gridTemplateColumns: `repeat(${cols}, ${COL_W}px)`, width: cols * COL_W, minWidth: "100vw" }}>
         <div className="border-top" /><div className="border-bottom" />
         {stains.map((s) => <div key={s.id} className="stain" style={{ position: 'absolute', left: s.x * cols * COL_W, top: `${s.y * 100}%` }} />)}
         {Array.from({ length: cols }, (_, col) => {
@@ -252,7 +252,7 @@ export default function App() {
       </div>
 
       <button className="corner-tl" onClick={() => setSheet('ratio')} aria-label="Peshawar hospitality ratio">
-        <b>{hosp ?? '–'}%</b><small>offered the kabab</small>
+        <b>{hosp ?? "–"}%</b> <small>offered the kabab</small>
       </button>
       <div className="corner-tr">
         <button className="gol-q" onClick={() => (me ? setSheet('roti') : toast('Sit down first. Ammi does not let strangers near her tawa.'))}>Are you the best roti maker in Peshawar?</button>
