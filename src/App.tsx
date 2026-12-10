@@ -18,6 +18,10 @@ type Stats = { decisions: number; offers: number; foreign_decisions: number; for
 type Sheet = null | 'name' | 'dish' | 'answer' | 'visit' | 'profile' | 'boards' | 'ratio' | 'roti'
 
 const COL_W = 170
+// design preview only: ?reveal=split|fall|grab|lost shows the reveal with a fake round (id -1, never stored)
+const DEBUG = new URLSearchParams(location.search)
+const DEMO_REVEAL: Round | null = DEBUG.get('reveal') ? (([x, y, px, py]) => ({ id: -1, a: 'demo', b: 'guest', a_answer: x, b_answer: y, a_points: px, b_points: py, outcome: '', elder: 'Dadi', elder_line: 'In my day we fought over the bones, and we said thank you.', created_at: '' }))(
+  ({ split: ['offer', 'offer', 10, 10], fall: ['grab', 'grab', -5, -5], grab: ['grab', 'offer', 20, 5], lost: ['offer', 'grab', 5, 20] } as Record<string, [string, string, number, number]>)[DEBUG.get('reveal')!] || ['offer', 'offer', 10, 10]) : null
 const pct = (a: number, b: number) => (b ? Math.round((100 * a) / b) : null)
 const regionName = (code: string) => { try { return new Intl.DisplayNames(['en'], { type: 'region' }).of(code) || code } catch { return code } }
 
@@ -55,12 +59,15 @@ function beep(kind: 'clink' | 'thud') {
 
 function DishPlate({ g }: { g: Guest }) {
   const [img, setImg] = useState(true)
-  if (!g.dish) return <div className="dish-plate"><span className="dish-name">empty plate</span></div>
+  if (!g.dish) return <div className="dish"><div className="dish-plate bare" /><span className="dish-tag none">came empty-handed</span></div>
+  const art = !g.dish_emoji && img
   return (
-    <div className="dish-plate" title={g.dish}>
-      {g.dish_emoji ? <span className="dish-emoji">{g.dish_emoji}</span>
-        : img && <img src={`/art/dish/${slug(g.dish)}.webp`} alt="" width={64} height={64} onError={() => setImg(false)} />}
-      <span className="dish-name">{g.dish}</span>
+    <div className="dish" title={g.dish}>
+      <div className={`dish-plate ${g.dish_emoji || art ? '' : 'noimg'}`} style={{ '--h': (g.dish.length * 37) % 50 - 25 } as React.CSSProperties}>
+        {g.dish_emoji ? <span className="dish-emoji">{g.dish_emoji}</span>
+          : img && <img src={`/art/dish/${slug(g.dish)}.webp`} alt="" width={64} height={64} onError={() => setImg(false)} />}
+      </div>
+      <span className="dish-tag">{g.dish}</span>
     </div>
   )
 }
@@ -86,10 +93,10 @@ export default function App() {
   const [answer, setAnswer] = useState<string | null>(null)
   const [stats, setStats] = useState<Stats | null>(null)
   const [roti, setRoti] = useState<{ guest_id: string; score: number }[]>([])
-  const [sheet, setSheet] = useState<Sheet>(null)
+  const [sheet, setSheet] = useState<Sheet>(DEBUG.get('sheet') as Sheet) // ?sheet=boards: design preview only
   const [poster, setPoster] = useState(!location.search.includes('table'))
   const [note, setNote] = useState('')
-  const [reveal, setReveal] = useState<Round | null>(null)
+  const [reveal, setReveal] = useState<Round | null>(DEMO_REVEAL)
   const [target, setTarget] = useState<Guest | null>(null)
   const [busy, setBusy] = useState(false)
   const [muted, setMuted] = useState(true)
@@ -106,7 +113,9 @@ export default function App() {
 
   // public table: guests, stains, numbers
   useEffect(() => {
-    supabase.from('guests').select('*').order('col').then(({ data }) => data && setGuests(data))
+    // design preview only: ?demo fills the cloth with made-up guests, locally, nothing is written
+    if (DEBUG.has('demo')) setGuests(['Gul Khan|Peshawar|Chapli Kabab', 'Ayesha|Lahore|Kabuli Pulao', 'Baba Jan|Mardan|', 'Sana|Karachi|Biryani', 'Tom|London|Shami Kabab', 'Zarmina|Swat|Kheer', 'Bilal|Quetta|Sajji'].map((t, i) => { const [name, city, dish] = t.split('|'); return { id: `demo${i}`, name, city, country: i === 4 ? 'United Kingdom' : 'Pakistan', character: [0, 1, 2, 9, 7, 4, 3][i], dish: dish || null, dish_category: 'Meat', dish_emoji: null, col: i >> 1, side: i & 1, points: 10 * i, created_at: '' } }))
+    else supabase.from('guests').select('*').order('col').then(({ data }) => data && setGuests(data))
     supabase.from('stains').select('id,x,y').then(({ data }) => data && setStains(data))
     loadStats(); loadRoti()
     fetch('/api/geo').then((r) => r.json()).then((d) => { geo.current = { city: d.city, country: d.country ? regionName(d.country) : '' } }).catch(() => {})
@@ -220,13 +229,14 @@ export default function App() {
     const pos = side === bottomSide ? 'bottom' : 'top'
     if (!g) return (
       <button className={`seat ${pos} empty`} onClick={me ? share : () => setSheet('name')}>
-        <span className="invite">{me ? 'empty seat — come sit opposite me' : 'empty seat — sit here'}</span>
+        <span className="cushion" />
+        <span className="invite">{me ? <><Share2 size={12} /> drag a friend here</> : 'sit here'}</span>
       </button>
     )
     return (
       <div className={`seat ${pos} ${g.id === uid ? 'mine' : ''}`} onClick={() => tapGuest(g)}>
         <Character idx={g.character} size={64} />
-        <div className="guest-name">{g.name}{g.id === uid ? ' (you)' : ''}</div>
+        <div className="guest-name">{g.name}{g.id === uid && <i className="you">you</i>}</div>
         <div className="guest-city">{[g.city, g.country].filter(Boolean).join(', ') || 'somewhere nice'}</div>
         <DishPlate g={g} />
       </div>
@@ -235,7 +245,7 @@ export default function App() {
 
   return (
     <div className="cloth">
-      <div className="table" onPointerMove={(e) => { if (e.pointerType === 'mouse' && e.buttons === 1) e.currentTarget.scrollLeft -= e.movementX }} style={{ gridTemplateColumns: `repeat(${cols}, ${COL_W}px)`, width: cols * COL_W, minWidth: "100vw" }}>
+      <div className="table" onPointerMove={(e) => { if (e.pointerType === 'mouse' && e.buttons === 1) e.currentTarget.scrollLeft -= e.movementX }} style={{ gridTemplateColumns: `repeat(${cols}, ${COL_W}px)` }}>
         <div className="border-top" /><div className="border-bottom" />
         {stains.map((s) => <div key={s.id} className="stain" style={{ position: 'absolute', left: s.x * cols * COL_W, top: `${s.y * 100}%` }} />)}
         {Array.from({ length: cols }, (_, col) => {
@@ -252,13 +262,13 @@ export default function App() {
       </div>
 
       <button className="corner-tl" onClick={() => setSheet('ratio')} aria-label="Peshawar hospitality ratio">
-        <b>{hosp ?? "–"}%</b> <small>offered the kabab</small>
+        <b>{hosp ?? '?'}<i>%</i></b><small>offered<br />the kabab</small>
       </button>
       <div className="corner-tr">
-        <button className="gol-q" onClick={() => (me ? setSheet('roti') : toast('Sit down first. Ammi does not let strangers near her tawa.'))}>Are you the best roti maker in Peshawar?</button>
         <button className="icon-btn" onClick={() => setMuted((m) => !m)} aria-label={muted ? 'Sound on' : 'Sound off'}>{muted ? <VolumeX size={18} /> : <Volume2 size={18} />}</button>
         <button className="icon-btn" onClick={() => setSheet('boards')} aria-label="Leaderboards"><Trophy size={18} /></button>
         <button className="icon-btn" onClick={() => (me ? setSheet('profile') : setSheet('name'))} aria-label="Profile"><User size={18} /></button>
+        <button className="gol-q" onClick={() => (me ? setSheet('roti') : toast('Sit down first. Ammi does not let strangers near her tawa.'))}>Are you the best roti maker in Peshawar?</button>
       </div>
 
       <div className="strip">
@@ -271,33 +281,38 @@ export default function App() {
 
       {poster && !me && (
         <div className="poster">
+          <p className="kicker">Peshawar · one cloth · one last kabab</p>
           <h1>DastarKhwan</h1>
+          <div className="teaser"><KababPlate /></div>
           <p className="question">How generous is Peshawar, really?</p>
-          <p className="pct">{hosp ?? '–'}%</p>
-          <p>of guests offered the last kabab. The rest have explanations.{stats ? ` (${stats.decisions} decisions so far)` : ''}</p>
+          <p className="pct">{hosp ?? '?'}<i>%</i></p>
+          <p className="sub">of guests offered the last kabab. The rest have explanations.{stats ? ` (${stats.decisions} decisions so far)` : ''}</p>
           <button className="btn" onClick={() => setSheet('name')}>Sit down</button>
           <button className="btn ghost" onClick={() => setPoster(false)}>Just looking at the food</button>
           <small>No sign-up. Just a name. We are not the bank.</small>
         </div>
       )}
 
-      {reveal && uid && (() => {
-        const m = mine(reveal, uid)
+      {reveal && (uid || reveal.id < 0) && (() => {
+        const who = uid || 'demo'
+        const m = mine(reveal, who)
         return (
-          <div className="napkin reveal" onClick={() => setReveal(null)}>
+          <div className={`reveal ${m.kind}`} role="dialog" onClick={() => setReveal(null)}>
+            <div className="rays" />
             <h2>The bowl is lifted</h2>
-            <KababPlate kind={m.kind} anim />
-            <p>{storyOf(reveal, uid, name)}</p>
+            <div className="reveal-plate"><KababPlate kind={m.kind} anim /></div>
+            <p className="reveal-pts">{m.myPts > 0 ? '+' : ''}{m.myPts}</p>
+            <p className="reveal-story">{storyOf(reveal, who, name)}</p>
             {reveal.elder_line
-              ? <p className="elder-line"><span className="elder-name">{reveal.elder}</span> {reveal.elder_line}</p>
-              : <p className="elder-line"><span className="elder-name">…</span> an elder is clearing their throat</p>}
-            <button className="btn ghost">Fine</button>
+              ? <p className="elder-line"><span className="elder-name">{reveal.elder} says</span>{reveal.elder_line}</p>
+              : <p className="elder-line waiting"><span className="elder-name">an elder</span>is clearing their throat…</p>}
+            <button className="btn">{m.kind === 'fall' ? 'Sorry about the cloth' : m.kind === 'i_grabbed' ? 'No regrets' : 'Fine'}</button>
           </div>
         )
       })()}
 
       {sheet && (
-        <div className="napkin" role="dialog">
+        <div className={`napkin ${sheet}`} role="dialog">
           <button className="icon-btn close" onClick={() => setSheet(null)} aria-label="Close"><X size={18} /></button>
           {sheet === 'name' && <NameSheet busy={busy} onSit={sitDown} />}
           {sheet === 'dish' && me && <DishSheet me={me} guests={guests} onDone={() => setSheet(answer ? null : 'answer')} toast={toast} />}
