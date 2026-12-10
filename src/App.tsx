@@ -17,7 +17,7 @@ type Round = {
 type Stats = { decisions: number; offers: number; foreign_decisions: number; foreign_offers: number; hosts: { name: string; city: string | null; character: number; rounds: number; rate: number }[] }
 type Sheet = null | 'name' | 'dish' | 'answer' | 'visit' | 'profile' | 'boards' | 'ratio' | 'roti'
 
-const COL_W = 150
+const COL_W = 170
 const pct = (a: number, b: number) => (b ? Math.round((100 * a) / b) : null)
 const regionName = (code: string) => { try { return new Intl.DisplayNames(['en'], { type: 'region' }).of(code) || code } catch { return code } }
 
@@ -267,7 +267,7 @@ export default function App() {
         {dishCounts.top && ` · most brought: ${dishCounts.top[0]} (${dishCounts.top[1]})`}
       </div>
 
-      {note && <div className="note" role="status">{note}</div>}
+      {note && <div key={note} className="note" role="status">{note}</div>}
 
       {poster && !me && (
         <div className="poster">
@@ -384,8 +384,8 @@ function DishSheet({ me, guests, onDone, toast }: { me: Guest; guests: Guest[]; 
     <>
       <h2>What did you bring, {me.name}?</h2>
       <label className="search"><Search size={16} /><input placeholder="Search 100 dishes" value={q} onChange={(e) => setQ(e.target.value)} /></label>
-      {!q && <div className="chips">{Object.keys(MENU).map((c) => <button key={c} className={`chip ${c === cat ? 'on' : ''}`} onClick={() => setCat(c)}>{c}</button>)}</div>}
-      <div className="dish-grid">{list.map((d) => <button key={d.name} className="dish-option" onClick={() => bring(d)}>{d.name}</button>)}</div>
+      {!q && <div className="chips">{Object.keys(MENU).map((c) => <button key={c} className={`chip ${c === cat ? 'active' : ''}`} onClick={() => setCat(c)}>{c}</button>)}</div>}
+      <div className="dish-options">{list.map((d) => <button key={d.name} className="dish-option" onClick={() => bring(d)}>{d.name}</button>)}</div>
       <p><small>Not on the list? Type it. The elders will judge.</small></p>
       <form onSubmit={(e) => { e.preventDefault(); if (custom.trim()) bringCustom() }}>
         <input maxLength={30} placeholder="e.g. Nani's secret raita" value={custom} onChange={(e) => setCustom(e.target.value)} />
@@ -415,7 +415,7 @@ function Profile({ me, rounds, answer, name, busy, onAnswer, onDish, toast }: {
       <button className="btn offer" disabled={busy || answer === 'offer'} onClick={() => onAnswer('offer')}>Switch to offer</button>
       <button className="btn grab" disabled={busy || answer === 'grab'} onClick={() => onAnswer('grab')}>Switch to grab</button>
       <h2>Your look</h2>
-      <div className="chips">{Array.from({ length: 12 }, (_, i) => <button key={i} className={`chip ${i === me.character ? 'on' : ''}`} onClick={() => save({ character: i })}><Character idx={i} size={40} /></button>)}</div>
+      <div className="chips">{Array.from({ length: 12 }, (_, i) => <button key={i} className={`chip ${i === me.character ? 'active' : ''}`} onClick={() => save({ character: i })}><Character idx={i} size={40} /></button>)}</div>
       <h2>Your kababs</h2>
       {rounds.length ? [...rounds].reverse().map((r) => <p key={r.id}>{storyOf(r, me.id, name)}</p>) : <p>No kababs yet. Suspiciously polite.</p>}
     </>
