@@ -26,12 +26,15 @@ h1, h2 { font-family: var(--display); margin: 0; }
 .table::before {
   content: ""; position: absolute; grid-column: 1 / -1; grid-row: 1 / -1; inset: 0; pointer-events: none;
   background:
+    url(/art/table/border-strip.webp) 0 0 / auto var(--band) repeat-x,
+    url(/art/table/border-strip.webp) 0 100% / auto var(--band) repeat-x,
     /* border dots, top and bottom */
     radial-gradient(circle at 12px 13px, var(--cream) 0 2.6px, var(--mustard) 3px 4.6px, transparent 5.2px) 0 0 / 24px var(--band) repeat-x,
     radial-gradient(circle at 12px 13px, var(--cream) 0 2.6px, var(--mustard) 3px 4.6px, transparent 5.2px) 0 100% / 24px var(--band) repeat-x,
     /* border bands */
     linear-gradient(var(--mustard) 0 3px, var(--green) 3px 22px, var(--mustard) 22px 25px, rgba(0,0,0,.25) 25px) 0 0 / 100% var(--band) no-repeat,
     linear-gradient(to top, var(--mustard) 0 3px, var(--green) 3px 22px, var(--mustard) 22px 25px, rgba(0,0,0,.25) 25px) 0 100% / 100% var(--band) no-repeat,
+    url(/art/table/cloth-tile.webp) 0 0 / 256px 256px repeat,
     /* flower: mustard heart, four cream petals */
     radial-gradient(circle at 14px 14px, rgba(217,164,65,.9) 0 1.8px, transparent 2.4px) 0 0 / 56px 56px,
     radial-gradient(circle at 14px 9.5px, rgba(246,236,214,.6) 0 2.2px, transparent 2.8px) 0 0 / 56px 56px,
@@ -94,6 +97,7 @@ h1, h2 { font-family: var(--display); margin: 0; }
 .kabab {
   width: 52px; height: 50px; border-radius: 48% 52% 50% 50% / 53% 47% 53% 47%;
   background:
+    url(/art/table/kabab-whole.webp) center / cover no-repeat,
     radial-gradient(circle at 30% 34%, #c0392b 0 2px, transparent 2.6px), radial-gradient(circle at 66% 60%, #3f7a3a 0 1.8px, transparent 2.4px),
     radial-gradient(circle at 58% 26%, #e8c56b 0 1.5px, transparent 2px), radial-gradient(circle at 36% 70%, #3f7a3a 0 1.6px, transparent 2.2px),
     radial-gradient(circle at 40% 35%, #a5622c, #7a4219 60%, #54290d);
@@ -107,10 +111,10 @@ h1, h2 { font-family: var(--display); margin: 0; }
 .kabab.gone { display: none; }
 .bowl {
   z-index: 2; width: 68px; height: 68px; border-radius: 50%;
-  background: radial-gradient(circle at 34% 28%, #fff 0 6%, #e3e6e9 22%, #a3aab1 58%, #6c737a 100%);
+  background: url(/art/table/steel-bowl.webp) center / 112% no-repeat,
+    radial-gradient(circle at 34% 28%, #fff 0 6%, #e3e6e9 22%, #a3aab1 58%, #6c737a 100%);
   box-shadow: 0 4px 7px rgba(0,0,0,.4), inset 0 0 0 1px rgba(255,255,255,.4);
 }
-.bowl::after { content: ""; position: absolute; inset: 0; margin: auto; width: 24px; height: 24px; border-radius: 50%; border: 2px solid rgba(255,255,255,.55); box-shadow: 0 1px 2px rgba(0,0,0,.3), inset 0 1px 2px rgba(0,0,0,.25); }
 .bowl.lifted { animation: bowl-lift .7s ease-in forwards; pointer-events: none; }
 .stain {
   position: absolute; z-index: 0; left: calc(50% + 26px); top: calc(50% + 4px); width: 48px; height: 38px; pointer-events: none;
@@ -224,7 +228,8 @@ h1, h2 { font-family: var(--display); margin: 0; }
 }
 .tawa {
   position: relative; flex: none; width: min(82vw, 52dvh, 380px); aspect-ratio: 1; border-radius: 50%;
-  background: conic-gradient(from 210deg, rgba(255,255,255,.16), transparent 18%, transparent 48%, rgba(255,255,255,.1) 58%, transparent 74%, rgba(255,255,255,.16)),
+  background: url(/art/roti/tawa.webp) center / cover no-repeat,
+    conic-gradient(from 210deg, rgba(255,255,255,.16), transparent 18%, transparent 48%, rgba(255,255,255,.1) 58%, transparent 74%, rgba(255,255,255,.16)),
     radial-gradient(circle, #33302e 0 60%, #1d1b1a 88%, #45413e 94%, #141312);
   box-shadow: 0 14px 30px rgba(0,0,0,.6), 0 0 44px rgba(232,98,42,.3), inset 0 0 26px rgba(0,0,0,.6);
 }
@@ -348,15 +353,18 @@ h1, h2 { font-family: var(--display); margin: 0; }
 .elder-line.waiting { opacity: .7; font-style: italic; }
 .elder-name { font-size: 10px; margin-bottom: 3px; }
 
-/* poster: real art drops in at /art/poster.webp; the printed cloth below is the fallback */
 .poster {
+  --poster-art: url(/art/poster/poster-portrait.webp);
   gap: 6px;
   background:
-    linear-gradient(rgba(60,10,10,.25), rgba(40,6,6,.7)), url(/art/poster.webp) center / cover no-repeat,
+    linear-gradient(rgba(60,10,10,.4), rgba(40,6,6,.72)), var(--poster-art) center / cover no-repeat,
     radial-gradient(circle at 50% 36%, rgba(217,164,65,.34), transparent 46%),
     radial-gradient(circle at 14px 14px, rgba(217,164,65,.5) 0 1.8px, transparent 2.4px) 0 0 / 56px 56px,
     radial-gradient(circle at 42px 42px, rgba(246,236,214,.22) 0 2.4px, transparent 3px) 0 0 / 56px 56px,
     radial-gradient(ellipse at 50% 50%, var(--red), #4f0d0d 120%);
+}
+@media (orientation: landscape) {
+  .poster { --poster-art: url(/art/poster/poster-landscape.webp); padding-inline-end: 60%; }
 }
 .poster::before, .poster::after {
   content: ""; position: absolute; left: 0; right: 0; height: var(--band);
@@ -487,3 +495,52 @@ h1, h2 { font-family: var(--display); margin: 0; }
 .sheet-profile .chips .chip { padding: 2px; }
 img.character.art { object-fit: contain; object-position: bottom; filter: drop-shadow(0 4px 4px rgba(0,0,0,.35)); }
 .kabab-plate { background: url(/art/table/kabab-plate.webp) center/108% no-repeat, var(--plate-fallback, none); }
+
+/* Gol Roti: tawa on the left, Ammi a step to its right, her speech cloud above her */
+.roti-row { position: relative; display: flex; align-items: flex-end; justify-content: center; gap: 18px; width: 100%; max-width: 460px; padding-top: 118px; }
+.roti-row .tawa { flex: none; display: grid; place-items: center; background-image: url(/art/roti/tawa.webp), radial-gradient(circle, #3a3a3a, #111 70%); background-size: cover; border-radius: 50%; }
+.ammi { position: relative; flex: none; width: 104px; display: flex; flex-direction: column; align-items: center; }
+.ammi-pic { width: 112px; height: 112px; object-fit: contain; filter: drop-shadow(0 6px 6px rgba(0,0,0,.45)); transform-origin: 50% 100%; }
+.ammi-pic.talking { animation: ammi-talk .5s ease-in-out 3; }
+@keyframes ammi-talk { 50% { transform: rotate(-3deg) translateY(-3px); } }
+.ammi-cloud {
+  position: absolute; bottom: calc(100% + 14px); right: -6px; width: min(230px, 62vw); min-height: 84px; margin: 0;
+  display: flex; align-items: center; justify-content: center; padding: 16px 20px; box-sizing: border-box;
+  font: 600 14px/1.3 var(--display); color: var(--ink); text-align: center; text-shadow: none;
+  background: #fffaf0; border-radius: 46% 54% 48% 52% / 58% 52% 48% 42%;
+  box-shadow: 0 0 0 2px rgba(58,36,24,.18), 0 8px 18px rgba(0,0,0,.35);
+  animation: pop-in .35s cubic-bezier(.3,1.5,.5,1) both;
+}
+.ammi-cloud::after { content: ""; position: absolute; right: 40px; bottom: -12px; width: 20px; height: 20px; border-radius: 50%; background: #fffaf0; box-shadow: 0 2px 4px rgba(0,0,0,.25); }
+.ammi-cloud.talking::before { content: ""; position: absolute; right: 30px; bottom: -26px; width: 10px; height: 10px; border-radius: 50%; background: #fffaf0; }
+.ammi-cloud span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; overflow-wrap: anywhere; }
+.roti-row { gap: 12px; }
+.ammi { width: 96px; }
+.ammi-pic { width: 104px; height: 104px; }
+.roti-row .dough { border-radius: 50%; background: radial-gradient(circle at 42% 38%, #fbf3df, #efdfbb 55%, #dcc495 70%); box-shadow: inset 0 -6px 12px rgba(120,80,30,.25), 0 3px 8px rgba(0,0,0,.5); }
+.roti-row .dough.puffed { background: radial-gradient(circle at 42% 38%, #f6dca0, #e2b464 55%, #b9823a 72%); }
+.roti-row .dough.cloud { background: radial-gradient(circle at 42% 38%, #f1dcab, #d8b273 60%, #a77a3b 75%); }
+.roti-row .dough.burnt { background: radial-gradient(circle at 42% 38%, #6b4a2b, #3a2414 60%, #1a0f08 75%); }
+
+/* clear, simple type: Baloo 2 for headings, Nunito for text; no italics, no thin weights */
+:root { --display: "Baloo 2", system-ui, -apple-system, sans-serif; --ui: "Nunito", system-ui, -apple-system, sans-serif; }
+*, *::before, *::after { font-style: normal !important; }
+body, button, input { font-family: var(--ui); font-weight: 600; }
+h1, h2, .pct, .roti-score, .reveal-pts { font-family: var(--display); font-weight: 800; letter-spacing: 0; }
+.napkin p, .napkin li, .napkin small, .guest-city, .strip { font-weight: 600; }
+.guest-name, .elder-name, .btn, .chip, .dish-option { font-weight: 700; }
+.ammi-cloud, .elder-line, .reveal-story, .question, .gol-q, .invite { font-family: var(--ui); font-weight: 700; }
+
+/* speech cloud: in the right column above Ammi, never over the pan */
+.roti-row { padding-top: 0; align-items: flex-end; gap: 10px; }
+.ammi { width: 160px; justify-content: flex-end; }
+.ammi-cloud {
+  position: relative; bottom: auto; right: auto; width: 160px; min-height: 118px; margin: 0 0 18px;
+  display: flex; align-items: center; justify-content: center; padding: 26px 22px 28px;
+  font-size: 13px; line-height: 1.25; border-radius: 0; box-shadow: none;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20200%20150%27%20preserveAspectRatio%3D%27none%27%3E%3Cg%20fill%3D%27%23fffaf0%27%20stroke%3D%27%233a2418%27%20stroke-opacity%3D%27.18%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2742%27%20cy%3D%2762%27%20r%3D%2730%27/%3E%3Ccircle%20cx%3D%2772%27%20cy%3D%2738%27%20r%3D%2730%27/%3E%3Ccircle%20cx%3D%27110%27%20cy%3D%2730%27%20r%3D%2732%27/%3E%3Ccircle%20cx%3D%27148%27%20cy%3D%2740%27%20r%3D%2730%27/%3E%3Ccircle%20cx%3D%27172%27%20cy%3D%2768%27%20r%3D%2726%27/%3E%3Ccircle%20cx%3D%27166%27%20cy%3D%27100%27%20r%3D%2726%27/%3E%3Ccircle%20cx%3D%27134%27%20cy%3D%27116%27%20r%3D%2726%27/%3E%3Ccircle%20cx%3D%2796%27%20cy%3D%27120%27%20r%3D%2726%27/%3E%3Ccircle%20cx%3D%2758%27%20cy%3D%27112%27%20r%3D%2726%27/%3E%3Ccircle%20cx%3D%2730%27%20cy%3D%2792%27%20r%3D%2724%27/%3E%3Ccircle%20cx%3D%27100%27%20cy%3D%2776%27%20r%3D%2758%27/%3E%3C/g%3E%3Cg%20fill%3D%27%23fffaf0%27%3E%3Ccircle%20cx%3D%2742%27%20cy%3D%2762%27%20r%3D%2728.5%27/%3E%3Ccircle%20cx%3D%2772%27%20cy%3D%2738%27%20r%3D%2728.5%27/%3E%3Ccircle%20cx%3D%27110%27%20cy%3D%2730%27%20r%3D%2730.5%27/%3E%3Ccircle%20cx%3D%27148%27%20cy%3D%2740%27%20r%3D%2728.5%27/%3E%3Ccircle%20cx%3D%27172%27%20cy%3D%2768%27%20r%3D%2724.5%27/%3E%3Ccircle%20cx%3D%27166%27%20cy%3D%27100%27%20r%3D%2724.5%27/%3E%3Ccircle%20cx%3D%27134%27%20cy%3D%27116%27%20r%3D%2724.5%27/%3E%3Ccircle%20cx%3D%2796%27%20cy%3D%27120%27%20r%3D%2724.5%27/%3E%3Ccircle%20cx%3D%2758%27%20cy%3D%27112%27%20r%3D%2724.5%27/%3E%3Ccircle%20cx%3D%2730%27%20cy%3D%2792%27%20r%3D%2722.5%27/%3E%3Ccircle%20cx%3D%27100%27%20cy%3D%2776%27%20r%3D%2756.5%27/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 6px 10px rgba(0,0,0,.35));
+}
+.ammi-cloud span { -webkit-line-clamp: 5; }
+.ammi-cloud::after { right: 58px; bottom: -10px; width: 16px; height: 16px; box-shadow: none; }
+.ammi-cloud::before, .ammi-cloud.talking::before { content: ""; position: absolute; right: 70px; bottom: -22px; width: 9px; height: 9px; border-radius: 50%; background: #fffaf0; }

@@ -347,7 +347,7 @@ export default function App() {
           )}
           {sheet === 'roti' && <GolRoti onScore={loadRoti} />}
           {me && !me.dish && sheet !== 'dish' && sheet !== 'name' && <button className="btn ghost" onClick={() => setSheet('dish')}>You still haven't brought a dish</button>}
-          {me && !['name', 'answer', 'visit', 'dish'].includes(sheet) && <button className="btn ghost" onClick={share}><Share2 size={16} /> Invite someone to sit opposite</button>}
+          {me && !['name', 'answer', 'visit', 'dish', 'roti'].includes(sheet) && <button className="btn ghost" onClick={share}><Share2 size={16} /> Invite someone to sit opposite</button>}
         </div>
       )}
     </div>
@@ -463,7 +463,7 @@ function GolRoti({ onScore }: { onScore: () => void }) {
   const pts = useRef<number[][]>([])
   const [res, setRes] = useState<{ score: number; comment: string; result: string } | null>(null)
   const [busy, setBusy] = useState(false)
-  const size = Math.min(320, window.innerWidth - 48)
+  const size = Math.max(150, Math.min(240, window.innerWidth - 235))
   function draw(e: React.PointerEvent) {
     const r = canvas.current!.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top
     const ctx = canvas.current!.getContext('2d')!
@@ -485,14 +485,30 @@ function GolRoti({ onScore }: { onScore: () => void }) {
     <div className="roti-stage">
       <h2>Gol Roti</h2>
       <p>Draw one circle on the dough with your finger. Ammi is watching.</p>
-      <div className="tawa" style={{ width: size + 40, height: size + 40 }}>
-        <canvas ref={canvas} width={size} height={size} className={`dough ${res?.result || ''}`} style={{ touchAction: 'none' }}
-          onPointerDown={(e) => { if (res) return; pts.current = []; (e.target as Element).setPointerCapture(e.pointerId); draw(e) }}
-          onPointerMove={(e) => { if (e.buttons && !res) draw(e) }}
-          onPointerUp={() => !res && done()} />
+      <div className="roti-row">
+        <div className="tawa" style={{ width: size + 30, height: size + 30 }}>
+          <canvas ref={canvas} width={size} height={size} className={`dough ${res?.result || ''}`} style={{ touchAction: 'none', width: size, height: size }}
+            onPointerDown={(e) => { if (res) return; pts.current = []; (e.target as Element).setPointerCapture(e.pointerId); draw(e) }}
+            onPointerMove={(e) => { if (e.buttons && !res) draw(e) }}
+            onPointerUp={() => !res && done()} />
+        </div>
+        <div className="ammi">
+          <p className={`ammi-cloud ${res || busy ? 'talking' : ''}`} key={res?.comment || (busy ? 'busy' : 'idle')}>
+            <span>{busy ? 'Hmm. Let me see this…' : res ? res.comment : 'Round, beta. Like the moon. Not like your handwriting.'}</span>
+          </p>
+          <AmmiPic result={res?.result} talking={!!res || busy} />
+        </div>
       </div>
-      {busy && <p>Ammi is measuring…</p>}
-      {res && <><p className="roti-score">{res.score}% round</p><p className="elder-line"><span className="elder-name">Ammi</span> {res.comment}</p><button className="btn" onClick={again}>Another roti</button></>}
+      {res && <><p className="roti-score">{res.score}% round</p><button className="btn" onClick={again}>Another roti</button></>}
     </div>
   )
+}
+
+// Ammi beside the tawa: her art for the result if it exists, else her idle art, else a drawn guest
+function AmmiPic({ result, talking }: { result?: string; talking: boolean }) {
+  const srcs = [result && `/art/elders/ammi-roti-${result}.webp`, '/art/elders/ammi-idle.webp'].filter(Boolean) as string[]
+  const [i, setI] = useState(0)
+  useEffect(() => setI(0), [result])
+  if (i >= srcs.length) return <div className={`ammi-pic ${talking ? 'talking' : ''}`}><Character idx={1} size={96} /></div>
+  return <img className={`ammi-pic ${talking ? 'talking' : ''}`} src={srcs[i]} alt="Ammi" width={112} height={112} onError={() => setI(i + 1)} />
 }

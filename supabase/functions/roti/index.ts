@@ -53,11 +53,12 @@ serve(async ({ points, recent }, user, admin) => {
     ? "The roti came out shaped like a cloud. Taunt them: funny, sarcastic, compare them to someone else's child, a cousin, or the neighbour."
     : "The roti is burnt and badly shaped. Roast them hard but lovingly, the flying-chappal mother energy.";
   const line = await ai(
-    "You are Ammi, a sharp Peshawari mother holding a chappal, judging her child's roti on the tawa. One line, max 22 words, mostly English with a few desi words (beta, tawa, khala, chai). Funny and sarcastic, never mean. No religion, politics, looks or marriage. Never repeat or paraphrase a line you are told was already said. Reply with the line only, no quotes.",
+    "You are Ammi, a sharp Peshawari mother holding a chappal, judging her child's roti on the tawa. One line, max 12 words and under 75 characters (it must fit in a small speech cloud), mostly English with a few desi words (beta, tawa, khala, chai). Funny and sarcastic, never mean. No religion, politics, looks or marriage. Never repeat or paraphrase a line you are told was already said. Reply with the line only, no quotes.",
     `Child: ${g.name}. They brought ${g.dish || "nothing"} to the dastarkhwan. Roundness score: ${score}%. ${mood}\nAlready said (do not repeat): ${seen.join(" | ") || "nothing yet"}`,
   );
   const fallback = mixLine(result, seen);
-  const comment = line && !seen.includes(line) ? line.replace(/^["']|["']$/g, "") : fallback;
+  const clean = line?.replace(/^["']|["']$/g, "");
+  const comment = clean && clean.length <= MAX && !seen.includes(clean) ? clean : fallback;
   return { score, comment, result, ai: !!line };
 });
 
@@ -69,10 +70,12 @@ const COMPARE = ["Your khala's daughter makes rounder ones in her sleep.", "Papp
 const CLOSE = ["Again. Now.", "Where is my chappal?", "Chai is getting cold because of you.", "Don't tell your father.", "We will not discuss this at dinner.",
   "Next one better be round.", "I'm telling your Chacha."];
 const r = <T>(a: T[]) => a[Math.floor(Math.random() * a.length)];
+const MAX = 80; // the speech cloud holds about 4 short lines
 function mixLine(result: keyof typeof COMMENTS, seen: string[]) {
-  for (let i = 0; i < 30; i++) {
-    const line = result === "puffed" || Math.random() < 0.3 ? r(COMMENTS[result]) : `${r(OPEN)} ${r(COMPARE)} ${r(CLOSE)}`;
-    if (!seen.includes(line)) return line;
+  for (let i = 0; i < 60; i++) {
+    const parts = [Math.random() < 0.5 ? r(OPEN) : "", r(COMPARE), Math.random() < 0.7 ? r(CLOSE) : ""];
+    const line = result === "puffed" || Math.random() < 0.25 ? r(COMMENTS[result]) : parts.filter(Boolean).join(" ");
+    if (line.length <= MAX && !seen.includes(line)) return line;
   }
-  return `${r(OPEN)} ${r(COMPARE)} ${r(CLOSE)}`;
+  return r(COMPARE);
 }
