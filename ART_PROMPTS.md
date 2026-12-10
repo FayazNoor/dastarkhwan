@@ -55,7 +55,7 @@ Rig parts: one folder per elder, the parts listed in 2.2. Situation pictures: 13
 | [ ] | `art/elders/ammi-roti-puffed.webp` | 1024x1024 | 512x512 | WebP-a | Ammi: Gol Roti, good roti |
 | [ ] | `art/elders/ammi-roti-cloud.webp` | 1024x1024 | 512x512 | WebP-a | Ammi: Gol Roti, cloud-shaped roti |
 | [ ] | `art/elders/ammi-roti-burnt.webp` | 1024x1024 | 512x512 | WebP-a | Ammi: Gol Roti, burnt roti |
-| [ ] | `art/roti/speech-cloud.webp` | 1536x1024 | 440x300 | WebP-a | Ammi's speech cloud, right of Ammi on Gol Roti |
+| [ ] | `art/roti/speech-box.webp` | 1024x1536 | 340x420 | WebP-a | Optional: Ammi's portrait speech box, right of Ammi on Gol Roti |
 | [ ] | `art/elders/ammi-board-top.webp` | 1024x1024 | 512x512 | WebP-a | Ammi: Leaderboard, guest near the top |
 | [ ] | `art/elders/ammi-board-bottom.webp` | 1024x1024 | 512x512 | WebP-a | Ammi: Leaderboard, guest near the bottom |
 | [ ] | `art/elders/ammi-idle.webp` | 1024x1024 | 512x512 | WebP-a | Ammi: Default when no event |
@@ -736,16 +736,16 @@ Illustrated-realistic character art: realistic proportions, painted skin and fab
 
 Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light, religious symbols, weapons, throwing`
 
-#### Speech cloud (Gol Roti, Ammi's comments)
-- File: `public/art/roti/speech-cloud.webp`
-- Generate: 1536x1024 | Final: 440x300, WebP-a (transparent)
-- Used: Gol Roti screen, to the RIGHT of Ammi; the app writes her line inside it (max 80 characters, 4 lines)
+#### Speech box (Gol Roti, Ammi's comments) — OPTIONAL, the app already draws this box in code
+- File: `public/art/roti/speech-box.webp`
+- Generate: 1024x1536 | Final: 340x420, WebP-a (transparent)
+- Used: Gol Roti screen, to the RIGHT of Ammi; the app writes her 2-3 short lines inside (max 80 characters)
 
 ```text
-A single empty comic-style speech cloud, puffy cumulus-cloud outline made of 9 to 11 soft round bumps, warm cream white #FFFAF0 fill, thin soft warm-brown outline #3A2418 at 20% opacity, gentle inner shading on the lower bumps, a subtle soft drop shadow under it. Its tail is a trail of two small round puffs leading out of the LOWER-LEFT edge, getting smaller toward the bottom-left corner (pointing at a person sitting to the left of the cloud). The cloud body is a wide oval, about 3:2, with a large calm flat centre: the middle 70% width and 60% height must be plain, even cream with no bumps, texture or details, because text is placed there. Hand-painted, illustrated-realistic finish matching a warm Peshawari app set. Centred, the cloud fills 92% of the frame. Fully transparent background, no text, no letters.
+A single empty portrait speech box, a tall rounded rectangle (about 4:5, corner radius about 10% of the width) made of thick warm cream handmade paper #FFFAF0 with a very subtle paper fibre texture, thin soft warm-brown edge #3A2418 at 15% opacity, a gentle soft drop shadow beneath. A small rounded triangular tail sticks out of the LEFT edge, about 20% up from the bottom, pointing left at a person sitting beside it. The inside is completely plain and even, no lines, marks or decoration, because text is placed there. Illustrated-realistic finish matching a warm Peshawari app set. Centred, the box fills 90% of the frame. Fully transparent background, no text, no letters.
 ```
 
-Negative: `text, letters, words, scribbles, faces, characters, sky, background, blue, harsh outline, thick black outline, comic dots, tail on the right`
+Negative: `text, letters, words, ruled lines, stains, faces, characters, background, harsh black outline, tail on the right, cloud shape`
 
 #### Ammi: Leaderboard top
 - File: `public/art/elders/ammi-board-top.webp`

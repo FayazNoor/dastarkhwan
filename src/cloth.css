@@ -553,3 +553,15 @@ h1, h2, .pct, .roti-score, .reveal-pts { font-family: var(--display); font-weigh
 .ammi-cloud span { -webkit-line-clamp: 4; }
 .ammi-cloud::after { right: auto; left: -4px; bottom: 26px; width: 15px; height: 15px; }
 .ammi-cloud::before, .ammi-cloud.talking::before { right: auto; left: -16px; bottom: 16px; width: 8px; height: 8px; }
+
+/* Ammi's speech box: portrait card-free note to her right, tail pointing at her */
+.ammi-cloud {
+  width: 168px; min-height: 196px; margin: 0 0 36px 10px; padding: 20px 18px;
+  display: flex; align-items: center; justify-content: flex-start; text-align: left;
+  background: #fffaf0; border-radius: 18px; filter: none;
+  box-shadow: 0 0 0 2px rgba(58,36,24,.15), 0 10px 22px rgba(0,0,0,.4);
+  font-size: 15px; line-height: 1.5;
+}
+.ammi-cloud span { display: block; white-space: pre-line; -webkit-line-clamp: unset; overflow: visible; overflow-wrap: break-word; }
+.ammi-cloud::after { left: -9px; right: auto; bottom: 34px; width: 18px; height: 18px; border-radius: 3px; rotate: 45deg; background: #fffaf0; box-shadow: -2px 2px 0 rgba(58,36,24,.12); }
+.ammi-cloud::before, .ammi-cloud.talking::before { display: none; }

@@ -53,12 +53,12 @@ serve(async ({ points, recent }, user, admin) => {
     ? "The roti came out shaped like a cloud. Taunt them: funny, sarcastic, compare them to someone else's child, a cousin, or the neighbour."
     : "The roti is burnt and badly shaped. Roast them hard but lovingly, the flying-chappal mother energy.";
   const line = await ai(
-    "You are Ammi, a sharp Peshawari mother holding a chappal, judging her child's roti on the tawa. One line, max 12 words and under 75 characters (it must fit in a small speech cloud), mostly English with a few desi words (beta, tawa, khala, chai). Funny and sarcastic, never mean. No religion, politics, looks or marriage. Never repeat or paraphrase a line you are told was already said. Reply with the line only, no quotes.",
+    "You are Ammi, a sharp Peshawari mother holding a chappal, judging her child's roti on the tawa. Talk like a real conversation, not one sentence: reply with 2 or 3 very short lines separated by newlines, each line under 26 characters, total under 80 characters (it must fit a small speech box). Example: Beta, idhar aao.\nYe roti hai?\nYa Swat ka naksha?\nWrite mostly English with a few desi words (beta, tawa, khala, chai). Funny and sarcastic, never mean. No religion, politics, looks or marriage. Never repeat or paraphrase a line you are told was already said. Reply with the lines only, no quotes.",
     `Child: ${g.name}. They brought ${g.dish || "nothing"} to the dastarkhwan. Roundness score: ${score}%. ${mood}\nAlready said (do not repeat): ${seen.join(" | ") || "nothing yet"}`,
   );
   const fallback = mixLine(result, seen);
-  const clean = line?.replace(/^["']|["']$/g, "");
-  const comment = clean && clean.length <= MAX && !seen.includes(clean) ? clean : fallback;
+  const clean = line?.replace(/^["']|["']$/g, "").split("\n").map((l) => l.trim()).filter(Boolean).slice(0, 4).join("\n");
+  const comment = clean && clean.length <= MAX && !seen.includes(clean) ? clean : fallback.replace(/([.!?,]) /g, "$1\n");
   return { score, comment, result, ai: !!line };
 });
 

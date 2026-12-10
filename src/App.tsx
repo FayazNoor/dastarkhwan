@@ -494,7 +494,7 @@ function GolRoti({ onScore }: { onScore: () => void }) {
         </div>
         <div className="ammi">
           <p className={`ammi-cloud ${res || busy ? 'talking' : ''}`} key={res?.comment || (busy ? 'busy' : 'idle')}>
-            <span>{busy ? 'Hmm. Let me see this…' : res ? res.comment : 'Round, beta. Like the moon. Not like your handwriting.'}</span>
+            <span>{busy ? 'Hmm.\nLet me see this…' : res ? res.comment : 'Round, beta.\nLike the moon.\nNot like your handwriting.'}</span>
           </p>
           <AmmiPic result={res?.result} talking={!!res || busy} />
         </div>
