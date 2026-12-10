@@ -3,6 +3,9 @@ import { Trophy, User, Share2, Search, X, Volume2, VolumeX } from 'lucide-react'
 import { supabase } from './supabase'
 import { MENU, ALL_DISHES, slug } from './dishes'
 import Character from './Character'
+import Rig from './Rig'
+
+const guestArt = (i: number) => `/art/guests/g${String(((i % 12) + 12) % 12).padStart(2, '0')}`
 import './cloth.css'
 
 type Guest = {
@@ -234,11 +237,13 @@ export default function App() {
         <span className="invite">{me ? <><Share2 size={12} /> drag a friend here</> : 'sit here'}</span>
       </button>
     )
+    const played = !!myRoundWith(g.id)
     return (
-      <div className={`seat ${pos} ${g.id === uid ? 'mine' : ''}`} onClick={() => tapGuest(g)}>
+      <div className={`seat ${pos} ${g.id === uid ? 'mine' : ''} ${played ? 'played' : ''}`} onClick={played ? undefined : () => tapGuest(g)} aria-disabled={played || undefined}>
         <Character idx={g.character} size={64} />
         <div className="guest-name">{g.name}{g.id === uid && <i className="you">you</i>}</div>
         <div className="guest-city">{[g.city, g.country].filter(Boolean).join(', ') || 'somewhere nice'}</div>
+        {g.id !== uid && <span className={`play-chip ${played ? 'done' : ''}`}>{played ? '✓ Played' : '▶ Play'}</span>}
         <DishPlate g={g} />
       </div>
     )
@@ -301,7 +306,11 @@ export default function App() {
           <div className={`reveal ${m.kind}`} role="dialog" onClick={() => setReveal(null)}>
             <div className="rays" />
             <h2>The bowl is lifted</h2>
-            <div className="reveal-plate"><KababPlate kind={m.kind} anim /></div>
+            <div className="reveal-duel">
+              <div className="who"><Rig base={guestArt(byId.get(who)?.character ?? 0)} size={84} pose={m.myAns as 'offer' | 'grab'} reach="r" />you</div>
+              <div className="reveal-plate"><KababPlate kind={m.kind} anim /></div>
+              <div className="who"><Rig base={guestArt(byId.get(m.opp)?.character ?? 1)} size={84} pose={m.theirAns as 'offer' | 'grab'} reach="l" />{name(m.opp)}</div>
+            </div>
             <p className="reveal-pts">{m.myPts > 0 ? '+' : ''}{m.myPts}</p>
             <p className="reveal-story">{storyOf(reveal, who, name)}</p>
             <div className="elder-row">
