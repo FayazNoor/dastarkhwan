@@ -34,10 +34,10 @@ function mine(r: Round, me: string) {
 }
 function storyOf(r: Round, me: string, name: (id: string) => string) {
   const m = mine(r, me); const o = name(m.opp)
-  if (m.kind === 'split') return `You and ${o} both offered. Kabab split, izzat intact. +${m.myPts}`
-  if (m.kind === 'they_grabbed') return `${o} grabbed your kabab while you were being polite. +${m.myPts}`
-  if (m.kind === 'i_grabbed') return `You grabbed ${o}'s kabab. Ammi saw. +${m.myPts}`
-  return `You and ${o} both grabbed. The kabab is on the cloth now, forever. ${m.myPts}`
+  if (m.kind === 'split') return `You and ${o} both offered. Half each. Suspiciously civil. +${m.myPts}`
+  if (m.kind === 'they_grabbed') return `${o} grabbed it. You offered. Five points and the moral high ground. You cannot eat either. +${m.myPts}`
+  if (m.kind === 'i_grabbed') return `You grabbed it. ${o} offered. Enjoy it while ${o} watches. +${m.myPts}`
+  return `You and ${o} both grabbed. The kabab is on the floor. The stain is forever. ${m.myPts}`
 }
 
 // tiny sounds, muted by default
@@ -179,20 +179,20 @@ export default function App() {
     setBusy(false); setSheet(null)
     if (error || data?.error) {
       const msg = data?.error || (await error?.context?.json?.().catch(() => null))?.error || error?.message
-      return toast(msg?.includes('already met') ? 'You two already met. One kabab per pair, beta.' : `Kabab trouble: ${msg}`)
+      return toast(msg?.includes('already met') ? 'One kabab per pair. Do not be greedy. Well, greedier.' : `Kabab trouble: ${msg}`)
     }
     if (mode === 'plate') setAnswer(ans)
     const r: Round | null = data?.round
     if (r) {
       shown.current.add(r.id); setRounds((list) => [...list.filter((x) => x.id !== r.id), r]); show(r)
       supabase.functions.invoke('elder', { body: { round_id: r.id } }).then(({ data }) => data?.line && setReveal((cur) => (cur && cur.id === r.id ? { ...cur, elder: data.elder, elder_line: data.line } : cur)))
-    } else if (mode === 'plate') toast(`Your answer is hidden under the bowl. Now we wait for someone brave enough to sit opposite.`)
+    } else if (mode === 'plate') toast('Hidden. Keep a straight face. The bowl stays down until someone sits opposite you.')
   }
 
   function tapGuest(g: Guest) {
     if (!me) return setSheet('name')
     if (g.id === me.id) return setSheet('profile')
-    if (rounds.some((r) => (r.a === g.id && r.b === me.id) || (r.b === g.id && r.a === me.id))) return toast(`You and ${g.name} already shared a kabab. Don't be greedy.`)
+    if (rounds.some((r) => (r.a === g.id && r.b === me.id) || (r.b === g.id && r.a === me.id))) return toast('One kabab per pair. Do not be greedy. Well, greedier.')
     setTarget(g); setSheet('visit')
   }
 
@@ -235,7 +235,7 @@ export default function App() {
 
   return (
     <div className="cloth">
-      <div className="table" style={{ gridTemplateColumns: `repeat(${cols}, ${COL_W}px)`, width: cols * COL_W }}>
+      <div className="table" onPointerMove={(e) => { if (e.pointerType === 'mouse' && e.buttons === 1) e.currentTarget.scrollLeft -= e.movementX }} style={{ gridTemplateColumns: `repeat(${cols}, ${COL_W}px)`, width: cols * COL_W }}>
         <div className="border-top" /><div className="border-bottom" />
         {stains.map((s) => <div key={s.id} className="stain" style={{ position: 'absolute', left: s.x * cols * COL_W, top: `${s.y * 100}%` }} />)}
         {Array.from({ length: cols }, (_, col) => {
@@ -272,11 +272,12 @@ export default function App() {
       {poster && !me && (
         <div className="poster">
           <h1>DastarKhwan</h1>
-          <p className="question">How generous is Peshawar?</p>
+          <p className="question">How generous is Peshawar, really?</p>
           <p className="pct">{hosp ?? '–'}%</p>
-          <p>of guests offered the last kabab{stats ? ` (${stats.decisions} decisions so far)` : ''}. Everyone says they would. The plate knows the truth.</p>
+          <p>of guests offered the last kabab. The rest have explanations.{stats ? ` (${stats.decisions} decisions so far)` : ''}</p>
           <button className="btn" onClick={() => setSheet('name')}>Sit down</button>
           <button className="btn ghost" onClick={() => setPoster(false)}>Just looking at the food</button>
+          <small>No sign-up. Just a name. We are not the bank.</small>
         </div>
       )}
 
@@ -290,7 +291,7 @@ export default function App() {
             {reveal.elder_line
               ? <p className="elder-line"><span className="elder-name">{reveal.elder}</span> {reveal.elder_line}</p>
               : <p className="elder-line"><span className="elder-name">…</span> an elder is clearing their throat</p>}
-            <button className="btn ghost">Back to the cloth</button>
+            <button className="btn ghost">Fine</button>
           </div>
         )
       })()}
@@ -302,17 +303,17 @@ export default function App() {
           {sheet === 'dish' && me && <DishSheet me={me} guests={guests} onDone={() => setSheet(answer ? null : 'answer')} toast={toast} />}
           {sheet === 'answer' && (
             <>
-              <h2>The last chapli kabab</h2>
-              <p>It sits under a steel bowl between you and whoever sits opposite. Decide now. Nobody will see your answer until the bowl is lifted.</p>
-              <button className="btn offer" disabled={busy} onClick={() => play('plate', 'offer')}>Offer it (thora aur lo)</button>
-              <button className="btn grab" disabled={busy} onClick={() => play('plate', 'grab')}>Grab it (life is short)</button>
+              <h2>There is one chapli kabab left.</h2>
+              <p>It is under the steel bowl, between you and whoever sits opposite. Decide now, in secret. Nobody can see this. Not the guest opposite, not the neighbours. Only the server, and it does not gossip.</p>
+              <button className="btn offer" disabled={busy} onClick={() => play('plate', 'offer')}>"You have it, please"</button>
+              <button className="btn grab" disabled={busy} onClick={() => play('plate', 'grab')}>Grab it</button>
               <small>Both offer: 10 each, kabab splits. One grabs: grabber 20, the polite one 5. Both grab: −5 each and the kabab hits the cloth.</small>
             </>
           )}
           {sheet === 'visit' && target && (
             <>
               <h2>Sit opposite {target.name}?</h2>
-              <p>{target.name} brought {target.dish || 'nothing yet (bold)'}. Their answer is already hidden on their plate{target.id ? '' : ''}. You decide fresh. One kabab per pair, ever.</p>
+              <p>One round. One kabab. Your plate against theirs. {target.name} brought {target.dish || 'nothing yet (bold)'}. Their plate answers for them, even if they stepped out.</p>
               <button className="btn offer" disabled={busy} onClick={() => play('visit', 'offer', target)}>Offer it</button>
               <button className="btn grab" disabled={busy} onClick={() => play('visit', 'grab', target)}>Grab it</button>
             </>
@@ -324,7 +325,7 @@ export default function App() {
             <>
               <h2>Peshawar's hospitality ratio</h2>
               <p className="pct">{hosp ?? '–'}%</p>
-              <p>{stats?.offers ?? 0} offers out of {stats?.decisions ?? 0} kabab decisions. The rest grabbed. We know. Their mothers know.</p>
+              <p>{stats?.offers ?? 0} offers out of {stats?.decisions ?? 0} kabab decisions. The rest have explanations.</p>
               <p>Offered to guests from outside Pakistan: <b>{stats && pct(stats.foreign_offers, stats.foreign_decisions) !== null ? `${pct(stats.foreign_offers, stats.foreign_decisions)}%` : 'no foreign guests yet'}</b>{stats?.foreign_decisions ? ` (${stats.foreign_offers} of ${stats.foreign_decisions})` : ''}. Mehmaan is mehmaan.</p>
             </>
           )}
@@ -341,10 +342,10 @@ function NameSheet({ busy, onSit }: { busy: boolean; onSit: (n: string) => void 
   const [n, setN] = useState('')
   return (
     <form onSubmit={(e) => { e.preventDefault(); onSit(n) }}>
-      <h2>Aao, baitho</h2>
-      <p>Just your name. No sign-up, no password, no aunty asking what you do.</p>
-      <input autoFocus maxLength={24} placeholder="Your name" value={n} onChange={(e) => setN(e.target.value)} />
-      <button className="btn" disabled={busy || !n.trim()}>Sit down</button>
+      <h2>Who is at the door?</h2>
+      <p>Just a first name. Dadi will give you a nickname anyway.</p>
+      <input autoFocus maxLength={24} placeholder="Your name, not your whole family tree" value={n} onChange={(e) => setN(e.target.value)} />
+      <button className="btn" disabled={busy || !n.trim()}>{busy ? 'Finding you a place…' : 'Take off your shoes and come in'}</button>
     </form>
   )
 }
@@ -368,28 +369,28 @@ function DishSheet({ me, guests, onDone, toast }: { me: Guest; guests: Guest[]; 
     setBusy(true)
     const { data, error } = await supabase.functions.invoke('dish-check', { body: { name: custom } })
     setBusy(false)
-    if (error || !data?.ok) return toast(data?.reason || 'Ammi read that and put the chappal down slowly. Try a real dish.')
+    if (error || !data?.ok) return toast(data?.reason || `Ammi says "${custom}" is not food. Try again, and be serious.`)
     onDone()
   }
 
   if (dup) return (
     <>
       <h2>{dup.by} already brought {dup.name}</h2>
-      <p>Two of the same dish. Very original. Bring it anyway?</p>
-      <button className="btn" onClick={() => bring(dup, true)}>Bring it anyway</button>
-      <button className="btn ghost" onClick={() => setDup(null)}>Pick something else</button>
+      <p>Two of the same dish. People will compare. Bring it anyway?</p>
+      <button className="btn" onClick={() => bring(dup, true)}>Mine is better</button>
+      <button className="btn ghost" onClick={() => setDup(null)}>Fine, something else</button>
     </>
   )
   return (
     <>
-      <h2>What did you bring, {me.name}?</h2>
+      <h2>You did not come empty-handed, did you?</h2>
       <label className="search"><Search size={16} /><input placeholder="Search 100 dishes" value={q} onChange={(e) => setQ(e.target.value)} /></label>
       {!q && <div className="chips">{Object.keys(MENU).map((c) => <button key={c} className={`chip ${c === cat ? 'active' : ''}`} onClick={() => setCat(c)}>{c}</button>)}</div>}
       <div className="dish-options">{list.map((d) => <button key={d.name} className="dish-option" onClick={() => bring(d)}>{d.name}</button>)}</div>
       <p><small>Not on the list? Type it. The elders will judge.</small></p>
       <form onSubmit={(e) => { e.preventDefault(); if (custom.trim()) bringCustom() }}>
         <input maxLength={30} placeholder="e.g. Nani's secret raita" value={custom} onChange={(e) => setCustom(e.target.value)} />
-        <button className="btn ghost" disabled={busy || !custom.trim()}>{busy ? 'Elders are tasting…' : 'Bring my own dish'}</button>
+        <button className="btn ghost" disabled={busy || !custom.trim()}>{busy ? 'Ammi is checking if that is a real dish…' : `Bring "${custom || 'my own dish'}" anyway`}</button>
       </form>
     </>
   )
@@ -417,7 +418,7 @@ function Profile({ me, rounds, answer, name, busy, onAnswer, onDish, toast }: {
       <h2>Your look</h2>
       <div className="chips">{Array.from({ length: 12 }, (_, i) => <button key={i} className={`chip ${i === me.character ? 'active' : ''}`} onClick={() => save({ character: i })}><Character idx={i} size={40} /></button>)}</div>
       <h2>Your kababs</h2>
-      {rounds.length ? [...rounds].reverse().map((r) => <p key={r.id}>{storyOf(r, me.id, name)}</p>) : <p>No kababs yet. Suspiciously polite.</p>}
+      {rounds.length ? [...rounds].reverse().map((r) => <p key={r.id}>{storyOf(r, me.id, name)}</p>) : <p>Nobody sat opposite you yet. The kabab is cold and so is this table.</p>}
     </>
   )
 }

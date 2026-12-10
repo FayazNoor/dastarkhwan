@@ -2,7 +2,7 @@
 
 Every picture the app needs, with its file name, sizes, where it is used and a complete prompt you can copy-paste on its own. Animation frame tables are at the end.
 
-Stage status: this file was written in stages so you can start generating early. Stages: (1) style guide + checklist, (2) elders, guests, table pieces, Gol Roti, poster, icons, extras, (3) the 100 dishes, (4) animation.
+Stage status: stages 1-2 written (style guide, checklist, elders, guests, table, Gol Roti, poster, icons, extras). Coming: the 100 dishes, then animation.
 
 ## Contents
 
@@ -29,9 +29,9 @@ Rig parts: one folder per elder, the parts listed in 2.2. Situation pictures: 13
 
 | Done | File | Gen | Final | Format | Used where |
 |---|---|---|---|---|---|
-| [ ] | `art/elders/dadi/*.png` (34 parts, see 2.2) | 1024x1536 sheets | see 2.2 | PNG-a | Live talking Dadi in the comment bubble |
-| [ ] | `art/elders/ammi/*.png` (36 parts) | 1024x1536 sheets | see 2.2 | PNG-a | Live talking Ammi, Gol Roti reactions |
-| [ ] | `art/elders/chacha/*.png` (34 parts) | 1024x1536 sheets | see 2.2 | PNG-a | Live talking Chacha |
+| [ ] | `art/elders/dadi/*.png` (31 parts, see 2.2) | 1024x1536 sheets | see 2.2 | PNG-a | Live talking Dadi in the comment bubble |
+| [ ] | `art/elders/ammi/*.png` (31 parts) | 1024x1536 sheets | see 2.2 | PNG-a | Live talking Ammi, Gol Roti reactions |
+| [ ] | `art/elders/chacha/*.png` (31 parts) | 1024x1536 sheets | see 2.2 | PNG-a | Live talking Chacha |
 | [ ] | `art/elders/dadi-split.webp` | 1024x1024 | 512x512 | WebP-a | Dadi: Both offered, kabab split |
 | [ ] | `art/elders/dadi-grab-grabber.webp` | 1024x1024 | 512x512 | WebP-a | Dadi: One grabbed, shown to the grabber |
 | [ ] | `art/elders/dadi-grab-victim.webp` | 1024x1024 | 512x512 | WebP-a | Dadi: One grabbed, shown to the one who offered |
@@ -124,7 +124,7 @@ Each guest folder holds the same 26 parts (list in 3.2). Gen: three 1024x1536 sh
 | [ ] | `art/roti/roti-cloud.webp` | 1024x1024 | 512x512 | WebP-a | Bad result, lumpy |
 | [ ] | `art/roti/roti-burnt.webp` | 1024x1024 | 512x512 | WebP-a | Bad result, burnt |
 | [ ] | `art/roti/flour-dust.webp` | 1024x1024 | 512x512 | WebP-a | Overlay on dough and tawa |
-| [ ] | `art/roti/smoke-sheet.webp` | 1536x384 | 768x192 (6 x 128x192) | WebP-a | Burning smoke |
+| [ ] | `art/roti/smoke-wisp.webp` | 1024x1536 | 128x192 | WebP-a | Burning smoke (moved and faded in code) |
 | [ ] | Ammi reactions | - | - | - | Use `art/elders/ammi-roti-*.webp` and the Ammi rig |
 
 ### 0.5 Poster, boards, icons, link preview (section 6)
@@ -154,11 +154,11 @@ Each guest folder holds the same 26 parts (list in 3.2). Gen: three 1024x1536 sh
 | [ ] | `art/extra/cushion-share.webp` | 1024x1024 | 256x192 | WebP-a | Empty seat opposite you ("come and sit opposite me") |
 | [ ] | `art/extra/profile-header.webp` | 1536x1024 | 1080x400 | WebP (opaque) | Profile page header |
 | [ ] | `art/extra/cloth-end.webp` | 1024x1536 | 256x1024 | WebP-a | Start and end of the table (flip for the end) |
-| [ ] | `art/extra/dust-puff-sheet.webp` | 1536x256 | 768x128 (6 x 128) | WebP-a | Sitting down |
-| [ ] | `art/extra/steam-sheet.webp` | 1536x640 | 384x160 (4 x 96x160) | WebP-a | Steam over hot dishes and chai |
-| [ ] | `art/extra/sparkle-sheet.webp` | 1536x256 | 576x96 (6 x 96) | WebP-a | Perfect roti, offers, top of board |
-| [ ] | `art/extra/fly-sheet.webp` (optional) | 1024x256 | 192x48 (4 x 48) | WebP-a | A fly visits old grease stains |
-| [ ] | `art/extra/stamp-ring.webp` (optional) | 1024x1024 | 256x256 | WebP-a | Chai-cup ring stain, decoration |
+| [ ] | `art/extra/dust-puff.webp` | 1536x1024 | 256x128 | WebP-a | Sitting down (scaled and faded in code) |
+| [ ] | `art/extra/steam-wisp.webp` | 1024x1536 | 96x160 | WebP-a | Steam over hot dishes and chai (moved in code) |
+| [ ] | `art/extra/sparkle.webp` | 1024x1024 | 96x96 | WebP-a | Perfect roti, offers, top of board (scaled in code) |
+| [ ] | `art/extra/fly.webp` (optional) | 1024x1024 | 48x48 | WebP-a | A fly visits old grease stains (moved in code) |
+| [ ] | `art/extra/chai-ring.webp` (optional) | 1024x1024 | 256x256 | WebP-a | Chai-cup ring stain, decoration |
 
 ### 0.7 Dishes (section 8): 100 files, gen 1024x1024, final 256x256 WebP-a, shown on the guest's plate and in the dish picker
 
@@ -337,3 +337,1698 @@ The whole app is sarcastic Peshawari family teasing: elders who are dramatic, gu
 ### 1.8 Shared negative prompt (add to every item; item-specific extras are given with each prompt)
 
 `text, letters, words, watermark, logo, signature, frame, border, cutlery unless named, hands unless named, extra fingers, deformed, blurry, low resolution, oversaturated, harsh flash, dark vignette, perspective tilt, cast shadow, busy background`
+
+---
+
+## 2. Elders: Dadi, Ammi, Chacha
+
+Each elder has (a) a **rig** for the live talking animation and (b) **13 full situation pictures**, shown beside their line when that situation happens (pick one elder per event). Situation pictures: gen 1024x1024, final 512x512 WebP-a, about 30-50 KB each. Shown at about 160-200 px.
+
+### Rig standard (shared by guests and elders)
+
+All coordinates are **pixels on the exported part** (export = 50% of the 2x master you cut from). Rotation: positive = clockwise (CSS `rotate()`), around the part's pivot. "L" = the arm on the **screen-left**, "R" = screen-right.
+
+Assembled figure canvas: **256 x 384**. Root (hip centre) at **(128, 280)**. Set each part's CSS `transform-origin` to its pivot and place the pivot on the anchor.
+
+| Part file | Canvas (w x h) | Pivot on part | Attaches to (anchor) |
+|---|---|---|---|
+| `legs.png` (seated, cross-legged, incl. feet/chappals) | 256 x 100 | (128, 15) | root (128, 280) on the figure canvas |
+| `torso.png` (neck to hips, incl. dupatta/chador on shoulders) | 160 x 150 | (80, 142) | root (128, 280) |
+| `head.png` (incl. hair, cap, dupatta on head; neutral face painted in) | 128 x 144 | (64, 134) neck base | torso neck (80, 12) |
+| `upper-arm-l.png` / `upper-arm-r.png` | 48 x 88 | (24, 12) shoulder | torso shoulder L (26, 32) / R (134, 32) |
+| `forearm-l-<pose>.png` / `forearm-r-<pose>.png` (forearm + hand) | 56 x 100 | (28, 10) elbow | upper arm elbow (24, 78); hand centre is (28, 84) |
+| `eyes-<state>.png` (both eyes + small skin patch) | 64 x 20 | (32, 10) | head (64, 75) |
+| `brows-<state>.png` (both brows) | 72 x 16 | (36, 8) | head (64, 60) |
+| `mouth-<state>.png` (mouth + small skin patch) | 36 x 24 | (18, 12) | head (64, 103) |
+| `head-back.png` (guests only) | 128 x 144 | (64, 134) | torso-back neck (80, 12) |
+| `torso-back.png` (guests only) | 160 x 150 | (80, 142) | root (128, 280) |
+| `legs-back.png` (guests only; knees peeking out at the sides) | 256 x 100 | (128, 15) | root (128, 280) |
+
+Draw order, front view (back to front): legs, torso, upper-arm-l, upper-arm-r, forearm-l, forearm-r, head, eyes, brows, mouth.
+Draw order, back view: legs-back, forearm-l, forearm-r, upper-arm-l, upper-arm-r, torso-back, head-back.
+
+Rest pose: upper-arm-l +12°, forearm-l −30°, upper-arm-r −12°, forearm-r +30° (hands rest on the knees).
+
+Cutting tips:
+- Every limb gets a **rounded overlap of about 8 px past its pivot** (shoulder ball, elbow ball) so rotation never opens a gap. Paint the hidden part of the torso under the shoulders too.
+- Face overlays carry a small patch of the same skin tone so they cover the neutral face painted on the head. The head still looks right with no overlays.
+- Which row uses which view: the row along the **top** edge faces down the screen (front view). The row along the **bottom** edge faces up the screen, so those guests show their **back view** (`*-back.png`, no face parts). See the note in the report if you prefer everyone facing front.
+
+How to make the parts (works with any image model):
+1. Generate prompt **A (reference)**. Pick the best.
+2. Generate prompts **B (parts sheet)**, **C (face sheet)** and, for guests, **D (back view)** with the reference image attached as a character reference.
+3. In Photopea, cut the parts from A (and B for the extra hand poses), fix joints, place each part on its canvas at 2x size with the pivot at the listed point x 2, export, then halve and `pngquant`.
+
+### 2.2 Elder part list (31 files per elder, folder `public/art/elders/<elder>/`)
+
+Elders use the same rig (front view only; no back view).
+
+| Part | Files |
+|---|---|
+| Body (all three) | `head.png`, `torso.png`, `legs.png`, `upper-arm-l.png`, `upper-arm-r.png` |
+| Forearms (all three) | `forearm-l-rest.png`, `forearm-r-rest.png`, `forearm-l-forehead.png` (back of hand on forehead), `forearm-r-finger.png` (index finger up, lecturing), `forearm-r-palm.png` (palm up, "see?"), `forearm-l-hip.png` (fist on hip/knee) |
+| Eyes (all three) | `eyes-open.png`, `eyes-half.png`, `eyes-closed.png`, `eyes-side.png` (side-eye), `eyes-narrow.png`, `eyes-up.png` (rolled up) |
+| Brows (all three) | `brows-neutral.png`, `brows-raised.png`, `brows-angry.png`, `brows-sad.png` |
+| Mouths (all three) | `mouth-neutral.png`, `mouth-smile.png`, `mouth-open.png`, `mouth-small.png` (half-open, for talking), `mouth-shocked.png`, `mouth-frown.png`, `mouth-smirk.png`, `mouth-wail.png` (wide, dramatic) |
+| Dadi only | `stick.png` (walking stick, 24 x 180, pivot (12, 170), stands at figure (40, 330)), `forearm-r-chador.png` (dabbing eyes with chador corner) |
+| Ammi only | `forearm-r-chappal.png` (gripping the chappal), `chappal.png` (prop, 40 x 72, pivot (20, 60) at the grip; anchors to the hand centre (28, 84) of `forearm-r-chappal`) |
+| Chacha only | `glasses.png` (64 x 20, pivot (32, 10), anchors to head (64, 82): slides down the nose when smug), `forearm-l-watch.png` (tapping wristwatch) |
+
+### 2.3 Elder expression sets (combinations of parts; rotations are around each part's pivot)
+
+| Expression | Eyes | Brows | Mouth | Arms | Head / torso |
+|---|---|---|---|---|---|
+| Idle | open (blinks) | neutral | neutral | rest / rest | head 0°, breathing |
+| Dramatic despair (mostly Dadi) | closed | sad | wail | `forearm-l-forehead` with upper-arm-l −95°; R rest | head −10°, torso −4° (leans back), torso y −2 |
+| Disappointed | half | sad | frown | rest; R `palm` with upper-arm-r −20° | head +8° (tilt), slow shake ±3° |
+| Sharp / angry (mostly Ammi) | narrow | angry | open | Ammi: `forearm-r-chappal`, upper-arm-r −70°, forearm +40°; others `finger` | head −3°, torso +3° (leans in) |
+| Smug | side | raised | smirk | `forearm-l-hip`, upper-arm-l +25°; R rest | head +5°, Chacha `glasses` y +3 |
+| Lecturing finger (mostly Chacha) | open, then closed on long words | raised | cycles small/open/neutral | `forearm-r-finger`, upper-arm-r −60°, forearm +70° (finger up beside face) | head ±2° nods |
+| Proud (top of board, good roti) | closed | raised | smile | both rest | head +4°, torso y −2 |
+
+### 2.4 Elder rig prompts
+
+#### Dadi: A, reference
+- File: `public/art/elders/dadi/_reference.png (working file, not shipped)`
+- Generate: 1024x1536 | Final: working file, PNG-a
+- Used: Source for cutting the rig parts
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Dadi, a small Pashtun grandmother in her late 70s with silver hair in a low bun under a soft white chador with a thin lace edge, big round gold-rimmed glasses, deep laugh lines, light-brown skin, wearing a plum kameez under a beige hand-knitted cardigan, with a wooden walking stick, sitting cross-legged on a small deep red floor cushion, full figure, front view from about 20° above eye level, arms relaxed with hands resting on the knees, neutral calm face with eyes open and mouth closed, personality: dramatic, nostalgic, disappointed in the modern world. Centred, the whole figure fills 90% of a tall frame. Fully transparent background, no floor, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light`
+
+#### Dadi: B, parts sheet
+- File: `public/art/elders/dadi/_parts-sheet.png (working file)`
+- Generate: 1024x1536 | Final: cut into the parts in 2.2, PNG-a
+- Used: Extra arm poses and props
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Character parts sheet for Dadi, a small Pashtun grandmother in her late 70s with silver hair in a low bun under a soft white chador with a thin lace edge, big round gold-rimmed glasses, deep laugh lines, light-brown skin, wearing a plum kameez under a beige hand-knitted cardigan, with a wooden walking stick. Same character as the reference. Separate pieces laid out in a clean grid with space between them, all at the same scale: the head with neutral face; the torso from neck to hips with the arms removed; the cross-legged seated legs alone; the upper arms alone; forearms with hands in these poses: resting on a knee, back of the hand on the forehead, index finger raised to lecture, palm up as if saying 'see?', fist on hip; dabbing eyes with a chador corner; the wooden walking stick alone. Each limb piece has a rounded end at the joint. Fully transparent background, no text, no labels.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light`
+
+#### Dadi: C, face sheet
+- File: `public/art/elders/dadi/_face-sheet.png (working file)`
+- Generate: 1024x1024 | Final: cut into eyes/brows/mouths, PNG-a
+- Used: Face overlays
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Facial feature sheet for Dadi, a small Pashtun grandmother in her late 70s with silver hair in a low bun under a soft white chador with a thin lace edge, big round gold-rimmed glasses, deep laugh lines, light-brown skin, wearing a plum kameez under a beige hand-knitted cardigan, with a wooden walking stick. Same face as the reference, front view. Isolated features in a grid, each on a small patch of her or his own skin tone, all at the same scale: pairs of eyes open, half-closed, closed, side-eye glance, narrowed, rolled up; pairs of eyebrows neutral, raised, angry, sad; mouths neutral, smile, open talking, half-open, shocked 'O', frown, one-sided smirk, wide dramatic wail. Fully transparent background, no text, no labels.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light`
+
+### 2.5 Dadi: situation pictures
+
+#### Dadi: Both offered, kabab split
+- File: `public/art/elders/dadi-split.webp`
+- Generate: 1024x1024 | Final: 512x512, WebP-a
+- Used: Both offered, kabab split (beside Dadi's line)
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Dadi, a small Pashtun grandmother in her late 70s with silver hair in a low bun under a soft white chador with a thin lace edge, big round gold-rimmed glasses, deep laugh lines, light-brown skin, wearing a plum kameez under a beige hand-knitted cardigan, with a wooden walking stick. Both guests shared the last kabab. Dadi beams with both hands clasped over her heart, eyes misty with pride behind her glasses, as if this is the first good manners she has seen since 1985; a small half of a chapli kabab sits on a saucer on her knee. Dadi sits cross-legged on a small deep red floor cushion, full figure, front view from about 20° above eye level, expressive face and clear readable pose at small size. Tone: affectionate, sarcastic Peshawari family teasing, warm underneath, never mean. Centred, figure and props fill 90% of a square frame. Fully transparent background, no floor, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light, religious symbols, weapons, throwing`
+
+#### Dadi: One grabbed: grabber's side
+- File: `public/art/elders/dadi-grab-grabber.webp`
+- Generate: 1024x1024 | Final: 512x512, WebP-a
+- Used: One grabbed: grabber's side (beside Dadi's line)
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Dadi, a small Pashtun grandmother in her late 70s with silver hair in a low bun under a soft white chador with a thin lace edge, big round gold-rimmed glasses, deep laugh lines, light-brown skin, wearing a plum kameez under a beige hand-knitted cardigan, with a wooden walking stick. The viewer grabbed the last kabab. Dadi peers at the viewer over the top of her round glasses with one eyebrow raised, slowly shaking her head, one finger tapping her cheek, a look that says 'in my day we gave the kabab to the guest'. Dadi sits cross-legged on a small deep red floor cushion, full figure, front view from about 20° above eye level, expressive face and clear readable pose at small size. Tone: affectionate, sarcastic Peshawari family teasing, warm underneath, never mean. Centred, figure and props fill 90% of a square frame. Fully transparent background, no floor, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light, religious symbols, weapons, throwing`
+
+#### Dadi: One grabbed: victim's side
+- File: `public/art/elders/dadi-grab-victim.webp`
+- Generate: 1024x1024 | Final: 512x512, WebP-a
+- Used: One grabbed: victim's side (beside Dadi's line)
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Dadi, a small Pashtun grandmother in her late 70s with silver hair in a low bun under a soft white chador with a thin lace edge, big round gold-rimmed glasses, deep laugh lines, light-brown skin, wearing a plum kameez under a beige hand-knitted cardigan, with a wooden walking stick. The viewer offered and someone else grabbed. Dadi leans toward the viewer with sad sympathetic eyebrows and a small kind smile, holding out a single piece of barfi on her palm as a consolation prize. Dadi sits cross-legged on a small deep red floor cushion, full figure, front view from about 20° above eye level, expressive face and clear readable pose at small size. Tone: affectionate, sarcastic Peshawari family teasing, warm underneath, never mean. Centred, figure and props fill 90% of a square frame. Fully transparent background, no floor, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light, religious symbols, weapons, throwing`
+
+#### Dadi: Both grabbed, kabab fell
+- File: `public/art/elders/dadi-fell.webp`
+- Generate: 1024x1024 | Final: 512x512, WebP-a
+- Used: Both grabbed, kabab fell (beside Dadi's line)
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Dadi, a small Pashtun grandmother in her late 70s with silver hair in a low bun under a soft white chador with a thin lace edge, big round gold-rimmed glasses, deep laugh lines, light-brown skin, wearing a plum kameez under a beige hand-knitted cardigan, with a wooden walking stick. Both guests grabbed and the kabab fell. Dadi in full theatrical despair: the back of one hand pressed to her forehead, eyes shut, mouth open in a silent wail, leaning back against her cushion as if about to faint, the corner of her chador fluttering; a chapli kabab lies on the floor beside her cushion next to a small grease mark. Dadi sits cross-legged on a small deep red floor cushion, full figure, front view from about 20° above eye level, expressive face and clear readable pose at small size. Tone: affectionate, sarcastic Peshawari family teasing, warm underneath, never mean. Centred, figure and props fill 90% of a square frame. Fully transparent background, no floor, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light, religious symbols, weapons, throwing`
+
+#### Dadi: Welcome, guest sits down
+- File: `public/art/elders/dadi-welcome.webp`
+- Generate: 1024x1024 | Final: 512x512, WebP-a
+- Used: Welcome, guest sits down (beside Dadi's line)
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Dadi, a small Pashtun grandmother in her late 70s with silver hair in a low bun under a soft white chador with a thin lace edge, big round gold-rimmed glasses, deep laugh lines, light-brown skin, wearing a plum kameez under a beige hand-knitted cardigan, with a wooden walking stick. A guest has just sat down. Dadi waves the viewer in with a big warm beckoning hand while patting the cushion beside her with the other, smiling, but already glancing at an imaginary clock as if to say 'you are late, the food went cold'. Dadi sits cross-legged on a small deep red floor cushion, full figure, front view from about 20° above eye level, expressive face and clear readable pose at small size. Tone: affectionate, sarcastic Peshawari family teasing, warm underneath, never mean. Centred, figure and props fill 90% of a square frame. Fully transparent background, no floor, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light, religious symbols, weapons, throwing`
+
+#### Dadi: Empty seat opposite
+- File: `public/art/elders/dadi-empty-seat.webp`
+- Generate: 1024x1024 | Final: 512x512, WebP-a
+- Used: Empty seat opposite (beside Dadi's line)
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Dadi, a small Pashtun grandmother in her late 70s with silver hair in a low bun under a soft white chador with a thin lace edge, big round gold-rimmed glasses, deep laugh lines, light-brown skin, wearing a plum kameez under a beige hand-knitted cardigan, with a wooden walking stick. Nobody is sitting opposite yet. Dadi rests her chin on her hand and gazes at an empty floor cushion beside her with a long-suffering sigh face, a cup of chai going cold on its saucer, 'nobody visits old people anymore' energy. Dadi sits cross-legged on a small deep red floor cushion, full figure, front view from about 20° above eye level, expressive face and clear readable pose at small size. Tone: affectionate, sarcastic Peshawari family teasing, warm underneath, never mean. Centred, figure and props fill 90% of a square frame. Fully transparent background, no floor, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light, religious symbols, weapons, throwing`
+
+#### Dadi: Guest opposite is offline
+- File: `public/art/elders/dadi-offline.webp`
+- Generate: 1024x1024 | Final: 512x512, WebP-a
+- Used: Guest opposite is offline (beside Dadi's line)
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Dadi, a small Pashtun grandmother in her late 70s with silver hair in a low bun under a soft white chador with a thin lace edge, big round gold-rimmed glasses, deep laugh lines, light-brown skin, wearing a plum kameez under a beige hand-knitted cardigan, with a wooden walking stick. The guest opposite is away. Dadi holds an old big-button mobile phone at arm's length and squints at its blank screen through her glasses, deeply unimpressed, as if this person has not called her since last winter. Dadi sits cross-legged on a small deep red floor cushion, full figure, front view from about 20° above eye level, expressive face and clear readable pose at small size. Tone: affectionate, sarcastic Peshawari family teasing, warm underneath, never mean. Centred, figure and props fill 90% of a square frame. Fully transparent background, no floor, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light, religious symbols, weapons, throwing`
+
+#### Dadi: Roti puffed
+- File: `public/art/elders/dadi-roti-puffed.webp`
+- Generate: 1024x1024 | Final: 512x512, WebP-a
+- Used: Roti puffed (beside Dadi's line)
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Dadi, a small Pashtun grandmother in her late 70s with silver hair in a low bun under a soft white chador with a thin lace edge, big round gold-rimmed glasses, deep laugh lines, light-brown skin, wearing a plum kameez under a beige hand-knitted cardigan, with a wooden walking stick. The viewer made a perfect round roti. Dadi, pleasantly surprised, holds a perfectly round golden puffed roti up to the light like a precious gem, eyebrows raised, mouth in a delighted little 'o'. Dadi sits cross-legged on a small deep red floor cushion, full figure, front view from about 20° above eye level, expressive face and clear readable pose at small size. Tone: affectionate, sarcastic Peshawari family teasing, warm underneath, never mean. Centred, figure and props fill 90% of a square frame. Fully transparent background, no floor, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light, religious symbols, weapons, throwing`
+
+#### Dadi: Roti cloud-shaped
+- File: `public/art/elders/dadi-roti-cloud.webp`
+- Generate: 1024x1024 | Final: 512x512, WebP-a
+- Used: Roti cloud-shaped (beside Dadi's line)
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Dadi, a small Pashtun grandmother in her late 70s with silver hair in a low bun under a soft white chador with a thin lace edge, big round gold-rimmed glasses, deep laugh lines, light-brown skin, wearing a plum kameez under a beige hand-knitted cardigan, with a wooden walking stick. The viewer made a lumpy cloud-shaped roti. Dadi holds a lumpy, cloud-shaped roti at arm's length, turning it sideways and tilting her head, trying to work out what shape it is supposed to be, amused squint. Dadi sits cross-legged on a small deep red floor cushion, full figure, front view from about 20° above eye level, expressive face and clear readable pose at small size. Tone: affectionate, sarcastic Peshawari family teasing, warm underneath, never mean. Centred, figure and props fill 90% of a square frame. Fully transparent background, no floor, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light, religious symbols, weapons, throwing`
+
+#### Dadi: Roti burnt
+- File: `public/art/elders/dadi-roti-burnt.webp`
+- Generate: 1024x1024 | Final: 512x512, WebP-a
+- Used: Roti burnt (beside Dadi's line)
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Dadi, a small Pashtun grandmother in her late 70s with silver hair in a low bun under a soft white chador with a thin lace edge, big round gold-rimmed glasses, deep laugh lines, light-brown skin, wearing a plum kameez under a beige hand-knitted cardigan, with a wooden walking stick. The viewer burnt the roti. Dadi wafts a wisp of smoke away with the corner of her chador, coughing politely into her fist, holding a charcoal-black roti between two fingers as far from herself as possible. Dadi sits cross-legged on a small deep red floor cushion, full figure, front view from about 20° above eye level, expressive face and clear readable pose at small size. Tone: affectionate, sarcastic Peshawari family teasing, warm underneath, never mean. Centred, figure and props fill 90% of a square frame. Fully transparent background, no floor, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light, religious symbols, weapons, throwing`
+
+#### Dadi: Leaderboard top
+- File: `public/art/elders/dadi-board-top.webp`
+- Generate: 1024x1024 | Final: 512x512, WebP-a
+- Used: Leaderboard top (beside Dadi's line)
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Dadi, a small Pashtun grandmother in her late 70s with silver hair in a low bun under a soft white chador with a thin lace edge, big round gold-rimmed glasses, deep laugh lines, light-brown skin, wearing a plum kameez under a beige hand-knitted cardigan, with a wooden walking stick. The viewer is near the top of the leaderboard. Dadi claps slowly with a sly proud smile, but her eyes squint suspiciously at the viewer over her glasses as if checking whether they cheated. Dadi sits cross-legged on a small deep red floor cushion, full figure, front view from about 20° above eye level, expressive face and clear readable pose at small size. Tone: affectionate, sarcastic Peshawari family teasing, warm underneath, never mean. Centred, figure and props fill 90% of a square frame. Fully transparent background, no floor, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light, religious symbols, weapons, throwing`
+
+#### Dadi: Leaderboard bottom
+- File: `public/art/elders/dadi-board-bottom.webp`
+- Generate: 1024x1024 | Final: 512x512, WebP-a
+- Used: Leaderboard bottom (beside Dadi's line)
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Dadi, a small Pashtun grandmother in her late 70s with silver hair in a low bun under a soft white chador with a thin lace edge, big round gold-rimmed glasses, deep laugh lines, light-brown skin, wearing a plum kameez under a beige hand-knitted cardigan, with a wooden walking stick. The viewer is near the bottom of the leaderboard. Dadi offers the viewer a very large glass of milk with both hands and a gentle pitying smile, as if milk is the cure for losing. Dadi sits cross-legged on a small deep red floor cushion, full figure, front view from about 20° above eye level, expressive face and clear readable pose at small size. Tone: affectionate, sarcastic Peshawari family teasing, warm underneath, never mean. Centred, figure and props fill 90% of a square frame. Fully transparent background, no floor, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light, religious symbols, weapons, throwing`
+
+#### Dadi: Idle
+- File: `public/art/elders/dadi-idle.webp`
+- Generate: 1024x1024 | Final: 512x512, WebP-a
+- Used: Idle (beside Dadi's line)
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Dadi, a small Pashtun grandmother in her late 70s with silver hair in a low bun under a soft white chador with a thin lace edge, big round gold-rimmed glasses, deep laugh lines, light-brown skin, wearing a plum kameez under a beige hand-knitted cardigan, with a wooden walking stick. Dadi sits calmly, sipping chai from a cup on a saucer, eyes sliding sideways over her glasses to watch the table, a faint unimpressed smile. Dadi sits cross-legged on a small deep red floor cushion, full figure, front view from about 20° above eye level, expressive face and clear readable pose at small size. Tone: affectionate, sarcastic Peshawari family teasing, warm underneath, never mean. Centred, figure and props fill 90% of a square frame. Fully transparent background, no floor, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light, religious symbols, weapons, throwing`
+
+#### Ammi: A, reference
+- File: `public/art/elders/ammi/_reference.png (working file, not shipped)`
+- Generate: 1024x1536 | Final: working file, PNG-a
+- Used: Source for cutting the rig parts
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Ammi, a Peshawari mother in her late 40s with sharp dark eyes, dark hair in a neat bun, medium-brown skin, wearing a teal shalwar kameez with small embroidery at the neckline, a maroon dupatta over her shoulders and thin gold bangles, with a blue-and-white rubber house chappal always within reach, sitting cross-legged on a small deep red floor cushion, full figure, front view from about 20° above eye level, arms relaxed with hands resting on the knees, neutral calm face with eyes open and mouth closed, personality: sharp, quick, always comparing you to someone else's child. Centred, the whole figure fills 90% of a tall frame. Fully transparent background, no floor, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light`
+
+#### Ammi: B, parts sheet
+- File: `public/art/elders/ammi/_parts-sheet.png (working file)`
+- Generate: 1024x1536 | Final: cut into the parts in 2.2, PNG-a
+- Used: Extra arm poses and props
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Character parts sheet for Ammi, a Peshawari mother in her late 40s with sharp dark eyes, dark hair in a neat bun, medium-brown skin, wearing a teal shalwar kameez with small embroidery at the neckline, a maroon dupatta over her shoulders and thin gold bangles, with a blue-and-white rubber house chappal always within reach. Same character as the reference. Separate pieces laid out in a clean grid with space between them, all at the same scale: the head with neutral face; the torso from neck to hips with the arms removed; the cross-legged seated legs alone; the upper arms alone; forearms with hands in these poses: resting on a knee, back of the hand on the forehead, index finger raised to lecture, palm up as if saying 'see?', fist on hip; gripping a blue-and-white rubber house chappal; the chappal alone. Each limb piece has a rounded end at the joint. Fully transparent background, no text, no labels.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light`
+
+#### Ammi: C, face sheet
+- File: `public/art/elders/ammi/_face-sheet.png (working file)`
+- Generate: 1024x1024 | Final: cut into eyes/brows/mouths, PNG-a
+- Used: Face overlays
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Facial feature sheet for Ammi, a Peshawari mother in her late 40s with sharp dark eyes, dark hair in a neat bun, medium-brown skin, wearing a teal shalwar kameez with small embroidery at the neckline, a maroon dupatta over her shoulders and thin gold bangles, with a blue-and-white rubber house chappal always within reach. Same face as the reference, front view. Isolated features in a grid, each on a small patch of her or his own skin tone, all at the same scale: pairs of eyes open, half-closed, closed, side-eye glance, narrowed, rolled up; pairs of eyebrows neutral, raised, angry, sad; mouths neutral, smile, open talking, half-open, shocked 'O', frown, one-sided smirk, wide dramatic wail. Fully transparent background, no text, no labels.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light`
+
+### 2.6 Ammi: situation pictures
+
+#### Ammi: Both offered, kabab split
+- File: `public/art/elders/ammi-split.webp`
+- Generate: 1024x1024 | Final: 512x512, WebP-a
+- Used: Both offered, kabab split (beside Ammi's line)
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Ammi, a Peshawari mother in her late 40s with sharp dark eyes, dark hair in a neat bun, medium-brown skin, wearing a teal shalwar kameez with small embroidery at the neckline, a maroon dupatta over her shoulders and thin gold bangles, with a blue-and-white rubber house chappal always within reach. Both guests shared the last kabab. Ammi gives a rare approving nod, the chappal resting lowered on her knee, one eyebrow still raised as if to say 'finally, good manners, and you certainly did not learn them from your cousins'. Ammi sits cross-legged on a small deep red floor cushion, full figure, front view from about 20° above eye level, expressive face and clear readable pose at small size. Tone: affectionate, sarcastic Peshawari family teasing, warm underneath, never mean. Centred, figure and props fill 90% of a square frame. Fully transparent background, no floor, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light, religious symbols, weapons, throwing`
+
+#### Ammi: One grabbed: grabber's side
+- File: `public/art/elders/ammi-grab-grabber.webp`
+- Generate: 1024x1024 | Final: 512x512, WebP-a
+- Used: One grabbed: grabber's side (beside Ammi's line)
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Ammi, a Peshawari mother in her late 40s with sharp dark eyes, dark hair in a neat bun, medium-brown skin, wearing a teal shalwar kameez with small embroidery at the neckline, a maroon dupatta over her shoulders and thin gold bangles, with a blue-and-white rubber house chappal always within reach. The viewer grabbed the last kabab. Ammi raises the rubber chappal to shoulder height (held, not thrown), eyes narrowed, lips pressed, while her other hand holds up a phone toward the viewer showing a photo of a smiling neighbour's child politely offering a plate (no text on the screen). Ammi sits cross-legged on a small deep red floor cushion, full figure, front view from about 20° above eye level, expressive face and clear readable pose at small size. Tone: affectionate, sarcastic Peshawari family teasing, warm underneath, never mean. Centred, figure and props fill 90% of a square frame. Fully transparent background, no floor, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light, religious symbols, weapons, throwing`
+
+#### Ammi: One grabbed: victim's side
+- File: `public/art/elders/ammi-grab-victim.webp`
+- Generate: 1024x1024 | Final: 512x512, WebP-a
+- Used: One grabbed: victim's side (beside Ammi's line)
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Ammi, a Peshawari mother in her late 40s with sharp dark eyes, dark hair in a neat bun, medium-brown skin, wearing a teal shalwar kameez with small embroidery at the neckline, a maroon dupatta over her shoulders and thin gold bangles, with a blue-and-white rubber house chappal always within reach. The viewer offered and someone else grabbed. Ammi is indignant on the viewer's behalf: chappal pointed off-frame to the right toward the culprit, her other arm protectively around a small plate, fierce 'who did this to my child' face. Ammi sits cross-legged on a small deep red floor cushion, full figure, front view from about 20° above eye level, expressive face and clear readable pose at small size. Tone: affectionate, sarcastic Peshawari family teasing, warm underneath, never mean. Centred, figure and props fill 90% of a square frame. Fully transparent background, no floor, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light, religious symbols, weapons, throwing`
+
+#### Ammi: Both grabbed, kabab fell
+- File: `public/art/elders/ammi-fell.webp`
+- Generate: 1024x1024 | Final: 512x512, WebP-a
+- Used: Both grabbed, kabab fell (beside Ammi's line)
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Ammi, a Peshawari mother in her late 40s with sharp dark eyes, dark hair in a neat bun, medium-brown skin, wearing a teal shalwar kameez with small embroidery at the neckline, a maroon dupatta over her shoulders and thin gold bangles, with a blue-and-white rubber house chappal always within reach. Both guests grabbed and the kabab fell. Ammi stares down at a fresh dark grease stain on a deep red printed cloth in front of her, one fist on her hip, chappal in the other hand, face of pure 'and who will wash this?', jaw set. Ammi sits cross-legged on a small deep red floor cushion, full figure, front view from about 20° above eye level, expressive face and clear readable pose at small size. Tone: affectionate, sarcastic Peshawari family teasing, warm underneath, never mean. Centred, figure and props fill 90% of a square frame. Fully transparent background, no floor, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light, religious symbols, weapons, throwing`
+
+#### Ammi: Welcome, guest sits down
+- File: `public/art/elders/ammi-welcome.webp`
+- Generate: 1024x1024 | Final: 512x512, WebP-a
+- Used: Welcome, guest sits down (beside Ammi's line)
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Ammi, a Peshawari mother in her late 40s with sharp dark eyes, dark hair in a neat bun, medium-brown skin, wearing a teal shalwar kameez with small embroidery at the neckline, a maroon dupatta over her shoulders and thin gold bangles, with a blue-and-white rubber house chappal always within reach. A guest has just sat down. Ammi looks the viewer up and down with one raised eyebrow, chappal tucked under her arm, while pushing a full plate of food toward them with one hand, 'sit, eat, and did you wash your hands?' face. Ammi sits cross-legged on a small deep red floor cushion, full figure, front view from about 20° above eye level, expressive face and clear readable pose at small size. Tone: affectionate, sarcastic Peshawari family teasing, warm underneath, never mean. Centred, figure and props fill 90% of a square frame. Fully transparent background, no floor, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light, religious symbols, weapons, throwing`
+
+#### Ammi: Empty seat opposite
+- File: `public/art/elders/ammi-empty-seat.webp`
+- Generate: 1024x1024 | Final: 512x512, WebP-a
+- Used: Empty seat opposite (beside Ammi's line)
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Ammi, a Peshawari mother in her late 40s with sharp dark eyes, dark hair in a neat bun, medium-brown skin, wearing a teal shalwar kameez with small embroidery at the neckline, a maroon dupatta over her shoulders and thin gold bangles, with a blue-and-white rubber house chappal always within reach. Nobody is sitting opposite yet. Ammi taps the chappal rhythmically against her palm while glancing at a plain round wall clock with no numbers, foot tapping, impatient. Ammi sits cross-legged on a small deep red floor cushion, full figure, front view from about 20° above eye level, expressive face and clear readable pose at small size. Tone: affectionate, sarcastic Peshawari family teasing, warm underneath, never mean. Centred, figure and props fill 90% of a square frame. Fully transparent background, no floor, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light, religious symbols, weapons, throwing`
+
+#### Ammi: Guest opposite is offline
+- File: `public/art/elders/ammi-offline.webp`
+- Generate: 1024x1024 | Final: 512x512, WebP-a
+- Used: Guest opposite is offline (beside Ammi's line)
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Ammi, a Peshawari mother in her late 40s with sharp dark eyes, dark hair in a neat bun, medium-brown skin, wearing a teal shalwar kameez with small embroidery at the neckline, a maroon dupatta over her shoulders and thin gold bangles, with a blue-and-white rubber house chappal always within reach. The guest opposite is away. Ammi holds a phone to her ear with an outraged face, listening to it ring with no answer, the chappal in her other hand. Ammi sits cross-legged on a small deep red floor cushion, full figure, front view from about 20° above eye level, expressive face and clear readable pose at small size. Tone: affectionate, sarcastic Peshawari family teasing, warm underneath, never mean. Centred, figure and props fill 90% of a square frame. Fully transparent background, no floor, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light, religious symbols, weapons, throwing`
+
+#### Ammi: Roti puffed
+- File: `public/art/elders/ammi-roti-puffed.webp`
+- Generate: 1024x1024 | Final: 512x512, WebP-a
+- Used: Roti puffed (beside Ammi's line)
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Ammi, a Peshawari mother in her late 40s with sharp dark eyes, dark hair in a neat bun, medium-brown skin, wearing a teal shalwar kameez with small embroidery at the neckline, a maroon dupatta over her shoulders and thin gold bangles, with a blue-and-white rubber house chappal always within reach. The viewer made a perfect round roti. Ammi sits with arms crossed and a grudging half-smile, one eyebrow raised, a perfectly round golden puffed roti on a black iron tawa in front of her, 'not bad, for a first try' body language. Ammi sits cross-legged on a small deep red floor cushion, full figure, front view from about 20° above eye level, expressive face and clear readable pose at small size. Tone: affectionate, sarcastic Peshawari family teasing, warm underneath, never mean. Centred, figure and props fill 90% of a square frame. Fully transparent background, no floor, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light, religious symbols, weapons, throwing`
+
+#### Ammi: Roti cloud-shaped
+- File: `public/art/elders/ammi-roti-cloud.webp`
+- Generate: 1024x1024 | Final: 512x512, WebP-a
+- Used: Roti cloud-shaped (beside Ammi's line)
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Ammi, a Peshawari mother in her late 40s with sharp dark eyes, dark hair in a neat bun, medium-brown skin, wearing a teal shalwar kameez with small embroidery at the neckline, a maroon dupatta over her shoulders and thin gold bangles, with a blue-and-white rubber house chappal always within reach. The viewer made a lumpy cloud-shaped roti. Ammi holds the lumpy cloud-shaped roti up next to a perfectly round steel plate to compare them, giving the viewer a flat deadpan stare. Ammi sits cross-legged on a small deep red floor cushion, full figure, front view from about 20° above eye level, expressive face and clear readable pose at small size. Tone: affectionate, sarcastic Peshawari family teasing, warm underneath, never mean. Centred, figure and props fill 90% of a square frame. Fully transparent background, no floor, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light, religious symbols, weapons, throwing`
+
+#### Ammi: Roti burnt
+- File: `public/art/elders/ammi-roti-burnt.webp`
+- Generate: 1024x1024 | Final: 512x512, WebP-a
+- Used: Roti burnt (beside Ammi's line)
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Ammi, a Peshawari mother in her late 40s with sharp dark eyes, dark hair in a neat bun, medium-brown skin, wearing a teal shalwar kameez with small embroidery at the neckline, a maroon dupatta over her shoulders and thin gold bangles, with a blue-and-white rubber house chappal always within reach. The viewer burnt the roti. Ammi fans away smoke using the chappal like a fan, coughing, eyes watering, glaring at a blackened roti on a black iron tawa. Ammi sits cross-legged on a small deep red floor cushion, full figure, front view from about 20° above eye level, expressive face and clear readable pose at small size. Tone: affectionate, sarcastic Peshawari family teasing, warm underneath, never mean. Centred, figure and props fill 90% of a square frame. Fully transparent background, no floor, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light, religious symbols, weapons, throwing`
+
+#### Ammi: Leaderboard top
+- File: `public/art/elders/ammi-board-top.webp`
+- Generate: 1024x1024 | Final: 512x512, WebP-a
+- Used: Leaderboard top (beside Ammi's line)
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Ammi, a Peshawari mother in her late 40s with sharp dark eyes, dark hair in a neat bun, medium-brown skin, wearing a teal shalwar kameez with small embroidery at the neckline, a maroon dupatta over her shoulders and thin gold bangles, with a blue-and-white rubber house chappal always within reach. The viewer is near the top of the leaderboard. Ammi proudly holds her phone screen outward toward an unseen neighbour (the screen is a plain warm glow, no text), chin high, chappal on her hip, bragging 'that is MY child'. Ammi sits cross-legged on a small deep red floor cushion, full figure, front view from about 20° above eye level, expressive face and clear readable pose at small size. Tone: affectionate, sarcastic Peshawari family teasing, warm underneath, never mean. Centred, figure and props fill 90% of a square frame. Fully transparent background, no floor, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light, religious symbols, weapons, throwing`
+
+#### Ammi: Leaderboard bottom
+- File: `public/art/elders/ammi-board-bottom.webp`
+- Generate: 1024x1024 | Final: 512x512, WebP-a
+- Used: Leaderboard bottom (beside Ammi's line)
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Ammi, a Peshawari mother in her late 40s with sharp dark eyes, dark hair in a neat bun, medium-brown skin, wearing a teal shalwar kameez with small embroidery at the neckline, a maroon dupatta over her shoulders and thin gold bangles, with a blue-and-white rubber house chappal always within reach. The viewer is near the bottom of the leaderboard. Ammi holds up her phone showing a photo of a beaming neighbour's child holding a shiny trophy (no text), one eyebrow raised at the viewer. Ammi sits cross-legged on a small deep red floor cushion, full figure, front view from about 20° above eye level, expressive face and clear readable pose at small size. Tone: affectionate, sarcastic Peshawari family teasing, warm underneath, never mean. Centred, figure and props fill 90% of a square frame. Fully transparent background, no floor, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light, religious symbols, weapons, throwing`
+
+#### Ammi: Idle
+- File: `public/art/elders/ammi-idle.webp`
+- Generate: 1024x1024 | Final: 512x512, WebP-a
+- Used: Idle (beside Ammi's line)
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Ammi, a Peshawari mother in her late 40s with sharp dark eyes, dark hair in a neat bun, medium-brown skin, wearing a teal shalwar kameez with small embroidery at the neckline, a maroon dupatta over her shoulders and thin gold bangles, with a blue-and-white rubber house chappal always within reach. Ammi sits upright sipping chai, the chappal resting on her knee, sharp watchful eyes scanning the table for misbehaviour. Ammi sits cross-legged on a small deep red floor cushion, full figure, front view from about 20° above eye level, expressive face and clear readable pose at small size. Tone: affectionate, sarcastic Peshawari family teasing, warm underneath, never mean. Centred, figure and props fill 90% of a square frame. Fully transparent background, no floor, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light, religious symbols, weapons, throwing`
+
+#### Chacha: A, reference
+- File: `public/art/elders/chacha/_reference.png (working file, not shipped)`
+- Generate: 1024x1536 | Final: working file, PNG-a
+- Used: Source for cutting the rig parts
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Chacha, a Pashtun uncle in his late 50s with a thick grey-black moustache, reading glasses perched on the tip of his nose, light-brown skin, wearing a brown wool pakol cap, a cream shalwar kameez under a dark brown waistcoat with a pen in the chest pocket, and a steel wristwatch, sitting cross-legged on a small deep red floor cushion, full figure, front view from about 20° above eye level, arms relaxed with hands resting on the knees, neutral calm face with eyes open and mouth closed, personality: loves giving lectures nobody asked for. Centred, the whole figure fills 90% of a tall frame. Fully transparent background, no floor, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light`
+
+#### Chacha: B, parts sheet
+- File: `public/art/elders/chacha/_parts-sheet.png (working file)`
+- Generate: 1024x1536 | Final: cut into the parts in 2.2, PNG-a
+- Used: Extra arm poses and props
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Character parts sheet for Chacha, a Pashtun uncle in his late 50s with a thick grey-black moustache, reading glasses perched on the tip of his nose, light-brown skin, wearing a brown wool pakol cap, a cream shalwar kameez under a dark brown waistcoat with a pen in the chest pocket, and a steel wristwatch. Same character as the reference. Separate pieces laid out in a clean grid with space between them, all at the same scale: the head with neutral face; the torso from neck to hips with the arms removed; the cross-legged seated legs alone; the upper arms alone; forearms with hands in these poses: resting on a knee, back of the hand on the forehead, index finger raised to lecture, palm up as if saying 'see?', fist on hip; tapping a wristwatch; the reading glasses alone. Each limb piece has a rounded end at the joint. Fully transparent background, no text, no labels.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light`
+
+#### Chacha: C, face sheet
+- File: `public/art/elders/chacha/_face-sheet.png (working file)`
+- Generate: 1024x1024 | Final: cut into eyes/brows/mouths, PNG-a
+- Used: Face overlays
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Facial feature sheet for Chacha, a Pashtun uncle in his late 50s with a thick grey-black moustache, reading glasses perched on the tip of his nose, light-brown skin, wearing a brown wool pakol cap, a cream shalwar kameez under a dark brown waistcoat with a pen in the chest pocket, and a steel wristwatch. Same face as the reference, front view. Isolated features in a grid, each on a small patch of her or his own skin tone, all at the same scale: pairs of eyes open, half-closed, closed, side-eye glance, narrowed, rolled up; pairs of eyebrows neutral, raised, angry, sad; mouths neutral, smile, open talking, half-open, shocked 'O', frown, one-sided smirk, wide dramatic wail. Fully transparent background, no text, no labels.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light`
+
+### 2.7 Chacha: situation pictures
+
+#### Chacha: Both offered, kabab split
+- File: `public/art/elders/chacha-split.webp`
+- Generate: 1024x1024 | Final: 512x512, WebP-a
+- Used: Both offered, kabab split (beside Chacha's line)
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Chacha, a Pashtun uncle in his late 50s with a thick grey-black moustache, reading glasses perched on the tip of his nose, light-brown skin, wearing a brown wool pakol cap, a cream shalwar kameez under a dark brown waistcoat with a pen in the chest pocket, and a steel wristwatch. Both guests shared the last kabab. Chacha strokes his moustache, satisfied, lifting one finger as if about to begin a very long speech about the economics of sharing. Chacha sits cross-legged on a small deep red floor cushion, full figure, front view from about 20° above eye level, expressive face and clear readable pose at small size. Tone: affectionate, sarcastic Peshawari family teasing, warm underneath, never mean. Centred, figure and props fill 90% of a square frame. Fully transparent background, no floor, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light, religious symbols, weapons, throwing`
+
+#### Chacha: One grabbed: grabber's side
+- File: `public/art/elders/chacha-grab-grabber.webp`
+- Generate: 1024x1024 | Final: 512x512, WebP-a
+- Used: One grabbed: grabber's side (beside Chacha's line)
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Chacha, a Pashtun uncle in his late 50s with a thick grey-black moustache, reading glasses perched on the tip of his nose, light-brown skin, wearing a brown wool pakol cap, a cream shalwar kameez under a dark brown waistcoat with a pen in the chest pocket, and a steel wristwatch. The viewer grabbed the last kabab. Chacha raises his lecturing index finger high, eyes closed in self-importance, the other hand gripping his waistcoat lapel, mid-speech, a tiny cup of chai balanced on his knee. Chacha sits cross-legged on a small deep red floor cushion, full figure, front view from about 20° above eye level, expressive face and clear readable pose at small size. Tone: affectionate, sarcastic Peshawari family teasing, warm underneath, never mean. Centred, figure and props fill 90% of a square frame. Fully transparent background, no floor, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light, religious symbols, weapons, throwing`
+
+#### Chacha: One grabbed: victim's side
+- File: `public/art/elders/chacha-grab-victim.webp`
+- Generate: 1024x1024 | Final: 512x512, WebP-a
+- Used: One grabbed: victim's side (beside Chacha's line)
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Chacha, a Pashtun uncle in his late 50s with a thick grey-black moustache, reading glasses perched on the tip of his nose, light-brown skin, wearing a brown wool pakol cap, a cream shalwar kameez under a dark brown waistcoat with a pen in the chest pocket, and a steel wristwatch. The viewer offered and someone else grabbed. Chacha reaches out to pat the viewer's shoulder with a wise, solemn look, the other finger raised as if saying 'let this be a lesson in trust'. Chacha sits cross-legged on a small deep red floor cushion, full figure, front view from about 20° above eye level, expressive face and clear readable pose at small size. Tone: affectionate, sarcastic Peshawari family teasing, warm underneath, never mean. Centred, figure and props fill 90% of a square frame. Fully transparent background, no floor, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light, religious symbols, weapons, throwing`
+
+#### Chacha: Both grabbed, kabab fell
+- File: `public/art/elders/chacha-fell.webp`
+- Generate: 1024x1024 | Final: 512x512, WebP-a
+- Used: Both grabbed, kabab fell (beside Chacha's line)
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Chacha, a Pashtun uncle in his late 50s with a thick grey-black moustache, reading glasses perched on the tip of his nose, light-brown skin, wearing a brown wool pakol cap, a cream shalwar kameez under a dark brown waistcoat with a pen in the chest pocket, and a steel wristwatch. Both guests grabbed and the kabab fell. Chacha points at a fresh grease stain on a deep red printed cloth with his pen like a teacher at a blackboard, eyebrows high, clearly explaining the physics of two people pulling one kabab. Chacha sits cross-legged on a small deep red floor cushion, full figure, front view from about 20° above eye level, expressive face and clear readable pose at small size. Tone: affectionate, sarcastic Peshawari family teasing, warm underneath, never mean. Centred, figure and props fill 90% of a square frame. Fully transparent background, no floor, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light, religious symbols, weapons, throwing`
+
+#### Chacha: Welcome, guest sits down
+- File: `public/art/elders/chacha-welcome.webp`
+- Generate: 1024x1024 | Final: 512x512, WebP-a
+- Used: Welcome, guest sits down (beside Chacha's line)
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Chacha, a Pashtun uncle in his late 50s with a thick grey-black moustache, reading glasses perched on the tip of his nose, light-brown skin, wearing a brown wool pakol cap, a cream shalwar kameez under a dark brown waistcoat with a pen in the chest pocket, and a steel wristwatch. A guest has just sat down. Chacha gestures grandly to a cushion, half rising from his seat, mouth already open to start a long story, while glancing at his wristwatch. Chacha sits cross-legged on a small deep red floor cushion, full figure, front view from about 20° above eye level, expressive face and clear readable pose at small size. Tone: affectionate, sarcastic Peshawari family teasing, warm underneath, never mean. Centred, figure and props fill 90% of a square frame. Fully transparent background, no floor, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light, religious symbols, weapons, throwing`
+
+#### Chacha: Empty seat opposite
+- File: `public/art/elders/chacha-empty-seat.webp`
+- Generate: 1024x1024 | Final: 512x512, WebP-a
+- Used: Empty seat opposite (beside Chacha's line)
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Chacha, a Pashtun uncle in his late 50s with a thick grey-black moustache, reading glasses perched on the tip of his nose, light-brown skin, wearing a brown wool pakol cap, a cream shalwar kameez under a dark brown waistcoat with a pen in the chest pocket, and a steel wristwatch. Nobody is sitting opposite yet. Chacha is mid-lecture, hand gesturing earnestly at an empty floor cushion opposite him, completely unbothered that nobody is listening. Chacha sits cross-legged on a small deep red floor cushion, full figure, front view from about 20° above eye level, expressive face and clear readable pose at small size. Tone: affectionate, sarcastic Peshawari family teasing, warm underneath, never mean. Centred, figure and props fill 90% of a square frame. Fully transparent background, no floor, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light, religious symbols, weapons, throwing`
+
+#### Chacha: Guest opposite is offline
+- File: `public/art/elders/chacha-offline.webp`
+- Generate: 1024x1024 | Final: 512x512, WebP-a
+- Used: Guest opposite is offline (beside Chacha's line)
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Chacha, a Pashtun uncle in his late 50s with a thick grey-black moustache, reading glasses perched on the tip of his nose, light-brown skin, wearing a brown wool pakol cap, a cream shalwar kameez under a dark brown waistcoat with a pen in the chest pocket, and a steel wristwatch. The guest opposite is away. Chacha taps his wristwatch and looks at the viewer over his reading glasses, unimpressed. Chacha sits cross-legged on a small deep red floor cushion, full figure, front view from about 20° above eye level, expressive face and clear readable pose at small size. Tone: affectionate, sarcastic Peshawari family teasing, warm underneath, never mean. Centred, figure and props fill 90% of a square frame. Fully transparent background, no floor, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light, religious symbols, weapons, throwing`
+
+#### Chacha: Roti puffed
+- File: `public/art/elders/chacha-roti-puffed.webp`
+- Generate: 1024x1024 | Final: 512x512, WebP-a
+- Used: Roti puffed (beside Chacha's line)
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Chacha, a Pashtun uncle in his late 50s with a thick grey-black moustache, reading glasses perched on the tip of his nose, light-brown skin, wearing a brown wool pakol cap, a cream shalwar kameez under a dark brown waistcoat with a pen in the chest pocket, and a steel wristwatch. The viewer made a perfect round roti. Chacha inspects a perfectly round golden puffed roti through a big magnifying glass, eyebrows raised, genuinely impressed for once. Chacha sits cross-legged on a small deep red floor cushion, full figure, front view from about 20° above eye level, expressive face and clear readable pose at small size. Tone: affectionate, sarcastic Peshawari family teasing, warm underneath, never mean. Centred, figure and props fill 90% of a square frame. Fully transparent background, no floor, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light, religious symbols, weapons, throwing`
+
+#### Chacha: Roti cloud-shaped
+- File: `public/art/elders/chacha-roti-cloud.webp`
+- Generate: 1024x1024 | Final: 512x512, WebP-a
+- Used: Roti cloud-shaped (beside Chacha's line)
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Chacha, a Pashtun uncle in his late 50s with a thick grey-black moustache, reading glasses perched on the tip of his nose, light-brown skin, wearing a brown wool pakol cap, a cream shalwar kameez under a dark brown waistcoat with a pen in the chest pocket, and a steel wristwatch. The viewer made a lumpy cloud-shaped roti. Chacha holds a lumpy cloud-shaped roti up against the sky like a cloud-spotter, pointing at it and explaining what shape it resembles, amused. Chacha sits cross-legged on a small deep red floor cushion, full figure, front view from about 20° above eye level, expressive face and clear readable pose at small size. Tone: affectionate, sarcastic Peshawari family teasing, warm underneath, never mean. Centred, figure and props fill 90% of a square frame. Fully transparent background, no floor, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light, religious symbols, weapons, throwing`
+
+#### Chacha: Roti burnt
+- File: `public/art/elders/chacha-roti-burnt.webp`
+- Generate: 1024x1024 | Final: 512x512, WebP-a
+- Used: Roti burnt (beside Chacha's line)
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Chacha, a Pashtun uncle in his late 50s with a thick grey-black moustache, reading glasses perched on the tip of his nose, light-brown skin, wearing a brown wool pakol cap, a cream shalwar kameez under a dark brown waistcoat with a pen in the chest pocket, and a steel wristwatch. The viewer burnt the roti. Chacha holds a charcoal-black roti up with steel tongs (chimta) as evidence, glasses pushed up, lecturing finger raised. Chacha sits cross-legged on a small deep red floor cushion, full figure, front view from about 20° above eye level, expressive face and clear readable pose at small size. Tone: affectionate, sarcastic Peshawari family teasing, warm underneath, never mean. Centred, figure and props fill 90% of a square frame. Fully transparent background, no floor, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light, religious symbols, weapons, throwing`
+
+#### Chacha: Leaderboard top
+- File: `public/art/elders/chacha-board-top.webp`
+- Generate: 1024x1024 | Final: 512x512, WebP-a
+- Used: Leaderboard top (beside Chacha's line)
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Chacha, a Pashtun uncle in his late 50s with a thick grey-black moustache, reading glasses perched on the tip of his nose, light-brown skin, wearing a brown wool pakol cap, a cream shalwar kameez under a dark brown waistcoat with a pen in the chest pocket, and a steel wristwatch. The viewer is near the top of the leaderboard. Chacha claps politely but holds one finger up mid-clap, as if to say 'now do not let it go to your head'. Chacha sits cross-legged on a small deep red floor cushion, full figure, front view from about 20° above eye level, expressive face and clear readable pose at small size. Tone: affectionate, sarcastic Peshawari family teasing, warm underneath, never mean. Centred, figure and props fill 90% of a square frame. Fully transparent background, no floor, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light, religious symbols, weapons, throwing`
+
+#### Chacha: Leaderboard bottom
+- File: `public/art/elders/chacha-board-bottom.webp`
+- Generate: 1024x1024 | Final: 512x512, WebP-a
+- Used: Leaderboard bottom (beside Chacha's line)
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Chacha, a Pashtun uncle in his late 50s with a thick grey-black moustache, reading glasses perched on the tip of his nose, light-brown skin, wearing a brown wool pakol cap, a cream shalwar kameez under a dark brown waistcoat with a pen in the chest pocket, and a steel wristwatch. The viewer is near the bottom of the leaderboard. Chacha rolls up his sleeves, holding a pen and a small notebook with blank pages, ready to coach the viewer whether they want it or not. Chacha sits cross-legged on a small deep red floor cushion, full figure, front view from about 20° above eye level, expressive face and clear readable pose at small size. Tone: affectionate, sarcastic Peshawari family teasing, warm underneath, never mean. Centred, figure and props fill 90% of a square frame. Fully transparent background, no floor, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light, religious symbols, weapons, throwing`
+
+#### Chacha: Idle
+- File: `public/art/elders/chacha-idle.webp`
+- Generate: 1024x1024 | Final: 512x512, WebP-a
+- Used: Idle (beside Chacha's line)
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Chacha, a Pashtun uncle in his late 50s with a thick grey-black moustache, reading glasses perched on the tip of his nose, light-brown skin, wearing a brown wool pakol cap, a cream shalwar kameez under a dark brown waistcoat with a pen in the chest pocket, and a steel wristwatch. Chacha sits cross-legged holding a small cup of green qehwa, a bowl of dried fruit at his knee, glancing sideways at the table over his reading glasses. Chacha sits cross-legged on a small deep red floor cushion, full figure, front view from about 20° above eye level, expressive face and clear readable pose at small size. Tone: affectionate, sarcastic Peshawari family teasing, warm underneath, never mean. Centred, figure and props fill 90% of a square frame. Fully transparent background, no floor, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light, religious symbols, weapons, throwing`
+
+---
+
+## 3. Guest characters 0-11
+
+Guest index `i` (0-11) is picked per guest in code (for example `hash(guest_id) % 12`, with index 10 preferred for guests whose country is not Pakistan). Rig standard: section 2. Same scale and style as the elders.
+
+### 3.1 How to make each guest
+
+Per guest: A (reference), B (parts sheet), C (face sheet), D (back view). Cut parts as described in section 2 "How to make the parts". Keep the reference image attached for B, C and D.
+
+### 3.2 Guest part list (26 files per guest, same names in every folder `public/art/guests/gNN/`)
+
+| Part | Files |
+|---|---|
+| Body | `head.png`, `torso.png`, `legs.png`, `upper-arm-l.png`, `upper-arm-r.png` |
+| Forearms + hands | `forearm-l-rest.png`, `forearm-r-rest.png`, `forearm-l-offer.png` (palm up, open), `forearm-r-offer.png`, `forearm-l-grab.png` (fingers curled, reaching), `forearm-r-grab.png`, `forearm-l-hold.png` (fingers under a plate rim), `forearm-r-hold.png` |
+| Eyes | `eyes-open.png`, `eyes-half.png`, `eyes-closed.png` |
+| Mouths | `mouth-neutral.png`, `mouth-smile.png`, `mouth-open.png` (talk), `mouth-shocked.png` |
+| Brows | `brows-neutral.png`, `brows-raised.png`, `brows-angry.png` |
+| Back view | `head-back.png`, `torso-back.png`, `legs-back.png` |
+
+Sizes, pivots and anchors: the rig standard table in section 2. Final: PNG with alpha, pngquant'd. Shown at about 110 px wide on a phone.
+
+### 3.3 Guest 0 (`g00`)
+
+Who: a cheerful Pashtun man in his mid-20s with short black hair and a neat short beard, medium-brown skin, wearing a crisp white shalwar kameez, a black waistcoat, a brown wool pakol cap and brown Peshawari chappals.
+
+#### Guest 0: A, reference
+- File: `public/art/guests/g00/_reference.png (working file)`
+- Generate: 1024x1536 | Final: working file, PNG-a
+- Used: Source for the front-view parts
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. a cheerful Pashtun man in his mid-20s with short black hair and a neat short beard, medium-brown skin, wearing a crisp white shalwar kameez, a black waistcoat, a brown wool pakol cap and brown Peshawari chappals, sitting cross-legged on the floor, full figure, front view from about 20° above eye level, arms relaxed with hands resting on the knees, friendly neutral face with eyes open and mouth closed. Centred, the figure fills 90% of a tall frame. Fully transparent background, no floor, no cushion, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light`
+
+#### Guest 0: B, parts sheet
+- File: `public/art/guests/g00/_parts-sheet.png (working file)`
+- Generate: 1024x1536 | Final: cut into parts (3.2), PNG-a
+- Used: Hand poses and clean limbs
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Character parts sheet for a cheerful Pashtun man in his mid-20s with short black hair and a neat short beard, medium-brown skin, wearing a crisp white shalwar kameez, a black waistcoat, a brown wool pakol cap and brown Peshawari chappals. Same character as the reference. Separate pieces laid out in a clean grid with space between them, all at the same scale: the head with neutral face; the torso from neck to hips with the arms removed; the cross-legged seated legs alone; the two upper arms alone; forearms with hands in these poses: resting on a knee, palm up and open offering something, fingers curled and reaching to grab, fingers curled under as if holding a plate rim. Each limb piece has a rounded end at the joint. Fully transparent background, no text, no labels.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light`
+
+#### Guest 0: C, face sheet
+- File: `public/art/guests/g00/_face-sheet.png (working file)`
+- Generate: 1024x1024 | Final: cut into eyes/brows/mouths, PNG-a
+- Used: Face overlays
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Facial feature sheet for a cheerful Pashtun man in his mid-20s with short black hair and a neat short beard, medium-brown skin, wearing a crisp white shalwar kameez, a black waistcoat, a brown wool pakol cap and brown Peshawari chappals. Same face as the reference, front view. Isolated features in a grid, each on a small patch of the same skin tone, all at the same scale: pairs of eyes open, half-closed, closed; pairs of eyebrows neutral, raised, angry; mouths neutral closed, smile, open talking, shocked 'O'. Fully transparent background, no text, no labels.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light`
+
+#### Guest 0: D, back view
+- File: `public/art/guests/g00/_back.png (working file)`
+- Generate: 1024x1536 | Final: cut into head-back, torso-back, legs-back, PNG-a
+- Used: Guests on the bottom row (seen from behind)
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. a cheerful Pashtun man in his mid-20s with short black hair and a neat short beard, medium-brown skin, wearing a crisp white shalwar kameez, a black waistcoat, a brown wool pakol cap and brown Peshawari chappals, seen from behind, sitting cross-legged on the floor, back view from about 20° above, arms relaxed at the sides with elbows slightly out, knees just visible at both sides. Same character and clothes as the reference. Centred, fills 90% of a tall frame. Fully transparent background, no floor, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light`
+
+### 3.4 Guest 1 (`g01`)
+
+Who: a dignified Pashtun man in his late 60s with a short trimmed grey beard and warm wrinkled eyes, light-brown skin, wearing a grey shalwar kameez, a brown wool chador shawl over one shoulder, a grey wool pakol cap and brown Peshawari chappals.
+
+#### Guest 1: A, reference
+- File: `public/art/guests/g01/_reference.png (working file)`
+- Generate: 1024x1536 | Final: working file, PNG-a
+- Used: Source for the front-view parts
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. a dignified Pashtun man in his late 60s with a short trimmed grey beard and warm wrinkled eyes, light-brown skin, wearing a grey shalwar kameez, a brown wool chador shawl over one shoulder, a grey wool pakol cap and brown Peshawari chappals, sitting cross-legged on the floor, full figure, front view from about 20° above eye level, arms relaxed with hands resting on the knees, friendly neutral face with eyes open and mouth closed. Centred, the figure fills 90% of a tall frame. Fully transparent background, no floor, no cushion, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light`
+
+#### Guest 1: B, parts sheet
+- File: `public/art/guests/g01/_parts-sheet.png (working file)`
+- Generate: 1024x1536 | Final: cut into parts (3.2), PNG-a
+- Used: Hand poses and clean limbs
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Character parts sheet for a dignified Pashtun man in his late 60s with a short trimmed grey beard and warm wrinkled eyes, light-brown skin, wearing a grey shalwar kameez, a brown wool chador shawl over one shoulder, a grey wool pakol cap and brown Peshawari chappals. Same character as the reference. Separate pieces laid out in a clean grid with space between them, all at the same scale: the head with neutral face; the torso from neck to hips with the arms removed; the cross-legged seated legs alone; the two upper arms alone; forearms with hands in these poses: resting on a knee, palm up and open offering something, fingers curled and reaching to grab, fingers curled under as if holding a plate rim. Each limb piece has a rounded end at the joint. Fully transparent background, no text, no labels.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light`
+
+#### Guest 1: C, face sheet
+- File: `public/art/guests/g01/_face-sheet.png (working file)`
+- Generate: 1024x1024 | Final: cut into eyes/brows/mouths, PNG-a
+- Used: Face overlays
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Facial feature sheet for a dignified Pashtun man in his late 60s with a short trimmed grey beard and warm wrinkled eyes, light-brown skin, wearing a grey shalwar kameez, a brown wool chador shawl over one shoulder, a grey wool pakol cap and brown Peshawari chappals. Same face as the reference, front view. Isolated features in a grid, each on a small patch of the same skin tone, all at the same scale: pairs of eyes open, half-closed, closed; pairs of eyebrows neutral, raised, angry; mouths neutral closed, smile, open talking, shocked 'O'. Fully transparent background, no text, no labels.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light`
+
+#### Guest 1: D, back view
+- File: `public/art/guests/g01/_back.png (working file)`
+- Generate: 1024x1536 | Final: cut into head-back, torso-back, legs-back, PNG-a
+- Used: Guests on the bottom row (seen from behind)
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. a dignified Pashtun man in his late 60s with a short trimmed grey beard and warm wrinkled eyes, light-brown skin, wearing a grey shalwar kameez, a brown wool chador shawl over one shoulder, a grey wool pakol cap and brown Peshawari chappals, seen from behind, sitting cross-legged on the floor, back view from about 20° above, arms relaxed at the sides with elbows slightly out, knees just visible at both sides. Same character and clothes as the reference. Centred, fills 90% of a tall frame. Fully transparent background, no floor, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light`
+
+### 3.5 Guest 2 (`g02`)
+
+Who: a lively Pakistani woman in her mid-20s with long dark hair, wheat-brown skin, wearing a mustard-yellow shalwar kameez and a printed teal dupatta loosely over her head and one shoulder, small gold earrings.
+
+#### Guest 2: A, reference
+- File: `public/art/guests/g02/_reference.png (working file)`
+- Generate: 1024x1536 | Final: working file, PNG-a
+- Used: Source for the front-view parts
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. a lively Pakistani woman in her mid-20s with long dark hair, wheat-brown skin, wearing a mustard-yellow shalwar kameez and a printed teal dupatta loosely over her head and one shoulder, small gold earrings, sitting cross-legged on the floor, full figure, front view from about 20° above eye level, arms relaxed with hands resting on the knees, friendly neutral face with eyes open and mouth closed. Centred, the figure fills 90% of a tall frame. Fully transparent background, no floor, no cushion, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light`
+
+#### Guest 2: B, parts sheet
+- File: `public/art/guests/g02/_parts-sheet.png (working file)`
+- Generate: 1024x1536 | Final: cut into parts (3.2), PNG-a
+- Used: Hand poses and clean limbs
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Character parts sheet for a lively Pakistani woman in her mid-20s with long dark hair, wheat-brown skin, wearing a mustard-yellow shalwar kameez and a printed teal dupatta loosely over her head and one shoulder, small gold earrings. Same character as the reference. Separate pieces laid out in a clean grid with space between them, all at the same scale: the head with neutral face; the torso from neck to hips with the arms removed; the cross-legged seated legs alone; the two upper arms alone; forearms with hands in these poses: resting on a knee, palm up and open offering something, fingers curled and reaching to grab, fingers curled under as if holding a plate rim. Each limb piece has a rounded end at the joint. Fully transparent background, no text, no labels.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light`
+
+#### Guest 2: C, face sheet
+- File: `public/art/guests/g02/_face-sheet.png (working file)`
+- Generate: 1024x1024 | Final: cut into eyes/brows/mouths, PNG-a
+- Used: Face overlays
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Facial feature sheet for a lively Pakistani woman in her mid-20s with long dark hair, wheat-brown skin, wearing a mustard-yellow shalwar kameez and a printed teal dupatta loosely over her head and one shoulder, small gold earrings. Same face as the reference, front view. Isolated features in a grid, each on a small patch of the same skin tone, all at the same scale: pairs of eyes open, half-closed, closed; pairs of eyebrows neutral, raised, angry; mouths neutral closed, smile, open talking, shocked 'O'. Fully transparent background, no text, no labels.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light`
+
+#### Guest 2: D, back view
+- File: `public/art/guests/g02/_back.png (working file)`
+- Generate: 1024x1536 | Final: cut into head-back, torso-back, legs-back, PNG-a
+- Used: Guests on the bottom row (seen from behind)
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. a lively Pakistani woman in her mid-20s with long dark hair, wheat-brown skin, wearing a mustard-yellow shalwar kameez and a printed teal dupatta loosely over her head and one shoulder, small gold earrings, seen from behind, sitting cross-legged on the floor, back view from about 20° above, arms relaxed at the sides with elbows slightly out, knees just visible at both sides. Same character and clothes as the reference. Centred, fills 90% of a tall frame. Fully transparent background, no floor, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light`
+
+### 3.6 Guest 3 (`g03`)
+
+Who: a warm Pakistani aunty in her mid-50s with greying hair under a cream chador wrapped around her head and shoulders, rectangular glasses, medium-brown skin, wearing a maroon kameez with a finely embroidered neckline.
+
+#### Guest 3: A, reference
+- File: `public/art/guests/g03/_reference.png (working file)`
+- Generate: 1024x1536 | Final: working file, PNG-a
+- Used: Source for the front-view parts
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. a warm Pakistani aunty in her mid-50s with greying hair under a cream chador wrapped around her head and shoulders, rectangular glasses, medium-brown skin, wearing a maroon kameez with a finely embroidered neckline, sitting cross-legged on the floor, full figure, front view from about 20° above eye level, arms relaxed with hands resting on the knees, friendly neutral face with eyes open and mouth closed. Centred, the figure fills 90% of a tall frame. Fully transparent background, no floor, no cushion, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light`
+
+#### Guest 3: B, parts sheet
+- File: `public/art/guests/g03/_parts-sheet.png (working file)`
+- Generate: 1024x1536 | Final: cut into parts (3.2), PNG-a
+- Used: Hand poses and clean limbs
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Character parts sheet for a warm Pakistani aunty in her mid-50s with greying hair under a cream chador wrapped around her head and shoulders, rectangular glasses, medium-brown skin, wearing a maroon kameez with a finely embroidered neckline. Same character as the reference. Separate pieces laid out in a clean grid with space between them, all at the same scale: the head with neutral face; the torso from neck to hips with the arms removed; the cross-legged seated legs alone; the two upper arms alone; forearms with hands in these poses: resting on a knee, palm up and open offering something, fingers curled and reaching to grab, fingers curled under as if holding a plate rim. Each limb piece has a rounded end at the joint. Fully transparent background, no text, no labels.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light`
+
+#### Guest 3: C, face sheet
+- File: `public/art/guests/g03/_face-sheet.png (working file)`
+- Generate: 1024x1024 | Final: cut into eyes/brows/mouths, PNG-a
+- Used: Face overlays
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Facial feature sheet for a warm Pakistani aunty in her mid-50s with greying hair under a cream chador wrapped around her head and shoulders, rectangular glasses, medium-brown skin, wearing a maroon kameez with a finely embroidered neckline. Same face as the reference, front view. Isolated features in a grid, each on a small patch of the same skin tone, all at the same scale: pairs of eyes open, half-closed, closed; pairs of eyebrows neutral, raised, angry; mouths neutral closed, smile, open talking, shocked 'O'. Fully transparent background, no text, no labels.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light`
+
+#### Guest 3: D, back view
+- File: `public/art/guests/g03/_back.png (working file)`
+- Generate: 1024x1536 | Final: cut into head-back, torso-back, legs-back, PNG-a
+- Used: Guests on the bottom row (seen from behind)
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. a warm Pakistani aunty in her mid-50s with greying hair under a cream chador wrapped around her head and shoulders, rectangular glasses, medium-brown skin, wearing a maroon kameez with a finely embroidered neckline, seen from behind, sitting cross-legged on the floor, back view from about 20° above, arms relaxed at the sides with elbows slightly out, knees just visible at both sides. Same character and clothes as the reference. Centred, fills 90% of a tall frame. Fully transparent background, no floor, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light`
+
+### 3.7 Guest 4 (`g04`)
+
+Who: a cheeky Pakistani teenage boy of about 14 with messy black hair, light-brown skin, wearing a plain royal-blue shalwar kameez that is a little too big, white sneakers, a mobile phone poking out of his chest pocket.
+
+#### Guest 4: A, reference
+- File: `public/art/guests/g04/_reference.png (working file)`
+- Generate: 1024x1536 | Final: working file, PNG-a
+- Used: Source for the front-view parts
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. a cheeky Pakistani teenage boy of about 14 with messy black hair, light-brown skin, wearing a plain royal-blue shalwar kameez that is a little too big, white sneakers, a mobile phone poking out of his chest pocket, sitting cross-legged on the floor, full figure, front view from about 20° above eye level, arms relaxed with hands resting on the knees, friendly neutral face with eyes open and mouth closed. Centred, the figure fills 90% of a tall frame. Fully transparent background, no floor, no cushion, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light`
+
+#### Guest 4: B, parts sheet
+- File: `public/art/guests/g04/_parts-sheet.png (working file)`
+- Generate: 1024x1536 | Final: cut into parts (3.2), PNG-a
+- Used: Hand poses and clean limbs
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Character parts sheet for a cheeky Pakistani teenage boy of about 14 with messy black hair, light-brown skin, wearing a plain royal-blue shalwar kameez that is a little too big, white sneakers, a mobile phone poking out of his chest pocket. Same character as the reference. Separate pieces laid out in a clean grid with space between them, all at the same scale: the head with neutral face; the torso from neck to hips with the arms removed; the cross-legged seated legs alone; the two upper arms alone; forearms with hands in these poses: resting on a knee, palm up and open offering something, fingers curled and reaching to grab, fingers curled under as if holding a plate rim. Each limb piece has a rounded end at the joint. Fully transparent background, no text, no labels.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light`
+
+#### Guest 4: C, face sheet
+- File: `public/art/guests/g04/_face-sheet.png (working file)`
+- Generate: 1024x1024 | Final: cut into eyes/brows/mouths, PNG-a
+- Used: Face overlays
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Facial feature sheet for a cheeky Pakistani teenage boy of about 14 with messy black hair, light-brown skin, wearing a plain royal-blue shalwar kameez that is a little too big, white sneakers, a mobile phone poking out of his chest pocket. Same face as the reference, front view. Isolated features in a grid, each on a small patch of the same skin tone, all at the same scale: pairs of eyes open, half-closed, closed; pairs of eyebrows neutral, raised, angry; mouths neutral closed, smile, open talking, shocked 'O'. Fully transparent background, no text, no labels.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light`
+
+#### Guest 4: D, back view
+- File: `public/art/guests/g04/_back.png (working file)`
+- Generate: 1024x1536 | Final: cut into head-back, torso-back, legs-back, PNG-a
+- Used: Guests on the bottom row (seen from behind)
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. a cheeky Pakistani teenage boy of about 14 with messy black hair, light-brown skin, wearing a plain royal-blue shalwar kameez that is a little too big, white sneakers, a mobile phone poking out of his chest pocket, seen from behind, sitting cross-legged on the floor, back view from about 20° above, arms relaxed at the sides with elbows slightly out, knees just visible at both sides. Same character and clothes as the reference. Centred, fills 90% of a tall frame. Fully transparent background, no floor, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light`
+
+### 3.8 Guest 5 (`g05`)
+
+Who: a bright Pakistani teenage girl of about 15 with a long dark braid over one shoulder, wheat-brown skin, wearing a pink kameez with white churidar trousers and a light white dupatta around her neck.
+
+#### Guest 5: A, reference
+- File: `public/art/guests/g05/_reference.png (working file)`
+- Generate: 1024x1536 | Final: working file, PNG-a
+- Used: Source for the front-view parts
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. a bright Pakistani teenage girl of about 15 with a long dark braid over one shoulder, wheat-brown skin, wearing a pink kameez with white churidar trousers and a light white dupatta around her neck, sitting cross-legged on the floor, full figure, front view from about 20° above eye level, arms relaxed with hands resting on the knees, friendly neutral face with eyes open and mouth closed. Centred, the figure fills 90% of a tall frame. Fully transparent background, no floor, no cushion, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light`
+
+#### Guest 5: B, parts sheet
+- File: `public/art/guests/g05/_parts-sheet.png (working file)`
+- Generate: 1024x1536 | Final: cut into parts (3.2), PNG-a
+- Used: Hand poses and clean limbs
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Character parts sheet for a bright Pakistani teenage girl of about 15 with a long dark braid over one shoulder, wheat-brown skin, wearing a pink kameez with white churidar trousers and a light white dupatta around her neck. Same character as the reference. Separate pieces laid out in a clean grid with space between them, all at the same scale: the head with neutral face; the torso from neck to hips with the arms removed; the cross-legged seated legs alone; the two upper arms alone; forearms with hands in these poses: resting on a knee, palm up and open offering something, fingers curled and reaching to grab, fingers curled under as if holding a plate rim. Each limb piece has a rounded end at the joint. Fully transparent background, no text, no labels.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light`
+
+#### Guest 5: C, face sheet
+- File: `public/art/guests/g05/_face-sheet.png (working file)`
+- Generate: 1024x1024 | Final: cut into eyes/brows/mouths, PNG-a
+- Used: Face overlays
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Facial feature sheet for a bright Pakistani teenage girl of about 15 with a long dark braid over one shoulder, wheat-brown skin, wearing a pink kameez with white churidar trousers and a light white dupatta around her neck. Same face as the reference, front view. Isolated features in a grid, each on a small patch of the same skin tone, all at the same scale: pairs of eyes open, half-closed, closed; pairs of eyebrows neutral, raised, angry; mouths neutral closed, smile, open talking, shocked 'O'. Fully transparent background, no text, no labels.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light`
+
+#### Guest 5: D, back view
+- File: `public/art/guests/g05/_back.png (working file)`
+- Generate: 1024x1536 | Final: cut into head-back, torso-back, legs-back, PNG-a
+- Used: Guests on the bottom row (seen from behind)
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. a bright Pakistani teenage girl of about 15 with a long dark braid over one shoulder, wheat-brown skin, wearing a pink kameez with white churidar trousers and a light white dupatta around her neck, seen from behind, sitting cross-legged on the floor, back view from about 20° above, arms relaxed at the sides with elbows slightly out, knees just visible at both sides. Same character and clothes as the reference. Centred, fills 90% of a tall frame. Fully transparent background, no floor, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light`
+
+### 3.9 Guest 6 (`g06`)
+
+Who: a friendly Pakistani man in his mid-40s with a thick black moustache and short side-parted hair, medium-brown skin, wearing a sky-blue shalwar kameez, a navy waistcoat and a steel wristwatch.
+
+#### Guest 6: A, reference
+- File: `public/art/guests/g06/_reference.png (working file)`
+- Generate: 1024x1536 | Final: working file, PNG-a
+- Used: Source for the front-view parts
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. a friendly Pakistani man in his mid-40s with a thick black moustache and short side-parted hair, medium-brown skin, wearing a sky-blue shalwar kameez, a navy waistcoat and a steel wristwatch, sitting cross-legged on the floor, full figure, front view from about 20° above eye level, arms relaxed with hands resting on the knees, friendly neutral face with eyes open and mouth closed. Centred, the figure fills 90% of a tall frame. Fully transparent background, no floor, no cushion, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light`
+
+#### Guest 6: B, parts sheet
+- File: `public/art/guests/g06/_parts-sheet.png (working file)`
+- Generate: 1024x1536 | Final: cut into parts (3.2), PNG-a
+- Used: Hand poses and clean limbs
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Character parts sheet for a friendly Pakistani man in his mid-40s with a thick black moustache and short side-parted hair, medium-brown skin, wearing a sky-blue shalwar kameez, a navy waistcoat and a steel wristwatch. Same character as the reference. Separate pieces laid out in a clean grid with space between them, all at the same scale: the head with neutral face; the torso from neck to hips with the arms removed; the cross-legged seated legs alone; the two upper arms alone; forearms with hands in these poses: resting on a knee, palm up and open offering something, fingers curled and reaching to grab, fingers curled under as if holding a plate rim. Each limb piece has a rounded end at the joint. Fully transparent background, no text, no labels.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light`
+
+#### Guest 6: C, face sheet
+- File: `public/art/guests/g06/_face-sheet.png (working file)`
+- Generate: 1024x1024 | Final: cut into eyes/brows/mouths, PNG-a
+- Used: Face overlays
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Facial feature sheet for a friendly Pakistani man in his mid-40s with a thick black moustache and short side-parted hair, medium-brown skin, wearing a sky-blue shalwar kameez, a navy waistcoat and a steel wristwatch. Same face as the reference, front view. Isolated features in a grid, each on a small patch of the same skin tone, all at the same scale: pairs of eyes open, half-closed, closed; pairs of eyebrows neutral, raised, angry; mouths neutral closed, smile, open talking, shocked 'O'. Fully transparent background, no text, no labels.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light`
+
+#### Guest 6: D, back view
+- File: `public/art/guests/g06/_back.png (working file)`
+- Generate: 1024x1536 | Final: cut into head-back, torso-back, legs-back, PNG-a
+- Used: Guests on the bottom row (seen from behind)
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. a friendly Pakistani man in his mid-40s with a thick black moustache and short side-parted hair, medium-brown skin, wearing a sky-blue shalwar kameez, a navy waistcoat and a steel wristwatch, seen from behind, sitting cross-legged on the floor, back view from about 20° above, arms relaxed at the sides with elbows slightly out, knees just visible at both sides. Same character and clothes as the reference. Centred, fills 90% of a tall frame. Fully transparent background, no floor, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light`
+
+### 3.10 Guest 7 (`g07`)
+
+Who: a confident Pakistani woman in her mid-40s with dark hair in a low bun, medium-brown skin, wearing a bottle-green embroidered kameez, a black dupatta over her shoulders and thin gold bangles.
+
+#### Guest 7: A, reference
+- File: `public/art/guests/g07/_reference.png (working file)`
+- Generate: 1024x1536 | Final: working file, PNG-a
+- Used: Source for the front-view parts
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. a confident Pakistani woman in her mid-40s with dark hair in a low bun, medium-brown skin, wearing a bottle-green embroidered kameez, a black dupatta over her shoulders and thin gold bangles, sitting cross-legged on the floor, full figure, front view from about 20° above eye level, arms relaxed with hands resting on the knees, friendly neutral face with eyes open and mouth closed. Centred, the figure fills 90% of a tall frame. Fully transparent background, no floor, no cushion, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light`
+
+#### Guest 7: B, parts sheet
+- File: `public/art/guests/g07/_parts-sheet.png (working file)`
+- Generate: 1024x1536 | Final: cut into parts (3.2), PNG-a
+- Used: Hand poses and clean limbs
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Character parts sheet for a confident Pakistani woman in her mid-40s with dark hair in a low bun, medium-brown skin, wearing a bottle-green embroidered kameez, a black dupatta over her shoulders and thin gold bangles. Same character as the reference. Separate pieces laid out in a clean grid with space between them, all at the same scale: the head with neutral face; the torso from neck to hips with the arms removed; the cross-legged seated legs alone; the two upper arms alone; forearms with hands in these poses: resting on a knee, palm up and open offering something, fingers curled and reaching to grab, fingers curled under as if holding a plate rim. Each limb piece has a rounded end at the joint. Fully transparent background, no text, no labels.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light`
+
+#### Guest 7: C, face sheet
+- File: `public/art/guests/g07/_face-sheet.png (working file)`
+- Generate: 1024x1024 | Final: cut into eyes/brows/mouths, PNG-a
+- Used: Face overlays
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Facial feature sheet for a confident Pakistani woman in her mid-40s with dark hair in a low bun, medium-brown skin, wearing a bottle-green embroidered kameez, a black dupatta over her shoulders and thin gold bangles. Same face as the reference, front view. Isolated features in a grid, each on a small patch of the same skin tone, all at the same scale: pairs of eyes open, half-closed, closed; pairs of eyebrows neutral, raised, angry; mouths neutral closed, smile, open talking, shocked 'O'. Fully transparent background, no text, no labels.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light`
+
+#### Guest 7: D, back view
+- File: `public/art/guests/g07/_back.png (working file)`
+- Generate: 1024x1536 | Final: cut into head-back, torso-back, legs-back, PNG-a
+- Used: Guests on the bottom row (seen from behind)
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. a confident Pakistani woman in her mid-40s with dark hair in a low bun, medium-brown skin, wearing a bottle-green embroidered kameez, a black dupatta over her shoulders and thin gold bangles, seen from behind, sitting cross-legged on the floor, back view from about 20° above, arms relaxed at the sides with elbows slightly out, knees just visible at both sides. Same character and clothes as the reference. Centred, fills 90% of a tall frame. Fully transparent background, no floor, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light`
+
+### 3.11 Guest 8 (`g08`)
+
+Who: a relaxed Pashtun man in his early 20s with a short fade haircut and light stubble, light-brown skin, wearing a navy puffer jacket over a beige shalwar kameez and brown Peshawari chappals.
+
+#### Guest 8: A, reference
+- File: `public/art/guests/g08/_reference.png (working file)`
+- Generate: 1024x1536 | Final: working file, PNG-a
+- Used: Source for the front-view parts
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. a relaxed Pashtun man in his early 20s with a short fade haircut and light stubble, light-brown skin, wearing a navy puffer jacket over a beige shalwar kameez and brown Peshawari chappals, sitting cross-legged on the floor, full figure, front view from about 20° above eye level, arms relaxed with hands resting on the knees, friendly neutral face with eyes open and mouth closed. Centred, the figure fills 90% of a tall frame. Fully transparent background, no floor, no cushion, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light`
+
+#### Guest 8: B, parts sheet
+- File: `public/art/guests/g08/_parts-sheet.png (working file)`
+- Generate: 1024x1536 | Final: cut into parts (3.2), PNG-a
+- Used: Hand poses and clean limbs
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Character parts sheet for a relaxed Pashtun man in his early 20s with a short fade haircut and light stubble, light-brown skin, wearing a navy puffer jacket over a beige shalwar kameez and brown Peshawari chappals. Same character as the reference. Separate pieces laid out in a clean grid with space between them, all at the same scale: the head with neutral face; the torso from neck to hips with the arms removed; the cross-legged seated legs alone; the two upper arms alone; forearms with hands in these poses: resting on a knee, palm up and open offering something, fingers curled and reaching to grab, fingers curled under as if holding a plate rim. Each limb piece has a rounded end at the joint. Fully transparent background, no text, no labels.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light`
+
+#### Guest 8: C, face sheet
+- File: `public/art/guests/g08/_face-sheet.png (working file)`
+- Generate: 1024x1024 | Final: cut into eyes/brows/mouths, PNG-a
+- Used: Face overlays
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Facial feature sheet for a relaxed Pashtun man in his early 20s with a short fade haircut and light stubble, light-brown skin, wearing a navy puffer jacket over a beige shalwar kameez and brown Peshawari chappals. Same face as the reference, front view. Isolated features in a grid, each on a small patch of the same skin tone, all at the same scale: pairs of eyes open, half-closed, closed; pairs of eyebrows neutral, raised, angry; mouths neutral closed, smile, open talking, shocked 'O'. Fully transparent background, no text, no labels.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light`
+
+#### Guest 8: D, back view
+- File: `public/art/guests/g08/_back.png (working file)`
+- Generate: 1024x1536 | Final: cut into head-back, torso-back, legs-back, PNG-a
+- Used: Guests on the bottom row (seen from behind)
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. a relaxed Pashtun man in his early 20s with a short fade haircut and light stubble, light-brown skin, wearing a navy puffer jacket over a beige shalwar kameez and brown Peshawari chappals, seen from behind, sitting cross-legged on the floor, back view from about 20° above, arms relaxed at the sides with elbows slightly out, knees just visible at both sides. Same character and clothes as the reference. Centred, fills 90% of a tall frame. Fully transparent background, no floor, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light`
+
+### 3.12 Guest 9 (`g09`)
+
+Who: a thoughtful Pakistani university student woman in her early 20s with shoulder-length dark hair and round black glasses, wheat-brown skin, wearing a white kameez with a denim-blue dupatta, a canvas tote bag beside her.
+
+#### Guest 9: A, reference
+- File: `public/art/guests/g09/_reference.png (working file)`
+- Generate: 1024x1536 | Final: working file, PNG-a
+- Used: Source for the front-view parts
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. a thoughtful Pakistani university student woman in her early 20s with shoulder-length dark hair and round black glasses, wheat-brown skin, wearing a white kameez with a denim-blue dupatta, a canvas tote bag beside her, sitting cross-legged on the floor, full figure, front view from about 20° above eye level, arms relaxed with hands resting on the knees, friendly neutral face with eyes open and mouth closed. Centred, the figure fills 90% of a tall frame. Fully transparent background, no floor, no cushion, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light`
+
+#### Guest 9: B, parts sheet
+- File: `public/art/guests/g09/_parts-sheet.png (working file)`
+- Generate: 1024x1536 | Final: cut into parts (3.2), PNG-a
+- Used: Hand poses and clean limbs
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Character parts sheet for a thoughtful Pakistani university student woman in her early 20s with shoulder-length dark hair and round black glasses, wheat-brown skin, wearing a white kameez with a denim-blue dupatta, a canvas tote bag beside her. Same character as the reference. Separate pieces laid out in a clean grid with space between them, all at the same scale: the head with neutral face; the torso from neck to hips with the arms removed; the cross-legged seated legs alone; the two upper arms alone; forearms with hands in these poses: resting on a knee, palm up and open offering something, fingers curled and reaching to grab, fingers curled under as if holding a plate rim. Each limb piece has a rounded end at the joint. Fully transparent background, no text, no labels.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light`
+
+#### Guest 9: C, face sheet
+- File: `public/art/guests/g09/_face-sheet.png (working file)`
+- Generate: 1024x1024 | Final: cut into eyes/brows/mouths, PNG-a
+- Used: Face overlays
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Facial feature sheet for a thoughtful Pakistani university student woman in her early 20s with shoulder-length dark hair and round black glasses, wheat-brown skin, wearing a white kameez with a denim-blue dupatta, a canvas tote bag beside her. Same face as the reference, front view. Isolated features in a grid, each on a small patch of the same skin tone, all at the same scale: pairs of eyes open, half-closed, closed; pairs of eyebrows neutral, raised, angry; mouths neutral closed, smile, open talking, shocked 'O'. Fully transparent background, no text, no labels.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light`
+
+#### Guest 9: D, back view
+- File: `public/art/guests/g09/_back.png (working file)`
+- Generate: 1024x1536 | Final: cut into head-back, torso-back, legs-back, PNG-a
+- Used: Guests on the bottom row (seen from behind)
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. a thoughtful Pakistani university student woman in her early 20s with shoulder-length dark hair and round black glasses, wheat-brown skin, wearing a white kameez with a denim-blue dupatta, a canvas tote bag beside her, seen from behind, sitting cross-legged on the floor, back view from about 20° above, arms relaxed at the sides with elbows slightly out, knees just visible at both sides. Same character and clothes as the reference. Centred, fills 90% of a tall frame. Fully transparent background, no floor, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light`
+
+### 3.13 Guest 10 (`g10`)
+
+Who: a delighted foreign traveller from Europe in his early 30s with curly ginger hair and a short ginger beard, fair skin, wearing a borrowed olive shalwar kameez with sleeves a bit too long and a brown wool pakol cap a size too big, a small backpack beside him.
+
+#### Guest 10: A, reference
+- File: `public/art/guests/g10/_reference.png (working file)`
+- Generate: 1024x1536 | Final: working file, PNG-a
+- Used: Source for the front-view parts
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. a delighted foreign traveller from Europe in his early 30s with curly ginger hair and a short ginger beard, fair skin, wearing a borrowed olive shalwar kameez with sleeves a bit too long and a brown wool pakol cap a size too big, a small backpack beside him, sitting cross-legged on the floor, full figure, front view from about 20° above eye level, arms relaxed with hands resting on the knees, friendly neutral face with eyes open and mouth closed. Centred, the figure fills 90% of a tall frame. Fully transparent background, no floor, no cushion, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light`
+
+#### Guest 10: B, parts sheet
+- File: `public/art/guests/g10/_parts-sheet.png (working file)`
+- Generate: 1024x1536 | Final: cut into parts (3.2), PNG-a
+- Used: Hand poses and clean limbs
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Character parts sheet for a delighted foreign traveller from Europe in his early 30s with curly ginger hair and a short ginger beard, fair skin, wearing a borrowed olive shalwar kameez with sleeves a bit too long and a brown wool pakol cap a size too big, a small backpack beside him. Same character as the reference. Separate pieces laid out in a clean grid with space between them, all at the same scale: the head with neutral face; the torso from neck to hips with the arms removed; the cross-legged seated legs alone; the two upper arms alone; forearms with hands in these poses: resting on a knee, palm up and open offering something, fingers curled and reaching to grab, fingers curled under as if holding a plate rim. Each limb piece has a rounded end at the joint. Fully transparent background, no text, no labels.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light`
+
+#### Guest 10: C, face sheet
+- File: `public/art/guests/g10/_face-sheet.png (working file)`
+- Generate: 1024x1024 | Final: cut into eyes/brows/mouths, PNG-a
+- Used: Face overlays
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Facial feature sheet for a delighted foreign traveller from Europe in his early 30s with curly ginger hair and a short ginger beard, fair skin, wearing a borrowed olive shalwar kameez with sleeves a bit too long and a brown wool pakol cap a size too big, a small backpack beside him. Same face as the reference, front view. Isolated features in a grid, each on a small patch of the same skin tone, all at the same scale: pairs of eyes open, half-closed, closed; pairs of eyebrows neutral, raised, angry; mouths neutral closed, smile, open talking, shocked 'O'. Fully transparent background, no text, no labels.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light`
+
+#### Guest 10: D, back view
+- File: `public/art/guests/g10/_back.png (working file)`
+- Generate: 1024x1536 | Final: cut into head-back, torso-back, legs-back, PNG-a
+- Used: Guests on the bottom row (seen from behind)
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. a delighted foreign traveller from Europe in his early 30s with curly ginger hair and a short ginger beard, fair skin, wearing a borrowed olive shalwar kameez with sleeves a bit too long and a brown wool pakol cap a size too big, a small backpack beside him, seen from behind, sitting cross-legged on the floor, back view from about 20° above, arms relaxed at the sides with elbows slightly out, knees just visible at both sides. Same character and clothes as the reference. Centred, fills 90% of a tall frame. Fully transparent background, no floor, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light`
+
+### 3.14 Guest 11 (`g11`)
+
+Who: a stylish Pakistani man in his early 30s with swept-back black hair and sunglasses pushed up on his head, medium-brown skin, wearing a black shalwar kameez, a grey chador shawl over one shoulder and black Peshawari chappals.
+
+#### Guest 11: A, reference
+- File: `public/art/guests/g11/_reference.png (working file)`
+- Generate: 1024x1536 | Final: working file, PNG-a
+- Used: Source for the front-view parts
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. a stylish Pakistani man in his early 30s with swept-back black hair and sunglasses pushed up on his head, medium-brown skin, wearing a black shalwar kameez, a grey chador shawl over one shoulder and black Peshawari chappals, sitting cross-legged on the floor, full figure, front view from about 20° above eye level, arms relaxed with hands resting on the knees, friendly neutral face with eyes open and mouth closed. Centred, the figure fills 90% of a tall frame. Fully transparent background, no floor, no cushion, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light`
+
+#### Guest 11: B, parts sheet
+- File: `public/art/guests/g11/_parts-sheet.png (working file)`
+- Generate: 1024x1536 | Final: cut into parts (3.2), PNG-a
+- Used: Hand poses and clean limbs
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Character parts sheet for a stylish Pakistani man in his early 30s with swept-back black hair and sunglasses pushed up on his head, medium-brown skin, wearing a black shalwar kameez, a grey chador shawl over one shoulder and black Peshawari chappals. Same character as the reference. Separate pieces laid out in a clean grid with space between them, all at the same scale: the head with neutral face; the torso from neck to hips with the arms removed; the cross-legged seated legs alone; the two upper arms alone; forearms with hands in these poses: resting on a knee, palm up and open offering something, fingers curled and reaching to grab, fingers curled under as if holding a plate rim. Each limb piece has a rounded end at the joint. Fully transparent background, no text, no labels.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light`
+
+#### Guest 11: C, face sheet
+- File: `public/art/guests/g11/_face-sheet.png (working file)`
+- Generate: 1024x1024 | Final: cut into eyes/brows/mouths, PNG-a
+- Used: Face overlays
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. Facial feature sheet for a stylish Pakistani man in his early 30s with swept-back black hair and sunglasses pushed up on his head, medium-brown skin, wearing a black shalwar kameez, a grey chador shawl over one shoulder and black Peshawari chappals. Same face as the reference, front view. Isolated features in a grid, each on a small patch of the same skin tone, all at the same scale: pairs of eyes open, half-closed, closed; pairs of eyebrows neutral, raised, angry; mouths neutral closed, smile, open talking, shocked 'O'. Fully transparent background, no text, no labels.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light`
+
+#### Guest 11: D, back view
+- File: `public/art/guests/g11/_back.png (working file)`
+- Generate: 1024x1536 | Final: cut into head-back, torso-back, legs-back, PNG-a
+- Used: Guests on the bottom row (seen from behind)
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. a stylish Pakistani man in his early 30s with swept-back black hair and sunglasses pushed up on his head, medium-brown skin, wearing a black shalwar kameez, a grey chador shawl over one shoulder and black Peshawari chappals, seen from behind, sitting cross-legged on the floor, back view from about 20° above, arms relaxed at the sides with elbows slightly out, knees just visible at both sides. Same character and clothes as the reference. Centred, fills 90% of a tall frame. Fully transparent background, no floor, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light`
+
+---
+
+## 4. Table pieces
+
+All top-down, same light. Cloth and border are opaque and seamless; everything else is a cut-out with no baked shadow (code adds the shared drop-shadow).
+
+#### Cloth tile (seamless)
+- File: `public/art/table/cloth-tile.webp`
+- Generate: 1024x1024 | Final: 512x512, WebP opaque, q78, seamless on all four sides
+- Used: Background of the whole table, `background-repeat: repeat`
+
+```text
+Realistic high-detail photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm palette, no cast shadow outside the object. Seamless repeating texture of a traditional Pakistani dastarkhwan: hand block-printed cotton cloth in deep red (#8E1B1F), with an evenly spaced print of small cream (#F3E3C3) five-petal flowers with mustard (#D9A441) centres and tiny leaf-green (#3E6B48) leaves, slightly irregular hand-printed edges, faint natural cotton weave, very subtle soft creases, evenly lit with no hotspots or vignette. The pattern must tile perfectly on all four sides. Flat fabric filling the whole frame, no objects, no text.
+```
+
+Negative: `text, objects, plates, food, seams, vignette, uneven lighting, perspective, folds, large wrinkles`
+
+Tip: if edges do not tile, use Photopea Filter > Other > Offset (50%), fix the cross seam with the healing brush, or ask the model to "make this texture tileable" with the image attached.
+
+#### Border strip (seamless left-right)
+- File: `public/art/table/border-strip.webp`
+- Generate: 1536x256 (or 1536x1024 then crop a 6:1 strip) | Final: 1024x128, WebP opaque, q80, seamless left-right
+- Used: Along the top long edge; the same image flipped vertically (`scaleY(-1)`) along the bottom edge
+
+```text
+Realistic high-detail photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm palette, no cast shadow outside the object. Seamless horizontal border band of a block-printed Pakistani dastarkhwan, for the long edge of the cloth: a dark red (#6A1216) band with a repeating row of mustard and cream paisley and small flower motifs, framed by thin near-black (#1E1414) and indigo (#2B3A67) lines along the top and bottom edges, hand-printed slightly irregular, faint cotton weave. The band runs left to right and must tile seamlessly at the left and right ends. Fills the whole frame, no text.
+```
+
+Negative: `text, objects, food, perspective, gaps at ends, vignette`
+
+#### Dish plate (empty)
+- File: `public/art/table/plate.webp`
+- Generate: 1024x1024 | Final: 256x256, WebP-a
+- Used: Empty plate while a dish picture loads; base for custom dishes (emoji drawn on top in code)
+
+```text
+Realistic high-detail photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm palette, no cast shadow outside the object. A single empty round cream-white (#F7F0E3) ceramic dinner plate with a thin deep red (#8E1B1F) rim line, seen exactly from above, clean glaze with a soft highlight at the upper left, centred and filling 90% of a square frame. Fully transparent background, nothing else in the frame, no text.
+```
+
+Negative: `text, letters, watermark, logo, hands, cutlery, tablecloth, perspective tilt, angled view, cast shadow, busy background, food`
+
+#### Kabab plate (shared plate)
+- File: `public/art/table/kabab-plate.webp`
+- Generate: 1024x1024 | Final: 256x256, WebP-a
+- Used: The plate between two facing guests that holds the last chapli kabab
+
+```text
+Realistic high-detail photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm palette, no cast shadow outside the object. A single empty round steel thaal-style serving plate with a low rolled rim, brushed stainless steel (#B8BEC4 with #7D848B shading), small light scratches from years of use, soft highlight at the upper left, seen exactly from above, centred and filling 90% of a square frame. Fully transparent background, nothing else in the frame, no text.
+```
+
+Negative: `text, letters, watermark, logo, hands, cutlery, tablecloth, perspective tilt, angled view, cast shadow, busy background, food, reflections of people`
+
+#### Upside-down steel bowl (katori dome)
+- File: `public/art/table/steel-bowl.webp`
+- Generate: 1024x1024 | Final: 256x256, WebP-a
+- Used: Covers the kabab; lifted on reveal
+
+```text
+Realistic high-detail photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm palette, no cast shadow outside the object. A stainless steel bowl turned upside down (like a katori or small serving bowl placed dome-up as a cover), seen exactly from above so it reads as a round polished dome with a small flat foot ring at the centre top, a soft bright highlight at the upper left curving across the dome, gentle reflections of warm red tones from the cloth around its lower edge, centred and filling 80% of a square frame. Fully transparent background, nothing else in the frame, no text.
+```
+
+Negative: `text, letters, watermark, logo, hands, cutlery, tablecloth, perspective tilt, angled view, cast shadow, busy background, food, reflections of people, side view`
+
+#### Chai cup
+- File: `public/art/table/chai-cup.webp`
+- Generate: 1024x1024 | Final: 128x128, WebP-a
+- Used: Decoration next to some plates
+
+```text
+Realistic high-detail photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm palette, no cast shadow outside the object. A small white ceramic cup of milky Pakistani doodh patti chai on a matching white saucer, the tea a creamy caramel colour with a thin skin of malai at the edge, seen exactly from above, centred and filling 90% of a square frame. Fully transparent background, nothing else in the frame, no text.
+```
+
+Negative: `text, letters, watermark, logo, hands, cutlery, tablecloth, perspective tilt, angled view, cast shadow, busy background`
+
+#### Qehwa cup
+- File: `public/art/table/qehwa-cup.webp`
+- Generate: 1024x1024 | Final: 128x128, WebP-a
+- Used: Decoration next to some plates
+
+```text
+Realistic high-detail photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm palette, no cast shadow outside the object. A small handle-less glass cup of Peshawari green qehwa, clear pale golden-green tea with one green cardamom pod floating, on a tiny brass-edged saucer, seen exactly from above, centred and filling 90% of a square frame. Fully transparent background, nothing else in the frame, no text.
+```
+
+Negative: `text, letters, watermark, logo, hands, cutlery, tablecloth, perspective tilt, angled view, cast shadow, busy background`
+
+#### Chapli kabab (whole, the last one)
+- File: `public/art/table/kabab-whole.webp`
+- Generate: 1024x1024 | Final: 192x192, WebP-a
+- Used: On the kabab plate under the bowl
+
+```text
+Realistic high-detail photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm palette, no cast shadow outside the object. One single Peshawari chapli kabab on its own: a large, thin, round, flat minced-meat patty about the size of a hand, deep brown and crisp with lacy, uneven, slightly frilly fried edges, a round slice of tomato pressed into the centre, flecks of green chilli, coriander and crushed pomegranate seeds visible, glossy with a little fat, seen exactly from above, centred and filling 85% of a square frame, no plate. Fully transparent background, nothing else in the frame, no text.
+```
+
+Negative: `text, letters, watermark, logo, hands, cutlery, tablecloth, perspective tilt, angled view, cast shadow, busy background, plate, multiple kababs`
+
+#### Chapli kabab, half A
+- File: `public/art/table/kabab-half-a.webp`
+- Generate: 1024x1024 | Final: 192x192, WebP-a
+- Used: Split result (the half that slides toward the top guest)
+
+```text
+Realistic high-detail photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm palette, no cast shadow outside the object. The left half of a single Peshawari chapli kabab torn in two by hand: a half-moon of deep brown crisp minced-meat patty with lacy fried edges, half a tomato slice pressed in, flecks of green chilli and coriander, the torn straight edge rough and juicy showing the inside of the meat, seen exactly from above, placed in the left half of a square frame, no plate. Fully transparent background, nothing else in the frame, no text.
+```
+
+Negative: `text, letters, watermark, logo, hands, cutlery, tablecloth, perspective tilt, angled view, cast shadow, busy background, plate`
+
+#### Chapli kabab, half B
+- File: `public/art/table/kabab-half-b.webp`
+- Generate: 1024x1024 | Final: 192x192, WebP-a
+- Used: Split result (the half that slides toward the bottom guest)
+
+```text
+Realistic high-detail photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm palette, no cast shadow outside the object. The right half of a single Peshawari chapli kabab torn in two by hand: a half-moon of deep brown crisp minced-meat patty with lacy fried edges, half a tomato slice pressed in, flecks of green chilli and coriander, the torn straight edge rough and juicy showing the inside of the meat, seen exactly from above, placed in the right half of a square frame, no plate. Fully transparent background, nothing else in the frame, no text.
+```
+
+Negative: `text, letters, watermark, logo, hands, cutlery, tablecloth, perspective tilt, angled view, cast shadow, busy background, plate`
+
+Tip: easier and always matching: cut `kabab-whole` in two in Photopea along a jagged line instead of generating the halves.
+
+#### Fallen chapli kabab
+- File: `public/art/table/kabab-fallen.webp`
+- Generate: 1024x1024 | Final: 192x192, WebP-a
+- Used: Lands on the cloth after the double grab, then slides off the edge
+
+```text
+Realistic high-detail photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm palette, no cast shadow outside the object. One Peshawari chapli kabab that has just fallen: the round brown patty landed upside down, slightly broken at one edge with a crack across it, a few crumbs and a dislodged tomato slice beside it, a little sad and comic, seen exactly from above, centred and filling 85% of a square frame, no plate. Fully transparent background, nothing else in the frame, no text.
+```
+
+Negative: `text, letters, watermark, logo, hands, cutlery, tablecloth, perspective tilt, angled view, cast shadow, busy background, plate`
+
+#### Grease stain 1
+- File: `public/art/table/stain-1.webp`
+- Generate: 1024x1024 | Final: 256x256, WebP-a, partly transparent (draw with `mix-blend-mode: multiply`)
+- Used: Permanent mark on the cloth after a double grab; one variant picked at random and rotated randomly
+
+```text
+Realistic high-detail photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm palette, no cast shadow outside the object. An oil and grease stain soaked into cotton fabric, isolated: a roughly round blot with two small splash drops to one side, translucent dark golden-brown (#5A3A12) with a darker ring at the edge where the oil spread and a lighter centre, the fabric weave faintly visible through it, the stain itself only (no cloth colour around it), seen exactly from above, centred. Fully transparent background outside the stain and the stain itself semi-transparent, no text.
+```
+
+Negative: `text, letters, watermark, logo, hands, cutlery, tablecloth, perspective tilt, angled view, cast shadow, busy background, cloth pattern, red background, food`
+
+#### Grease stain 2
+- File: `public/art/table/stain-2.webp`
+- Generate: 1024x1024 | Final: 256x256, WebP-a, partly transparent (draw with `mix-blend-mode: multiply`)
+- Used: Permanent mark on the cloth after a double grab; one variant picked at random and rotated randomly
+
+```text
+Realistic high-detail photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm palette, no cast shadow outside the object. An oil and grease stain soaked into cotton fabric, isolated: an elongated smear as if something slid, ending in a small round blot, translucent dark golden-brown (#5A3A12) with a darker ring at the edge where the oil spread and a lighter centre, the fabric weave faintly visible through it, the stain itself only (no cloth colour around it), seen exactly from above, centred. Fully transparent background outside the stain and the stain itself semi-transparent, no text.
+```
+
+Negative: `text, letters, watermark, logo, hands, cutlery, tablecloth, perspective tilt, angled view, cast shadow, busy background, cloth pattern, red background, food`
+
+#### Grease stain 3
+- File: `public/art/table/stain-3.webp`
+- Generate: 1024x1024 | Final: 256x256, WebP-a, partly transparent (draw with `mix-blend-mode: multiply`)
+- Used: Permanent mark on the cloth after a double grab; one variant picked at random and rotated randomly
+
+```text
+Realistic high-detail photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm palette, no cast shadow outside the object. An oil and grease stain soaked into cotton fabric, isolated: a cluster of one larger and three smaller overlapping round blots, translucent dark golden-brown (#5A3A12) with a darker ring at the edge where the oil spread and a lighter centre, the fabric weave faintly visible through it, the stain itself only (no cloth colour around it), seen exactly from above, centred. Fully transparent background outside the stain and the stain itself semi-transparent, no text.
+```
+
+Negative: `text, letters, watermark, logo, hands, cutlery, tablecloth, perspective tilt, angled view, cast shadow, busy background, cloth pattern, red background, food`
+
+#### Crumbs (cluster)
+- File: `public/art/table/crumbs.webp`
+- Generate: 1024x1024 | Final: 128x128, WebP-a
+- Used: Scattered next to plates after kabab rounds
+
+```text
+Realistic high-detail photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm palette, no cast shadow outside the object. A small loose scatter of chapli kabab crumbs and a few tiny bread crumbs: brown crisp meat bits, a speck of green chilli, two or three pale naan crumbs, spread over an area about the size of a coin, seen exactly from above, centred. Fully transparent background, nothing else in the frame, no text.
+```
+
+Negative: `text, letters, watermark, logo, hands, cutlery, tablecloth, perspective tilt, angled view, cast shadow, busy background, plate`
+
+#### Crumbs (six single crumbs, in a row)
+- File: `public/art/table/crumbs-sheet.webp`
+- Generate: 1536x256 | Final: 384x64 (six 64x64 cells), WebP-a
+- Used: Particles for the split and the crash (code picks a cell with `background-position`)
+
+```text
+Realistic high-detail photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm palette, no cast shadow outside the object. Six single crumbs of a chapli kabab, each different in shape, evenly spaced in one horizontal row with equal empty space between them, each about the same small size: four brown crisp meat crumbs, one fleck with green chilli, one tiny piece of tomato. Seen exactly from above. Fully transparent background, nothing else in the frame, no text.
+```
+
+Negative: `text, letters, watermark, logo, hands, cutlery, tablecloth, perspective tilt, angled view, cast shadow, busy background, plate`
+
+---
+
+## 5. Gol Roti
+
+Flow: dough ball → the player draws on `dough-flat` → the code clips `roti-cooked` to the drawn path → puff (`roti-puffed`) or fail (`roti-cloud` / `roti-burnt`). For better realism the code can also clip `roti-puffed` and `roti-burnt` to the drawn path. Ammi's reactions use `art/elders/ammi-roti-puffed.webp`, `ammi-roti-cloud.webp`, `ammi-roti-burnt.webp` (section 2) and the Ammi rig.
+
+#### Tawa
+- File: `public/art/roti/tawa.webp`
+- Generate: 1024x1024 | Final: 768x768, WebP-a
+- Used: The Gol Roti board, under the dough
+
+```text
+Realistic high-detail photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm palette, no cast shadow outside the object. A round black cast-iron Pakistani tawa (flat, very slightly concave griddle, no long handle), well seasoned, matte charcoal-black (#2A2522) with a soft worn sheen in the middle and a faint ring of old flour dust near the rim, seen exactly from above, centred and filling 95% of a square frame. Fully transparent background, nothing else in the frame, no text.
+```
+
+Negative: `text, letters, watermark, logo, hands, cutlery, tablecloth, perspective tilt, angled view, cast shadow, busy background, handle, food, stove, flames`
+
+#### Raw dough ball
+- File: `public/art/roti/dough-ball.webp`
+- Generate: 1024x1024 | Final: 256x256, WebP-a
+- Used: Before the player starts drawing
+
+```text
+Realistic high-detail photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm palette, no cast shadow outside the object. One smooth ball of raw whole-wheat roti dough (atta), soft pale beige (#EAD9B8), lightly dusted with dry flour, slight finger dents, seen exactly from above, centred and filling 70% of a square frame. Fully transparent background, nothing else in the frame, no text.
+```
+
+Negative: `text, letters, watermark, logo, hands, cutlery, tablecloth, perspective tilt, angled view, cast shadow, busy background`
+
+#### Flattened raw dough
+- File: `public/art/roti/dough-flat.webp`
+- Generate: 1024x1024 | Final: 640x640, WebP-a
+- Used: The surface the player draws a circle on
+
+```text
+Realistic high-detail photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm palette, no cast shadow outside the object. A large sheet of raw whole-wheat dough rolled out flat, pale beige (#EAD9B8), its outline deliberately uneven and wobbly (not round), dusted with dry flour, faint rolling-pin marks, seen exactly from above, centred and filling 95% of a square frame. Fully transparent background, nothing else in the frame, no text.
+```
+
+Negative: `text, letters, watermark, logo, hands, cutlery, tablecloth, perspective tilt, angled view, cast shadow, busy background, rolling pin, perfect circle`
+
+#### Roti, cooked flat
+- File: `public/art/roti/roti-cooked.webp`
+- Generate: 1024x1024 | Final: 512x512, WebP-a
+- Used: Texture clipped to the drawn shape, before puffing
+
+```text
+Realistic high-detail photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm palette, no cast shadow outside the object. A cooked whole-wheat chapati roti lying flat, perfectly round, warm golden (#D8A15A) with scattered light-brown and a few darker brown (#8A5427) toasted spots, faint flour dust, soft matte surface, seen exactly from above, centred and filling 95% of a square frame. Fully transparent background, nothing else in the frame, no text.
+```
+
+Negative: `text, letters, watermark, logo, hands, cutlery, tablecloth, perspective tilt, angled view, cast shadow, busy background, tawa, plate`
+
+#### Roti, puffed perfect
+- File: `public/art/roti/roti-puffed.webp`
+- Generate: 1024x1024 | Final: 512x512, WebP-a
+- Used: Good result
+
+```text
+Realistic high-detail photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm palette, no cast shadow outside the object. A perfectly round whole-wheat roti fully puffed up like a balloon, smooth dome with a soft glossy highlight at the upper left, golden (#D8A15A) with evenly scattered brown toasted spots (#8A5427), the edge slightly lighter, a wisp of flour dust, seen exactly from above, centred and filling 95% of a square frame. Fully transparent background, nothing else in the frame, no text.
+```
+
+Negative: `text, letters, watermark, logo, hands, cutlery, tablecloth, perspective tilt, angled view, cast shadow, busy background, tawa, plate, burnt`
+
+#### Roti, cloud-shaped
+- File: `public/art/roti/roti-cloud.webp`
+- Generate: 1024x1024 | Final: 512x512, WebP-a
+- Used: Bad result: not round
+
+```text
+Realistic high-detail photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm palette, no cast shadow outside the object. A cooked whole-wheat roti with a comically lumpy outline shaped like a puffy cloud (several round bulges, nothing like a circle), golden with brown toasted spots, partly puffed in uneven bumps, seen exactly from above, centred and filling 90% of a square frame. Fully transparent background, nothing else in the frame, no text.
+```
+
+Negative: `text, letters, watermark, logo, hands, cutlery, tablecloth, perspective tilt, angled view, cast shadow, busy background, tawa, plate, round`
+
+#### Roti, burnt
+- File: `public/art/roti/roti-burnt.webp`
+- Generate: 1024x1024 | Final: 512x512, WebP-a
+- Used: Bad result: burnt
+
+```text
+Realistic high-detail photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm palette, no cast shadow outside the object. A round whole-wheat roti badly burnt: large charcoal-black (#3A2416) scorched patches with cracked crisp edges, some areas still golden-brown, ash-grey blisters, seen exactly from above, centred and filling 95% of a square frame. Fully transparent background, nothing else in the frame, no text.
+```
+
+Negative: `text, letters, watermark, logo, hands, cutlery, tablecloth, perspective tilt, angled view, cast shadow, busy background, tawa, plate, flames`
+
+#### Flour dust overlay
+- File: `public/art/roti/flour-dust.webp`
+- Generate: 1024x1024 | Final: 512x512, WebP-a, partly transparent
+- Used: Over the dough and the tawa edges
+
+```text
+Realistic high-detail photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm palette, no cast shadow outside the object. A loose ring-shaped scatter of fine white wheat flour dust, soft powdery specks and a few small clumps, denser at the outer edge and nearly empty in the middle, isolated white powder only, seen exactly from above. Fully transparent background, the dust semi-transparent, no text.
+```
+
+Negative: `text, letters, watermark, logo, hands, cutlery, tablecloth, perspective tilt, angled view, cast shadow, busy background, dough, tawa`
+
+#### Smoke wisp
+- File: `public/art/roti/smoke-wisp.webp`
+- Generate: 1024x1536 | Final: 128x192, WebP-a, partly transparent
+- Used: Rises from a burnt roti (moved up and faded in code)
+
+```text
+Soft realistic grey-white smoke wisp rising in a gentle S-curve from a narrow base at the bottom centre to a wide soft top, semi-transparent and feathery, soft warm daylight from the upper left, warm palette. Fully transparent background, no text, nothing else in the frame.
+```
+
+Negative: `text, fire, flames, background, hard edges`
+
+---
+
+## 6. Poster, board headers, icons, favicon, link preview
+
+No text in any of these pictures: the title, "How generous is Peshawar?", the live % and buttons are drawn in code on top. Keep the marked areas calm.
+
+#### Main poster, portrait
+- File: `public/art/poster/poster-portrait.webp`
+- Generate: 1024x1536 (gpt-image) or 9:16 (Midjourney `--ar 9:16`, Flux 768x1344), then upscale x2 and crop | Final: 1080x1920, WebP opaque, q78, under 300 KB
+- Used: Main page on phones, full screen behind the title, question, live % and Sit down button
+
+```text
+Illustrated-realistic: realistic proportions, painted textures, soft brush shading like a still from a high-end animated film, soft warm daylight from a window at the upper left, warm palette, gentle soft shadows. Inside a warm Peshawari home, a long deep red block-printed dastarkhwan with cream flower print on the floor. In the middle, a young guest in a white shalwar kameez sits cross-legged, buried up to his chin under a wobbling tower of full plates (Kabuli pulao, mutton karahi, chapli kabab, naan, kheer), only his face and one hand poking out, waving a small white napkin in polite surrender with a helpless smile. Around him the hosts keep adding more with loving, relentless smiles: an aunty in a maroon kameez spooning more pulao onto the top plate, an uncle with a moustache hovering with yet another plate of chapli kababs, a grandmother in a white chador pushing a tall glass of lassi toward him, a little boy running in with another basket of naan. A steel bowl and a few grease stains on the cloth. Comedy of unstoppable hospitality, warm and affectionate, sarcastic in spirit, never mean. Tall portrait composition, camera at a 3/4 high angle. The top 35% of the frame is calm and uncluttered: a plain warm cream plaster wall with soft window light, no objects, no people, for a title overlay. The bottom 12% is calm plain red cloth for a button. All the action sits in the middle band. No text anywhere.
+```
+
+Negative: `text, letters, signs, posters on wall, watermark, logo, religious symbols, clutter in the top third, dark, mean expressions, mocking body size`
+
+#### Main poster, landscape
+- File: `public/art/poster/poster-landscape.webp`
+- Generate: 1536x1024 or 16:9, upscale and crop | Final: 1920x1080, WebP opaque, q78, under 350 KB
+- Used: Main page on wide screens
+
+```text
+Illustrated-realistic: realistic proportions, painted textures, soft brush shading like a still from a high-end animated film, soft warm daylight from a window at the upper left, warm palette, gentle soft shadows. Inside a warm Peshawari home, a long deep red block-printed dastarkhwan with cream flower print on the floor. In the middle, a young guest in a white shalwar kameez sits cross-legged, buried up to his chin under a wobbling tower of full plates (Kabuli pulao, mutton karahi, chapli kabab, naan, kheer), only his face and one hand poking out, waving a small white napkin in polite surrender with a helpless smile. Around him the hosts keep adding more with loving, relentless smiles: an aunty in a maroon kameez spooning more pulao onto the top plate, an uncle with a moustache hovering with yet another plate of chapli kababs, a grandmother in a white chador pushing a tall glass of lassi toward him, a little boy running in with another basket of naan. A steel bowl and a few grease stains on the cloth. Comedy of unstoppable hospitality, warm and affectionate, sarcastic in spirit, never mean. Wide landscape composition, camera at a 3/4 high angle. The scene sits in the right 60% of the frame; the left 40% is calm and uncluttered: a plain warm cream plaster wall above an empty stretch of red cloth, for the title, question, live % and button. No text anywhere.
+```
+
+Negative: `text, letters, signs, posters on wall, watermark, logo, religious symbols, clutter on the left, dark, mean expressions`
+
+#### Points board header
+- File: `public/art/board/points-header.webp`
+- Generate: 1536x1024 (crop to 1536x512) | Final: 1080x360, WebP opaque, q78
+- Used: Top of the points board
+
+```text
+Illustrated-realistic: realistic proportions, painted textures, soft brush shading like a still from a high-end animated film, soft warm daylight from a window at the upper left, warm palette, gentle soft shadows. On a deep red block-printed dastarkhwan seen from a high angle, a smug young guest holds the last chapli kabab high above his head like a cricket trophy, eyes closed in triumph, while two other guests beside him stare open-mouthed with outstretched empty hands, and an empty steel bowl lies tipped on its side. Sarcastic, playful Peshawari family comedy, never mean. Wide banner composition. The left 45% of the frame is calm: plain warm deep red printed cloth with no objects, for the board title. The action sits on the right. Crop to 3:1 later, so keep everything important inside the middle horizontal band. No text anywhere.
+```
+
+Negative: `text, letters, numbers, watermark, logo, trophy with text, religious symbols`
+
+#### Best host board header
+- File: `public/art/board/host-header.webp`
+- Generate: 1536x1024 (crop to 1536x512) | Final: 1080x360, WebP opaque, q78
+- Used: Top of the best host board
+
+```text
+Illustrated-realistic: realistic proportions, painted textures, soft brush shading like a still from a high-end animated film, soft warm daylight from a window at the upper left, warm palette, gentle soft shadows. On a deep red block-printed dastarkhwan seen from a high angle, a guest offers the last chapli kabab across the cloth with both hands and a serene, saintly smile, a soft warm glow around them, while the guest opposite politely waves it away with one hand but stares at the kabab with huge hungry eyes. Sarcastic, playful Peshawari family comedy, never mean. Wide banner composition. The left 45% of the frame is calm: plain warm deep red printed cloth with no objects, for the board title. The action sits on the right. Crop to 3:1 later, so keep everything important inside the middle horizontal band. No text anywhere.
+```
+
+Negative: `text, letters, numbers, watermark, logo, halo, religious symbols`
+
+#### Roundest roti board header
+- File: `public/art/board/roti-header.webp`
+- Generate: 1536x1024 (crop to 1536x512) | Final: 1080x360, WebP opaque, q78
+- Used: Top of the Gol Roti board
+
+```text
+Illustrated-realistic: realistic proportions, painted textures, soft brush shading like a still from a high-end animated film, soft warm daylight from a window at the upper left, warm palette, gentle soft shadows. Seen from a high angle on a deep red block-printed cloth, a neat row of six rotis runs from right to left: a charcoal-burnt one, a lumpy cloud-shaped one, a square-ish one, an oval one, a nearly round one, and one perfectly round golden puffed roti glowing softly, with a small steel ruler beside it as if it was measured. At the far right edge, Ammi in a teal shalwar kameez and maroon dupatta sits with arms crossed and one eyebrow raised, a rubber chappal on her knee. Sarcastic, playful, never mean. Wide banner composition. The left 45% of the frame is calm: plain warm deep red printed cloth with no objects, for the board title. The action sits on the right. Crop to 3:1 later, so keep everything important inside the middle horizontal band. No text anywhere.
+```
+
+Negative: `text, letters, numbers, ruler markings, watermark, logo`
+
+#### App icon (master)
+- File: `public/art/icon/icon-1024.png`
+- Generate: 1024x1024 | Final: 1024x1024 PNG opaque; export 512, 192, maskable-512 (same art scaled to fit 80% safe circle on the cloth red), apple-touch 180, PNG opaque
+- Used: Home screen icon, web app manifest
+
+```text
+Realistic high-detail photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm palette, no cast shadow outside the object. App icon: centred on a deep red (#8E1B1F) block-printed cloth with small cream flowers, one round steel plate holding a chapli kabab, with a polished upside-down steel bowl lifted slightly and tilted to one side so the brown crispy kabab with its tomato slice peeks out from under it. Bold, simple, instantly readable at 48 px, the plate filling about 70% of the square, strong clear silhouette, cloth filling the full square to the edges (no transparent corners). No text.
+```
+
+Negative: `text, letters, watermark, rounded corners, border, frame, multiple objects, small details, perspective`
+
+#### Favicon (SVG-friendly)
+- File: `public/art/icon/favicon-64.png`
+- Generate: 1024x1024 | Final: 64x64 PNG-a; 32x32 PNG-a; trace to `favicon.svg`, PNG-a + SVG
+- Used: Browser tab
+
+```text
+Flat minimal vector-style icon, exactly top-down: a deep red (#8E1B1F) filled circle as the background, a smaller cream (#F7F0E3) circle as a plate, and on it a brown (#7A4A24) round kabab disc with a lighter orange-red (#D2553A) small circle in the middle for the tomato slice. Only four flat colours, no gradients, no texture, no outlines thinner than 1/16 of the width, perfectly centred, readable at 16 px. Fully transparent background outside the red circle, no text.
+```
+
+Negative: `text, gradients, texture, shadows, fine detail, photo, 3D`
+
+Tip: the favicon is three circles; hand-writing the SVG is faster than tracing: `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#8E1B1F"/><circle cx="32" cy="32" r="23" fill="#F7F0E3"/><circle cx="32" cy="32" r="15" fill="#7A4A24"/><circle cx="32" cy="32" r="6" fill="#D2553A"/></svg>`.
+
+#### Link preview (Open Graph)
+- File: `public/art/og/og-image.jpg`
+- Generate: 1536x1024, crop to 1.91:1 | Final: 1200x630, JPG q85 (crawlers handle JPG best), under 250 KB, **no text baked in**
+- Used: `og:image` and `twitter:image` when the link is shared
+
+```text
+Illustrated-realistic: realistic proportions, painted textures, soft brush shading like a still from a high-end animated film, soft warm daylight from a window at the upper left, warm palette, gentle soft shadows. A long deep red block-printed dastarkhwan on the floor of a Peshawari home, seen from a high wide angle, two rows of guests in shalwar kameez facing each other across it, plates of food along the cloth. In the exact centre two guests opposite each other both lunge for the last chapli kabab as a steel bowl flies up off the plate, the kabab tumbling in mid-air. Behind them three elders react: a grandmother in a white chador with the back of her hand on her forehead in theatrical despair, a mother in a teal kameez raising a rubber house chappal (not throwing it), and an uncle with a grey moustache raising a lecturing finger. Comedy, warm, sarcastic, never mean. Wide 1.91:1 composition with the key action in the centre third and nothing important near the edges. No text anywhere.
+```
+
+Negative: `text, letters, logo, watermark, religious symbols, weapons, dark, violence`
+
+---
+
+## 7. Extras
+
+#### Empty seat cushion
+- File: `public/art/extra/cushion-empty.webp`
+- Generate: 1024x1024 | Final: 256x192, WebP-a
+- Used: An empty place at the cloth edge
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. a rectangular Pakistani floor cushion (gaddi) with a block-printed cover in deep red and mustard with cream flowers and a thin dark piping edge, plump, with a slight dent in the middle as if someone just got up, seen from the front from about 20° above (the same view as the seated guests). Centred, filling 90% of the frame width. Fully transparent background, no floor, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light, people`
+
+#### Share cushion (seat waiting for a friend)
+- File: `public/art/extra/cushion-share.webp`
+- Generate: 1024x1024 | Final: 256x192, WebP-a
+- Used: Empty seat opposite you, with the 'come and sit opposite me' button drawn in code
+
+```text
+Illustrated-realistic character art: realistic proportions, painted skin and fabric textures, soft brush shading and clean edges like a still from a high-end animated film, soft warm daylight from the upper left, warm palette, gentle soft shading, no cast shadow. a rectangular Pakistani floor cushion (gaddi) with a block-printed cover in deep red and mustard with cream flowers and a thin dark piping edge, plump and inviting, with a small white cup of steaming chai on a saucer waiting on the cloth just in front of it and a neatly folded cream napkin on the cushion, as if someone is expected any minute. Seen from the front from about 20° above. Centred, filling 90% of the frame width. Fully transparent background, no floor, no shadow, no text.
+```
+
+Negative: `text, letters, watermark, logo, extra fingers, extra limbs, deformed hands, floor, background scenery, cast shadow, cropped body, harsh light, people`
+
+#### Profile header
+- File: `public/art/extra/profile-header.webp`
+- Generate: 1536x1024 (crop to 1536x569) | Final: 1080x400, WebP opaque, q78
+- Used: Top of the profile page (name, place and points drawn in code over the calm centre)
+
+```text
+Realistic high-detail photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm palette, no cast shadow outside the object. Close top-down view of one guest's corner of a deep red block-printed dastarkhwan with cream flowers: on the right a steel plate with half a chapli kabab, a white cup of chai with a saucer, a few crumbs; on the left one old grease stain like a badge of honour and a folded cream napkin. The centre of the frame is calm empty cloth for a name. Wide banner. No text.
+```
+
+Negative: `text, letters, watermark, logo, hands, cutlery, perspective tilt, angled view, cast shadow, busy background`
+
+#### Cloth end
+- File: `public/art/extra/cloth-end.webp`
+- Generate: 1024x1536 | Final: 256x1024, WebP-a
+- Used: Left end of the table (flip horizontally for the right end)
+
+```text
+Realistic high-detail photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm palette, no cast shadow outside the object. The short end of a long deep red block-printed cotton dastarkhwan with cream flowers, seen exactly from above: the cloth runs off the left edge of the frame and ends on the right in a neat hand-hemmed edge with a short cream cotton fringe and one soft fold, tall vertical strip. Everything to the right of the fringe is fully transparent. No text.
+```
+
+Negative: `text, letters, watermark, logo, hands, cutlery, perspective tilt, angled view, cast shadow, busy background`
+
+#### Dust puff
+- File: `public/art/extra/dust-puff.webp`
+- Generate: 1536x1024 | Final: 256x128, WebP-a, partly transparent
+- Used: Puffs out from the cushion when a guest sits down (scaled and faded in code)
+
+```text
+Soft cartoon-realistic puff of light beige dust spreading out low and wide to both sides, as if someone just sat down heavily on a floor cushion, wispy semi-transparent edges, warm soft daylight from the upper left, warm palette. Fully transparent background, nothing else, no text.
+```
+
+Negative: `text, smoke column, fire, background, people`
+
+#### Steam wisp
+- File: `public/art/extra/steam-wisp.webp`
+- Generate: 1024x1536 | Final: 96x160, WebP-a, partly transparent
+- Used: Rises over hot dishes and chai (moved up and faded in code, 2-3 per dish)
+
+```text
+Soft white steam wisp rising in a gentle curl from a narrow base at the bottom centre to a soft fading top, very light and semi-transparent, warm soft daylight from the upper left. Fully transparent background, nothing else, no text.
+```
+
+Negative: `text, smoke, grey, background, hard edges`
+
+#### Sparkle
+- File: `public/art/extra/sparkle.webp`
+- Generate: 1024x1024 | Final: 96x96, WebP-a
+- Used: Perfect roti, a generous offer, top of a board (scaled and spun in code)
+
+```text
+A single warm golden four-pointed sparkle star with a soft glow, mustard and cream (#D9A441, #F3E3C3), clean shape, centred. Fully transparent background, nothing else, no text.
+```
+
+Negative: `text, multiple stars, background`
+
+#### Fly (optional)
+- File: `public/art/extra/fly.webp`
+- Generate: 1024x1024 | Final: 48x48, WebP-a
+- Used: Now and then a fly visits an old grease stain (moved in code)
+
+```text
+Realistic high-detail photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm palette, no cast shadow outside the object. One small common housefly seen exactly from above, wings spread and slightly blurred as if buzzing, comic and harmless, centred and filling 70% of the square. Fully transparent background, nothing else in the frame, no text.
+```
+
+Negative: `text, letters, watermark, logo, hands, cutlery, tablecloth, perspective tilt, angled view, cast shadow, busy background`
+
+#### Chai ring (optional)
+- File: `public/art/extra/chai-ring.webp`
+- Generate: 1024x1024 | Final: 256x256, WebP-a, partly transparent (multiply)
+- Used: Faint cup ring on the cloth, decoration
+
+```text
+Realistic high-detail photograph look, camera exactly overhead (perfect top-down, no perspective tilt), soft warm daylight from the upper left, rich natural textures, warm palette, no cast shadow outside the object. A faint ring-shaped tea stain left by the bottom of a cup on cotton fabric, a thin uneven translucent light-brown ring with a slight break on one side, the stain only. Fully transparent background, the stain semi-transparent, no text.
+```
+
+Negative: `text, letters, watermark, logo, hands, cutlery, tablecloth, perspective tilt, angled view, cast shadow, busy background, cup, cloth pattern`
+
+Skipped on purpose (cheaper in code): speech bubbles, buttons, score chips, the country label, name slips, the face-down answer marker, loading shimmer.
