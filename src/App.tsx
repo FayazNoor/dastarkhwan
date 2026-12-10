@@ -304,9 +304,12 @@ export default function App() {
             <div className="reveal-plate"><KababPlate kind={m.kind} anim /></div>
             <p className="reveal-pts">{m.myPts > 0 ? '+' : ''}{m.myPts}</p>
             <p className="reveal-story">{storyOf(reveal, who, name)}</p>
-            {reveal.elder_line
-              ? <p className="elder-line"><span className="elder-name">{reveal.elder} says</span>{reveal.elder_line}</p>
-              : <p className="elder-line waiting"><span className="elder-name">an elder</span>is clearing their throat…</p>}
+            <div className="elder-row">
+              {reveal.elder && <ElderPic who={reveal.elder.toLowerCase()} situation={{ split: 'split', they_grabbed: 'grab-victim', i_grabbed: 'grab-grabber', fall: 'fell' }[m.kind]!} talking={!!reveal.elder_line} />}
+              {reveal.elder_line
+                ? <p className="elder-line"><span className="elder-name">{reveal.elder} says</span>{reveal.elder_line}</p>
+                : <p className="elder-line waiting"><span className="elder-name">an elder</span>is clearing their throat…</p>}
+            </div>
             <button className="btn">{m.kind === 'fall' ? 'Sorry about the cloth' : m.kind === 'i_grabbed' ? 'No regrets' : 'Fine'}</button>
           </div>
         )
@@ -505,11 +508,12 @@ function GolRoti({ onScore }: { onScore: () => void }) {
   )
 }
 
-// Ammi beside the tawa: her art for the result if it exists, else her idle art, else a drawn guest
-function AmmiPic({ result, talking }: { result?: string; talking: boolean }) {
-  const srcs = [result && `/art/elders/ammi-roti-${result}.webp`, '/art/elders/ammi-idle.webp'].filter(Boolean) as string[]
+// an elder's picture for the situation, else their idle picture, else a drawn guest
+function ElderPic({ who, situation, talking }: { who: string; situation: string; talking: boolean }) {
+  const srcs = [`/art/elders/${who}-${situation}.webp`, `/art/elders/${who}-idle.webp`]
   const [i, setI] = useState(0)
-  useEffect(() => setI(0), [result])
-  if (i >= srcs.length) return <div className={`ammi-pic ${talking ? 'talking' : ''}`}><Character idx={1} size={96} /></div>
-  return <img className={`ammi-pic ${talking ? 'talking' : ''}`} src={srcs[i]} alt="Ammi" width={112} height={112} onError={() => setI(i + 1)} />
+  useEffect(() => setI(0), [who, situation])
+  if (i >= srcs.length) return <div className={`ammi-pic ${talking ? 'talking' : ''}`}><Character idx={who === 'chacha' ? 2 : who === 'dadi' ? 6 : 1} size={96} /></div>
+  return <img className={`ammi-pic ${talking ? 'talking' : ''}`} src={srcs[i]} alt={who} width={112} height={112} onError={() => setI(i + 1)} />
 }
+const AmmiPic = ({ result, talking }: { result?: string; talking: boolean }) => <ElderPic who="ammi" situation={result ? `roti-${result}` : 'idle'} talking={talking} />

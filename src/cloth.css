@@ -600,3 +600,8 @@ img.character.art, .mine img.character.art { opacity: 1; filter: drop-shadow(0 0
 .roti-q { margin: 0; padding: 8px 16px; border-radius: 12px; font: 800 18px/1.25 var(--display); color: #3a2418; background: linear-gradient(#f7d77c, #d9a441); box-shadow: 0 4px 12px rgba(0,0,0,.4); }
 .ammi { min-height: 120px; }
 @media (prefers-reduced-motion: reduce) { .corner-tr .gol-q { animation: none; } }
+
+/* reveal: the elder sits beside their line */
+.elder-row { display: flex; align-items: flex-end; justify-content: center; gap: 6px; max-width: 360px; animation: rise .4s 2.3s both; }
+.elder-row .ammi-pic { width: 104px; height: 104px; flex: none; }
+.elder-row .elder-line { flex: 1; min-width: 0; margin-bottom: 14px; }
