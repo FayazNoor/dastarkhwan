@@ -605,3 +605,17 @@ img.character.art, .mine img.character.art { opacity: 1; filter: drop-shadow(0 0
 .elder-row { display: flex; align-items: flex-end; justify-content: center; gap: 6px; max-width: 360px; animation: rise .4s 2.3s both; }
 .elder-row .ammi-pic { width: 104px; height: 104px; flex: none; }
 .elder-row .elder-line { flex: 1; min-width: 0; margin-bottom: 14px; }
+
+/* phone poster: art up top, text below on a dark fade so faces and words never collide */
+@media (orientation: portrait) {
+  .poster {
+    justify-content: flex-end; padding-bottom: calc(40px + env(safe-area-inset-bottom));
+    background:
+      linear-gradient(to bottom, rgba(40,6,6,.15) 0%, rgba(40,6,6,.05) 30%, rgba(40,6,6,.85) 52%, #2a0606 70%),
+      var(--poster-art) center top / 100% auto no-repeat,
+      #2a0606;
+  }
+  .poster .kicker { margin-top: auto; }
+  .poster .teaser { display: none; }
+  .poster h1 { text-shadow: 0 3px 0 rgba(0,0,0,.35), 0 6px 18px rgba(0,0,0,.6); }
+}

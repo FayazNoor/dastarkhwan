@@ -38,7 +38,7 @@ export async function ai(system: string, user: string, jsonMode = false): Promis
   const key = Deno.env.get("OPENAI_API_KEY");
   if (!key) { console.error("ai: OPENAI_API_KEY not set"); return null; }
   // ponytail: two-model chain; add more if both are ever retired
-  for (const model of [Deno.env.get("OPENAI_MODEL") || "gpt-4.1-nano", "gpt-4o-mini"]) {
+  for (const model of [Deno.env.get("OPENAI_MODEL") || "gpt-4o-mini", "gpt-4.1-mini"]) {
     try {
       const res = await fetch("https://api.openai.com/v1/chat/completions", {
         method: "POST",
