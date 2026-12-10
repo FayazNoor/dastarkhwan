@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Trophy, User, Share2, Search, X, Volume2, VolumeX } from 'lucide-react'
+import { Trophy, User, Share2, Search, X, Volume2, VolumeX, CircleHelp } from 'lucide-react'
 import { supabase } from './supabase'
-import { MENU, ALL_DISHES, slug } from './dishes'
+import { MENU, ALL_DISHES, INFO, slug } from './dishes'
 import Character from './Character'
 import Rig from './Rig'
 
@@ -10,7 +10,7 @@ import './cloth.css'
 
 type Guest = {
   id: string; name: string; city: string | null; country: string | null; character: number
-  dish: string | null; dish_category: string | null; dish_emoji: string | null
+  dish: string | null; dish_category: string | null; dish_emoji: string | null; dish_desc?: string | null; dish_warm?: boolean | null
   col: number; side: number; points: number; created_at: string
 }
 type Round = {
@@ -60,12 +60,13 @@ function beep(kind: 'clink' | 'thud') {
   o.connect(g).connect(audio.destination); o.start(t); o.stop(t + 0.5)
 }
 
-function DishPlate({ g }: { g: Guest }) {
+function DishPlate({ g, onOpen }: { g: Guest; onOpen: (g: Guest) => void }) {
   const [img, setImg] = useState(true)
   if (!g.dish) return <div className="dish"><div className="dish-plate bare" /><span className="dish-tag none">came empty-handed</span></div>
   const art = !g.dish_emoji && img
   return (
-    <div className="dish" title={g.dish}>
+    <div className="dish tappable" title={`About ${g.dish}`} role="button" tabIndex={0}
+      onClick={(e) => { e.stopPropagation(); onOpen(g) }} onKeyDown={(e) => { if (e.key === 'Enter') { e.stopPropagation(); onOpen(g) } }}>
       <div className={`dish-plate ${g.dish_emoji || art ? '' : 'noimg'}`} style={{ '--h': (g.dish.length * 37) % 50 - 25 } as React.CSSProperties}>
         {g.dish_emoji ? <span className="dish-emoji">{g.dish_emoji}</span>
           : img && <img src={`/art/dish/${slug(g.dish)}.webp`} alt="" width={64} height={64} onError={() => setImg(false)} />}
@@ -99,6 +100,7 @@ export default function App() {
   const [sheet, setSheet] = useState<Sheet>(DEBUG.get('sheet') as Sheet) // ?sheet=boards: design preview only
   const [poster, setPoster] = useState(!location.search.includes('table'))
   const [note, setNote] = useState('')
+  const [dishView, setDishView] = useState<Guest | null>(null)
   const [reveal, setReveal] = useState<Round | null>(DEMO_REVEAL)
   const [target, setTarget] = useState<Guest | null>(null)
   const [busy, setBusy] = useState(false)
@@ -244,7 +246,7 @@ export default function App() {
         <div className="guest-name">{g.name}{g.id === uid && <i className="you">you</i>}</div>
         <div className="guest-city">{[g.city, g.country].filter(Boolean).join(', ') || 'somewhere nice'}</div>
         {g.id !== uid && <span className={`play-chip ${played ? 'done' : ''}`}>{played ? '✓ Played' : '▶ Play'}</span>}
-        <DishPlate g={g} />
+        <DishPlate g={g} onOpen={setDishView} />
       </div>
     )
   }
@@ -271,6 +273,7 @@ export default function App() {
         <b>{hosp ?? '?'}<i>%</i></b><small>offered<br />the kabab</small>
       </button>
       <div className="corner-tr">
+        <a className="icon-btn" href="/presentation" aria-label="How to play"><CircleHelp size={18} /></a>
         <button className="icon-btn" onClick={() => setMuted((m) => !m)} aria-label={muted ? 'Sound on' : 'Sound off'}>{muted ? <VolumeX size={18} /> : <Volume2 size={18} />}</button>
         <button className="icon-btn" onClick={() => setSheet('boards')} aria-label="Leaderboards"><Trophy size={18} /></button>
         <button className="icon-btn" onClick={() => (me ? setSheet('profile') : setSheet('name'))} aria-label="Profile"><User size={18} /></button>
@@ -283,10 +286,12 @@ export default function App() {
         {dishCounts.top && ` · most brought: ${dishCounts.top[0]} (${dishCounts.top[1]})`}
       </div>
 
+      {dishView && <DishModal g={dishView} onClose={() => setDishView(null)} />}
       {note && <div key={note} className="note" role="status">{note}</div>}
 
       {poster && !me && (
         <div className="poster">
+          <a className="icon-btn help-poster" href="/presentation" aria-label="How to play"><CircleHelp size={22} /></a>
           <p className="kicker">Peshawar · one cloth · one last kabab</p>
           <h1>DastarKhwan</h1>
           <div className="teaser"><KababPlate /></div>
@@ -527,3 +532,29 @@ function ElderPic({ who, situation, talking }: { who: string; situation: string;
   return <img className={`ammi-pic ${talking ? 'talking' : ''}`} src={srcs[i]} alt={who} width={112} height={112} onError={() => setI(i + 1)} />
 }
 const AmmiPic = ({ result, talking }: { result?: string; talking: boolean }) => <ElderPic who="ammi" situation={result ? `roti-${result}` : 'idle'} talking={talking} />
+
+// tap a dish on the cloth: see it clearly, with a line or two about it (and steam if it's served warm)
+function DishModal({ g, onClose }: { g: Guest; onClose: () => void }) {
+  const [img, setImg] = useState(true)
+  useEffect(() => { const k = (e: KeyboardEvent) => e.key === 'Escape' && onClose(); addEventListener('keydown', k); return () => removeEventListener('keydown', k) }, [onClose])
+  const known = g.dish ? INFO[g.dish] : undefined
+  const desc = known?.[0] || g.dish_desc || `${g.name}'s own recipe, brought with love and zero instructions.`
+  const warm = known ? known[1] : !!g.dish_warm
+  return (
+    <div className="dish-modal" onClick={onClose} role="dialog" aria-label={g.dish || 'Dish'}>
+      <div className="dish-card" onClick={(e) => e.stopPropagation()}>
+        <button className="icon-btn close" onClick={onClose} aria-label="Close"><X size={18} /></button>
+        <div className="plate-stage">
+        {warm && <div className="steam" aria-hidden="true"><i /><i /><i /><i /></div>}
+        <div className="big-plate">
+          {g.dish_emoji ? <span className="big-emoji">{g.dish_emoji}</span>
+            : img ? <img src={`/art/dish/${slug(g.dish || '')}.webp`} alt={g.dish || ''} onError={() => setImg(false)} /> : <span className="big-emoji">🍽️</span>}
+        </div>
+        </div>
+        <h2>{g.dish}</h2>
+        <p className="dish-meta">{g.dish_category || 'Other'} · brought by <b>{g.name}</b>{g.city ? ` from ${g.city}` : ''}</p>
+        <p className="dish-desc">{desc}</p>
+      </div>
+    </div>
+  )
+}

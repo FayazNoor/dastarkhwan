@@ -701,3 +701,45 @@ img.character.art, .mine img.character.art { opacity: 1; filter: drop-shadow(0 0
 .rig-fore-front { position: absolute; top: 86.6px; transform-origin: 28px 10px; }
 .rig-fore-front.l { left: -15.7px; rotate: -18deg; }
 .rig-fore-front.r { left: 119.7px; rotate: 18deg; }
+
+/* "?" links to the how-to-play walkthrough */
+a.icon-btn { display: grid; place-items: center; color: #4a2f0a; text-decoration: none; }
+.poster .help-poster { position: absolute; top: calc(44px + env(safe-area-inset-top)); right: 16px; width: 40px; height: 40px; z-index: 3; }
+
+/* dish pop-up */
+.dish.tappable { cursor: pointer; }
+.dish-modal { position: fixed; inset: 0; z-index: 66; display: grid; place-items: center; padding: 20px; background: rgba(20,3,3,.72); backdrop-filter: blur(4px); animation: fade-in .2s ease-out both; }
+@keyframes fade-in { from { opacity: 0; } }
+.dish-card { position: relative; width: min(92vw, 440px); padding: 30px 26px 26px; border-radius: 22px; text-align: center; color: var(--ink);
+  background: repeating-linear-gradient(0deg, rgba(120,90,40,.04) 0 1px, transparent 1px 3px), var(--cream);
+  box-shadow: 0 0 0 2px rgba(217,164,65,.5), 0 24px 60px rgba(0,0,0,.6); animation: card-pop .35s cubic-bezier(.3,1.4,.5,1) both; }
+@keyframes card-pop { from { opacity: 0; transform: translateY(24px) scale(.92); } }
+.dish-card .close { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; }
+.big-plate { position: relative; width: min(64vw, 250px); aspect-ratio: 1; margin: 18px auto 14px; display: grid; place-items: center; }
+.big-plate img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 14px 18px rgba(0,0,0,.35)); }
+.big-emoji { font-size: 130px; line-height: 1; filter: drop-shadow(0 10px 14px rgba(0,0,0,.3)); }
+.dish-card h2 { font: 800 34px/1.05 var(--display); color: var(--red, #8f1d1d); margin: 0 0 6px; }
+.dish-meta { margin: 0 0 12px; font-size: 14px; color: rgba(58,36,24,.7); }
+.dish-meta b { color: var(--ink); }
+.dish-desc { margin: 0; font-size: 17px; line-height: 1.45; font-weight: 700; }
+/* steam: three soft wisps rising off a warm dish */
+.steam { position: absolute; left: 50%; top: 18%; width: 60%; height: 70%; translate: -50% -60%; pointer-events: none; z-index: 2; }
+.steam i { position: absolute; bottom: 0; width: 34%; height: 80%; border-radius: 50%; opacity: 0;
+  background: radial-gradient(ellipse at 50% 70%, rgba(255,255,255,.75), rgba(255,255,255,0) 65%); filter: blur(8px); animation: steam 3.2s ease-out infinite; }
+.steam i:nth-child(1) { left: 6%; animation-delay: 0s; } .steam i:nth-child(2) { left: 33%; animation-delay: 1.05s; } .steam i:nth-child(3) { left: 60%; animation-delay: 2.1s; }
+@keyframes steam { 0% { opacity: 0; transform: translateY(30%) scaleX(.7); } 25% { opacity: .85; } 100% { opacity: 0; transform: translateY(-55%) scaleX(1.25) skewX(-8deg); } }
+@media (prefers-reduced-motion: reduce) { .steam i { animation: none; opacity: .5; } }
+/* the plate sits on a patch of the red cloth so the steam reads against it */
+.dish-card { padding: 0 0 26px; overflow: hidden; }
+.dish-card h2, .dish-card .dish-meta, .dish-card .dish-desc { padding: 0 24px; }
+.plate-stage { position: relative; padding: 46px 0 18px; margin-bottom: 16px;
+  background: radial-gradient(ellipse at 50% 60%, rgba(255,190,120,.12), transparent 70%), url(/art/table/cloth-tile.webp) 0 0 / 160px repeat, #6f1717;
+  box-shadow: inset 0 -10px 18px rgba(0,0,0,.25); }
+.plate-stage .big-plate { margin: 0 auto; width: min(58vw, 230px); }
+.dish-card .close { z-index: 3; }
+.steam { left: 50%; top: 0; width: 64%; height: 62%; translate: -50% 0; z-index: 2; }
+.steam i { width: 30%; height: 90%; background: radial-gradient(ellipse at 50% 65%, rgba(255,255,255,.8), rgba(255,255,255,0) 62%); filter: blur(7px); animation-duration: 2.8s; }
+.steam i:nth-child(1) { left: 4%; animation-delay: 0s; } .steam i:nth-child(2) { left: 26%; animation-delay: .7s; }
+.steam i:nth-child(3) { left: 48%; animation-delay: 1.4s; } .steam i:nth-child(4) { left: 68%; animation-delay: 2.1s; }
+@keyframes steam { 0% { opacity: 0; transform: translateY(60%) scaleX(.6); } 30% { opacity: .9; } 100% { opacity: 0; transform: translateY(-30%) scaleX(1.3) skewX(-10deg); } }
+.steam i { background: radial-gradient(ellipse at 50% 65%, rgba(255,255,255,.95), rgba(255,255,255,.35) 40%, rgba(255,255,255,0) 64%); filter: blur(5px); }
