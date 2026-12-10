@@ -463,7 +463,7 @@ function GolRoti({ onScore }: { onScore: () => void }) {
   const pts = useRef<number[][]>([])
   const [res, setRes] = useState<{ score: number; comment: string; result: string } | null>(null)
   const [busy, setBusy] = useState(false)
-  const size = Math.max(150, Math.min(240, window.innerWidth - 235))
+  const size = Math.max(180, Math.min(250, window.innerWidth - 120))
   function draw(e: React.PointerEvent) {
     const r = canvas.current!.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top
     const ctx = canvas.current!.getContext('2d')!
