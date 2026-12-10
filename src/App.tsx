@@ -347,7 +347,7 @@ export default function App() {
           )}
           {sheet === 'roti' && <GolRoti onScore={loadRoti} />}
           {me && !me.dish && sheet !== 'dish' && sheet !== 'name' && <button className="btn ghost" onClick={() => setSheet('dish')}>You still haven't brought a dish</button>}
-          {me && sheet !== 'name' && <button className="btn ghost" onClick={share}><Share2 size={16} /> Invite someone to sit opposite</button>}
+          {me && !['name', 'answer', 'visit', 'dish'].includes(sheet) && <button className="btn ghost" onClick={share}><Share2 size={16} /> Invite someone to sit opposite</button>}
         </div>
       )}
     </div>
