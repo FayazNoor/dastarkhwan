@@ -484,6 +484,7 @@ function GolRoti({ onScore }: { onScore: () => void }) {
   return (
     <div className="roti-stage">
       <h2>Gol Roti</h2>
+      <p className="roti-q">Are you the best roti maker in Peshawar?</p>
       <p>Draw one circle on the dough with your finger. Ammi is watching.</p>
       <div className="roti-row">
         <div className="tawa" style={{ width: size + 30, height: size + 30 }}>
@@ -493,9 +494,9 @@ function GolRoti({ onScore }: { onScore: () => void }) {
             onPointerUp={() => !res && done()} />
         </div>
         <div className="ammi">
-          <p className={`ammi-cloud ${res || busy ? 'talking' : ''}`} key={res?.comment || (busy ? 'busy' : 'idle')}>
-            <span>{busy ? 'Hmm.\nLet me see this…' : res ? res.comment : 'Round, beta.\nLike the moon.\nNot like your handwriting.'}</span>
-          </p>
+          {(res || busy) && <p className="ammi-cloud talking" key={res?.comment || 'busy'}>
+            <span>{busy ? 'Hmm.\nLet me see this…' : res!.comment}</span>
+          </p>}
           <AmmiPic result={res?.result} talking={!!res || busy} />
         </div>
       </div>
