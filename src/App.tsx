@@ -23,7 +23,7 @@ type Sheet = null | 'name' | 'dish' | 'answer' | 'visit' | 'profile' | 'boards' 
 const COL_W = 170
 // design preview only: ?reveal=split|fall|grab|lost shows the reveal with a fake round (id -1, never stored)
 const DEBUG = new URLSearchParams(location.search)
-const DEMO_REVEAL: Round | null = DEBUG.get('reveal') ? (([x, y, px, py]) => ({ id: -1, a: 'demo', b: 'guest', a_answer: x, b_answer: y, a_points: px, b_points: py, outcome: '', elder: 'Dadi', elder_line: 'In my day we fought over the bones, and we said thank you.', created_at: '' }))(
+const DEMO_REVEAL: Round | null = DEBUG.get('reveal') ? (([x, y, px, py]) => ({ id: -1, a: 'demo', b: 'guest', a_answer: x, b_answer: y, a_points: px, b_points: py, outcome: '', elder: DEBUG.get('elder') || 'Dadi', elder_line: 'In my day we fought over the bones, and we said thank you.', created_at: '' }))(
   ({ split: ['offer', 'offer', 10, 10], fall: ['grab', 'grab', -5, -5], grab: ['grab', 'offer', 20, 5], lost: ['offer', 'grab', 5, 20] } as Record<string, [string, string, number, number]>)[DEBUG.get('reveal')!] || ['offer', 'offer', 10, 10]) : null
 const pct = (a: number, b: number) => (b ? Math.round((100 * a) / b) : null)
 const regionName = (code: string) => { try { return new Intl.DisplayNames(['en'], { type: 'region' }).of(code) || code } catch { return code } }
@@ -522,7 +522,7 @@ function ElderPic({ who, situation, talking }: { who: string; situation: string;
   const srcs = [`/art/elders/${who}-${situation}.webp`, `/art/elders/${who}-idle.webp`]
   const [i, setI] = useState(0)
   useEffect(() => setI(0), [who, situation])
-  if (new URLSearchParams(location.search).has('rig')) return <div className="ammi-pic"><Rig base={`/art/elders/${who}`} size={104} talking={talking} /></div>
+  if (!new URLSearchParams(location.search).has('norig')) return <div className="ammi-pic"><Rig base={`/art/elders/${who}`} size={104} talking={talking} face={false} foreFront headDy={who === 'dadi' ? 16 : 0} /></div>
   if (i >= srcs.length) return <div className={`ammi-pic ${talking ? 'talking' : ''}`}><Character idx={who === 'chacha' ? 2 : who === 'dadi' ? 6 : 1} size={96} /></div>
   return <img className={`ammi-pic ${talking ? 'talking' : ''}`} src={srcs[i]} alt={who} width={112} height={112} onError={() => setI(i + 1)} />
 }

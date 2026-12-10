@@ -693,3 +693,11 @@ img.character.art, .mine img.character.art { opacity: 1; filter: drop-shadow(0 0
 @keyframes grab-lunge-l { 0% { translate: 0 0; rotate: 0deg; } 35% { translate: -34px -4px; rotate: -14deg; } 55% { translate: -34px -4px; rotate: -14deg; } 100% { translate: 6px 0; rotate: 4deg; } }
 .duel-pic.pose-grab.toward-r { translate: -6px 0; rotate: -4deg; }
 .duel-pic.pose-grab.toward-l { translate: 6px 0; rotate: 4deg; }
+/* arms tuck behind the torso so the cut shoulder ends never show; forearm tucks behind the upper arm at the elbow */
+.rig-arm { z-index: -1; }
+.rig-fore { z-index: -1; }
+/* forearms drawn in front of the torso at the rest-pose elbow: shoulder (26,32)/(134,32) + 66px arm turned 12deg
+   gives elbows at about (12.3, 96.6) and (147.7, 96.6); forearm pivot (28,10); total angle 12-30 = -18deg */
+.rig-fore-front { position: absolute; top: 86.6px; transform-origin: 28px 10px; }
+.rig-fore-front.l { left: -15.7px; rotate: -18deg; }
+.rig-fore-front.r { left: 119.7px; rotate: 18deg; }
