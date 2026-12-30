@@ -387,6 +387,8 @@ h1, h2 { font-family: var(--display); margin: 0; }
 .poster .btn:not(.ghost) { animation: rise .5s .4s ease-out both, nudge 2.8s 1.5s ease-in-out infinite; }
 .poster .btn.ghost { padding: 8px 18px; font-size: 13px; font-weight: 600; border-width: 1px; }
 .poster small { opacity: .7; font-style: italic; font-family: var(--display); margin-top: 4px; }
+.poster .by { margin-top: 0; opacity: .9; }
+.poster .by a { color: var(--cream); padding: 8px 2px; text-underline-offset: 3px; }
 
 /* the reveal: the climax */
 .reveal {
@@ -619,6 +621,22 @@ img.character.art, .mine img.character.art { opacity: 1; filter: drop-shadow(0 0
   .poster .teaser { display: none; }
   .poster h1 { text-shadow: 0 3px 0 rgba(0,0,0,.35), 0 6px 18px rgba(0,0,0,.6); }
 }
+
+/* low screens: the bowl goes first; on a phone held sideways everything gets smaller, so that "Sit down" stays in sight */
+@media (orientation: landscape) { .poster h1 { font-size: clamp(36px, 6vw, 72px); } }
+@media (orientation: landscape) and (max-height: 700px) { .poster .teaser { display: none; } }
+@media (orientation: landscape) and (max-height: 540px) {
+  .poster { gap: 3px; }
+  .poster .kicker { display: none; }
+  .poster h1 { font-size: min(8vh + 1.2vw, 44px); }
+  .poster .question { font-size: 15px; }
+  .poster .pct { font-size: 15vh; }
+  .poster .sub { margin: 0; font-size: 12px; line-height: 1.25; }
+  .poster .btn { margin-top: 2px; padding: 8px 26px; font-size: 16px; }
+  .poster .btn.ghost { padding: 5px 14px; font-size: 12px; }
+  .poster small { margin-top: 0; font-size: 12px; }
+}
+@media (orientation: landscape) and (max-height: 350px) { .poster small:not(.by) { display: none; } }
 
 /* rig: 256x384 canvas, root (128,280); every part placed so its pivot sits on its anchor */
 .rig { position: relative; flex: none; overflow: visible; }

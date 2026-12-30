@@ -301,6 +301,7 @@ export default function App() {
           <button className="btn" onClick={() => setSheet('name')}>Sit down</button>
           <button className="btn ghost" onClick={() => setPoster(false)}>Just looking at the food</button>
           <small>No sign-up. Just a name. We are not the bank.</small>
+          <small className="by">Made by <a href="https://fayaznoor.com/">Fayaz Noor</a></small>
         </div>
       )}
 
